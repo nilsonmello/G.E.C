@@ -27,6 +27,7 @@ Assets/
 │ ├── Controllers/              # Controle de input, câmera e lógica principal
 │ ├── Enums/                    # Definições de enums e tipos globais
 │ ├── Gameplay/                 # Lógica central de gameplay
+│ ├── Debugging/                # Testes e Debug
 │ └── Managers/                 # Gerenciamento geral de estados e sistemas
 ```
 
