@@ -21,7 +21,9 @@ Assets/
 ├── Resources/
 │ ├── Prefabs/                  # Objetos reutilizáveis e instanciáveis
 │ └── ScriptableObjects/        # Dados e configurações de jogo
-│
+│ └── Audio/                    # Sons para música e UI de jogo
+│       └── Music
+│       └── UI
 ├── Scripts/
 │ ├── Classes/                  # Classes auxiliares e estruturas de dados
 │ ├── Controllers/              # Controle de input, câmera e lógica principal
