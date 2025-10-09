@@ -1,0 +1,9 @@
+// Comentários começam com //
+// Formato: tempo_em_segundos,numero_da_lane
+
+0.5,0    // Nota na lane 0 (primeira) no tempo 0.5s
+1.0,1    // Nota na lane 1 no tempo 1.0s  
+1.5,2    // Nota na lane 2 no tempo 1.5s
+2.0,3    // Nota na lane 3 no tempo 2.0s
+2.5,0    // Nota na lane 0 no tempo 2.5s
+3.0,1    // Nota na lane 1 no tempo 3.0s

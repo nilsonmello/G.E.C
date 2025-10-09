@@ -5,7 +5,6 @@ public class RhythmTarget : MonoBehaviour
     public float targetTime;
     public float approachSpeed = 5f;
     public Transform hitArea;
-
     private bool wasHit = false;
     private RhythmManager rhythmManager;
     private RhythmKeyButton laneButton;

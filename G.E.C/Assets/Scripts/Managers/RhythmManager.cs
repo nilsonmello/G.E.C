@@ -10,7 +10,6 @@ public class RhythmManager : MonoBehaviour
     public int combo = 0;
     public int score = 0;
     public List<RhythmKeyButton> keyButtons = new List<RhythmKeyButton>();
-
     private float beatInterval;
     private float songPosition;
     private bool isPlaying = false;
@@ -64,7 +63,7 @@ public class RhythmManager : MonoBehaviour
         UpdateUI();
     }
 
-    private void UpdateUI()
+    public void UpdateUI()
     {
         Debug.Log($"Score: {score} | Combo: {combo}x");
     }

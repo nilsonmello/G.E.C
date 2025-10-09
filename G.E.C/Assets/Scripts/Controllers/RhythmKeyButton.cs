@@ -29,16 +29,13 @@ public class RhythmKeyButton : MonoBehaviour
 
     private void Update()
     {
-        //if can press the button and is pressing the activation key
         if (!isPressed && Input.GetKeyDown(activationKey))
         {
-            //invoke event to press and find the closest target on the line
             isPressed = true;
             onPress?.Invoke();
-            Debug.Log($"🎹 {activationKey} Pressed - Targets: {targetsInRange.Count}");
+            Debug.Log($"{activationKey} Pressed - Targets: {targetsInRange.Count}");
             FindClosestTargetAndHit();
         }
-        //if released, invoke on release event
         if (isPressed && Input.GetKeyUp(activationKey))
         {
             isPressed = false;
@@ -48,10 +45,8 @@ public class RhythmKeyButton : MonoBehaviour
 
     private void FindClosestTargetAndHit()
     {
-        //if theres no targets
         if (targetsInRange.Count == 0)
         {
-            //invoke onmiss and return
             onMiss?.Invoke();
             Debug.Log($"{activationKey}: there is no target in the area");
             return;
