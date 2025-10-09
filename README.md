@@ -19,11 +19,15 @@ Assets/
 ├── Fonts/                      # Arquivos de fontes e assets de texto
 │
 ├── Resources/
-│ ├── Prefabs/                  # Objetos reutilizáveis e instanciáveis
+│ ├── Prefabs/                 # Objetos reutilizáveis e instanciáveis
+│       └── Menu               # Prefabs de cenas de menu
+│       └── Gameplay           # Prefab de objetos de gameplay
+│
 │ └── ScriptableObjects/        # Dados e configurações de jogo
 │ └── Audio/                    # Sons para música e UI de jogo
-│       └── Music
-│       └── UI
+│       └── Music               # Musicas de menu e jogo
+│       └── UI                  # Sons de Ui, vozes e efeitos
+│
 ├── Scripts/
 │ ├── Classes/                  # Classes auxiliares e estruturas de dados
 │ ├── Controllers/              # Controle de input, câmera e lógica principal
