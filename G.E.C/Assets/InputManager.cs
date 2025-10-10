@@ -7,7 +7,9 @@ public class InputManager : MonoBehaviour
 {
     public RectTransform judgmentLine;
     public TextMeshProUGUI scoreText;
+    public TextMeshProUGUI comboText;
     private int score = 0;
+    private int combo = 0;
     private List<TargetController> activeTargets = new List<TargetController>();
 
     void Start()
@@ -65,10 +67,30 @@ public class InputManager : MonoBehaviour
         }
     }
 
+    private void UpdateCombo()
+    {
+        if (comboText != null)
+        {
+            comboText.text = "Combo: " + combo;
+        }
+    }
+
     public void AddScore(int points)
     {
         score += points;
         UpdateScore();
+    }
+
+    public void AddCombo()
+    {
+        combo++;
+        UpdateCombo();
+    }
+
+    public void ResetCombo()
+    {
+        combo = 0;
+        UpdateCombo();
     }
 
     public void AddActiveTarget(TargetController target)

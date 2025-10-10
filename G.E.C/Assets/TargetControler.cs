@@ -117,6 +117,7 @@ public class TargetController : MonoBehaviour
         {
             manager.RemoveActiveTarget(this);
             manager.AddScore(100);
+            manager.AddCombo();
         }
         if (hitEffect) Instantiate(hitEffect, transform.position, Quaternion.identity);
 
@@ -134,6 +135,7 @@ public class TargetController : MonoBehaviour
         {
             manager.RemoveActiveTarget(this);
             manager.AddScore(50);
+            manager.ResetCombo();
         }
         if (hitEffect) Instantiate(hitEffect, transform.position, Quaternion.identity);
 
@@ -151,6 +153,7 @@ public class TargetController : MonoBehaviour
         {
             manager.RemoveActiveTarget(this);
             manager.AddScore(0);
+            manager.ResetCombo();
         }
 
         Destroy(gameObject, 0.2f);
