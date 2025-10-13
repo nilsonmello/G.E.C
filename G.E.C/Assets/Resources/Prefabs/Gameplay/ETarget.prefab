@@ -173,7 +173,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 100, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1135773760903977383
 CanvasRenderer:
@@ -227,9 +227,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TargetController
   requiredKey: 101
   speed: 200
-  judgmentZonePerfect: 20
-  judgmentZoneGood: 50
+  judgmentZonePerfect: 80
+  judgmentZoneGood: 130
+  JudgementZoneMiss: 400
   judgmentLine: {fileID: 0}
   hitEffect: {fileID: 0}
   isHit: 0
+  inputLocked: 0
   rectTransform: {fileID: 0}
+  targetType: 1
+  holdTime: 0
+  requiredHoldTime: 0.5

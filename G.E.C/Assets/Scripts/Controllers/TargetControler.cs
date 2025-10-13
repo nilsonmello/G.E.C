@@ -2,6 +2,12 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 
+public enum TargetType
+{
+    Tap,
+    Hold
+}
+
 public class TargetController : MonoBehaviour
 {
     public KeyCode requiredKey;
@@ -21,7 +27,10 @@ public class TargetController : MonoBehaviour
     private Color perfectColor = new Color(1f, 0f, 1f, 1f);
     private Color goodColor = new Color(1f, 0.5f, 0.8f, 1f);
     private Color missColor = new Color(0.5f, 0.5f, 0.5f, 1f);
+    public TargetType targetType = TargetType.Tap;
 
+    [SerializeField] private float holdTime = 0f;
+    [SerializeField] private float requiredHoldTime = 1.0f; 
     void Start()
     {
         rectTransform = GetComponent<RectTransform>();
@@ -180,5 +189,54 @@ public class TargetController : MonoBehaviour
             KeyCode.R => Color.yellow,
             _ => Color.white
         };
+    }
+
+    public void OnPressStart()
+    {
+        if (targetType == TargetType.Tap)
+        {
+            CheckHit();
+        }
+        else if (targetType == TargetType.Hold)
+        {
+            holdTime = 0f;
+            Debug.Log("holding" + requiredKey);
+        }
+    }
+
+    public void OnPressHold()
+    {
+        if (targetType == TargetType.Hold && !isHit)
+        {
+            holdTime += Time.deltaTime;
+        }
+    }
+
+    public void OnPressRelease()
+    {
+        if (targetType == TargetType.Hold && !isHit)
+        {
+            if (judgmentLine == null) return;
+
+            float yTarget = rectTransform.anchoredPosition.y;
+            float yLine = judgmentLine.anchoredPosition.y;
+            float distanceToLine = Mathf.Abs(yTarget - yLine);
+
+            if (holdTime >= requiredHoldTime)
+            {
+                if (distanceToLine <= judgmentZonePerfect)
+                    Perfect();
+                else if (distanceToLine <= judgmentZoneGood)
+                    Good();
+                else
+                    Miss();
+            }
+            else
+            {
+                Good();
+            }
+
+            Debug.Log("holded for: " + holdTime);
+        }
     }
 }
