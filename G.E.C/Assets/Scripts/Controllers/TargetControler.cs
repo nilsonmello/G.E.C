@@ -176,20 +176,19 @@ public class TargetController : MonoBehaviour
         }
     }
 
-public void CheckHit()
-{
-    if (isHit || inputLocked || judgmentLine == null) return;
+    public void CheckHit()
+    {
+        if (isHit || inputLocked || judgmentLine == null) return;
 
-    float distanceToLine = Mathf.Abs(rectTransform.anchoredPosition.y - judgmentLine.anchoredPosition.y);
+        float distanceToLine = Mathf.Abs(rectTransform.anchoredPosition.y - judgmentLine.anchoredPosition.y);
 
-    if (distanceToLine > judgmentZoneGood) return;
+        if (distanceToLine > judgmentZoneGood) return;
 
-    if (distanceToLine <= judgmentZonePerfect)
-        Perfect();
-    else
-        Good();
-}
-
+        if (distanceToLine <= judgmentZonePerfect)
+            Perfect();
+        else
+            Good();
+    }
 
     private void Perfect()
     {

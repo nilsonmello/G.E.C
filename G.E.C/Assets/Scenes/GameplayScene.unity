@@ -444,14 +444,94 @@ MonoBehaviour:
   - {fileID: 8003286702135324434, guid: b0fba0d6caf81a84c8b7f5d5b5b0f278, type: 3}
   - {fileID: 8424590141768587143, guid: d2a464f33581dc34986a37bc3cd020e7, type: 3}
   - {fileID: 3754451390060224126, guid: 1b20fb801733ac64fb44523c16ba8896, type: 3}
-  judgmentLine: {fileID: 1689780309}
   lanePositionsX:
   - 0
   - 0
   - 0
   - 0
   spawnY: 800
+  judgmentLine: {fileID: 1689780309}
   mapFileName: map1.json
+--- !u!1 &1180769562
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1180769563}
+  m_Layer: 0
+  m_Name: EndIngredient
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1180769563
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1180769562}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.92, y: -5.02, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1678516789
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1678516791}
+  - component: {fileID: 1678516790}
+  m_Layer: 0
+  m_Name: SpawnerIngredient
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1678516790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1678516789}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b8cbb690f81f1240a6b8deafc172755, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParabolaSpawner
+  prefabToSpawn: {fileID: 7559763273649800605, guid: f18a438eb30eb7b4c86b9c1a8072786f, type: 3}
+  startPoint: {fileID: 1678516791}
+  endPoint: {fileID: 1180769563}
+  height: 5
+  duration: 1
+--- !u!4 &1678516791
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1678516789}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 8.68, y: -5.06, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1689780308
 GameObject:
   m_ObjectHideFlags: 0
@@ -862,3 +942,5 @@ SceneRoots:
   - {fileID: 2103802779}
   - {fileID: 2117481565}
   - {fileID: 2123790275}
+  - {fileID: 1678516791}
+  - {fileID: 1180769563}
