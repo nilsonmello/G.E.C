@@ -196,15 +196,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 1
+  m_Sprite: {fileID: -509121455344678070, guid: f5e35a41164b7a84d91a4c02d48f7d45, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -227,7 +227,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TargetController
   rectTransform: {fileID: 0}
   requiredKey: 101
-  keyText: {fileID: 2384992775424200298}
   speed: 200
   judgmentZonePerfect: 80
   judgmentZoneGood: 130
@@ -239,3 +238,4 @@ MonoBehaviour:
   targetType: 1
   holdTime: 0
   requiredHoldTime: 0.5
+  keyText: {fileID: 2384992775424200298}

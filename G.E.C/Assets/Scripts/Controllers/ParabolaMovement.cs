@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ParabolaMover : MonoBehaviour
@@ -6,6 +7,8 @@ public class ParabolaMover : MonoBehaviour
     private Vector3 endPoint;
     private float height;
     private float duration;
+    public GameObject prefabToSpawn;
+    public bool hasSpawned = false;
 
     private float time;
 
@@ -18,7 +21,7 @@ public class ParabolaMover : MonoBehaviour
         time = 0f;
     }
 
-    void Update()
+    void FixedUpdate()
     {
         if (time < duration)
         {
@@ -34,6 +37,26 @@ public class ParabolaMover : MonoBehaviour
         else
         {
             Destroy(gameObject);
+        }
+    }
+
+    void OnMouseEnter()
+    {
+        if (!hasSpawned)
+        {
+            hasSpawned = true;
+            Spawn();
+        }
+
+        Destroy(gameObject);
+    }
+    
+    public void Spawn()
+    {
+        for(int i = 0; i < 2; i++)
+        {
+
+            Instantiate(prefabToSpawn, transform.position, Quaternion.identity);
         }
     }
 }
