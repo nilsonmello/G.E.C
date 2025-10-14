@@ -225,11 +225,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee6fe89d369a1254c9d691a330e6470e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TargetController
+  rectTransform: {fileID: 0}
   requiredKey: 119
+  keyText: {fileID: 5208859754664107387}
   speed: 200
   judgmentZonePerfect: 20
   judgmentZoneGood: 50
+  JudgementZoneMiss: 400
   judgmentLine: {fileID: 0}
   hitEffect: {fileID: 0}
   isHit: 0
-  rectTransform: {fileID: 0}
+  inputLocked: 0
+  targetType: 0
+  holdTime: 0
+  requiredHoldTime: 1

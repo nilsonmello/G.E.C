@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections;
+using TMPro;
 
 public enum TargetType
 {
@@ -10,16 +10,16 @@ public enum TargetType
 
 public class TargetController : MonoBehaviour
 {
+    [HideInInspector] public RectTransform rectTransform;
     public KeyCode requiredKey;
-    public float speed = 150f;
-    public float judgmentZonePerfect = 50f;
-    public float judgmentZoneGood = 150f;
+    public float speed = 200f;
+    public float judgmentZonePerfect = 20f;
+    public float judgmentZoneGood = 50f;
     public float JudgementZoneMiss = 400f;
     public RectTransform judgmentLine;
     public GameObject hitEffect;
     [HideInInspector] public bool isHit = false;
     [HideInInspector] public bool inputLocked = false;
-    [HideInInspector] public RectTransform rectTransform;
 
     private Image targetImage;
     private Color originalColor = Color.white;
@@ -27,32 +27,31 @@ public class TargetController : MonoBehaviour
     private Color perfectColor = new Color(1f, 0f, 1f, 1f);
     private Color goodColor = new Color(1f, 0.5f, 0.8f, 1f);
     private Color missColor = new Color(0.5f, 0.5f, 0.5f, 1f);
+
     public TargetType targetType = TargetType.Tap;
 
-    [SerializeField] private float holdTime = 0f;
-    [SerializeField] private float requiredHoldTime = 1.0f; 
-    void Start()
+    [SerializeField] public float holdTime = 0f;
+    [SerializeField] public float requiredHoldTime = 1.0f;
+
+    public TextMeshProUGUI keyText;
+
+    void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
         targetImage = GetComponent<Image>();
+
         if (targetImage == null)
-        {
-            Debug.LogError("target needs an image component");
-            return;
-        }
+            Debug.LogError("target need a image component");
 
-        Color fallbackColor = new Color(originalColor.r, originalColor.g, originalColor.b, 1f);
-        targetImage.color = fallbackColor;
-
-        if (judgmentLine == null)
-        {
-            Debug.LogError("JudgmentLine not found");
-        }
+        if (targetImage != null)
+            targetImage.color = originalColor;
     }
+
+    void Start() { }
 
     void Update()
     {
-        if (!isHit)
+        if (!isHit && rectTransform != null)
         {
             rectTransform.anchoredPosition += Vector2.down * speed * Time.deltaTime;
             UpdateVisualIndicator();
@@ -63,14 +62,10 @@ public class TargetController : MonoBehaviour
                 float yLine = judgmentLine.anchoredPosition.y;
 
                 if (yTarget < yLine - judgmentZoneGood && !inputLocked)
-                {
                     inputLocked = true;
-                }
 
                 if (yTarget < yLine - JudgementZoneMiss)
-                {
                     Miss();
-                }
             }
         }
     }
@@ -79,104 +74,58 @@ public class TargetController : MonoBehaviour
     {
         if (targetImage == null || judgmentLine == null || isHit) return;
 
-        float yTarget = rectTransform.anchoredPosition.y;
-        float yLine = judgmentLine.anchoredPosition.y;
-        float distanceToLine = Mathf.Abs(yTarget - yLine);
-
-        Color newColor = new Color(originalColor.r, originalColor.g, originalColor.b, 1f);
+        float distanceToLine = Mathf.Abs(rectTransform.anchoredPosition.y - judgmentLine.anchoredPosition.y);
+        Color newColor = originalColor;
 
         if (distanceToLine <= judgmentZonePerfect)
-        {
             newColor = perfectColor;
-        }
         else if (distanceToLine <= judgmentZoneGood)
-        {
             newColor = goodColor;
-        }
 
         targetImage.color = newColor;
     }
 
-    public void CheckHit()
+    public void ApplyNoteData(NoteData note)
     {
-        if (isHit || inputLocked || judgmentLine == null) return;
+        if (rectTransform == null)
+            rectTransform = GetComponent<RectTransform>();
 
-        float yTarget = rectTransform.anchoredPosition.y;
-        float yLine = judgmentLine.anchoredPosition.y;
-        float distanceToLine = Mathf.Abs(yTarget - yLine);
+        rectTransform.sizeDelta = new Vector2(note.width, note.height);
+        speed = note.speed;
+        judgmentZonePerfect = note.judgmentPerfect;
+        judgmentZoneGood = note.judgmentGood;
+        JudgementZoneMiss = note.judgmentMiss;
+        requiredHoldTime = note.requiredHoldTime;
+        targetType = (TargetType)System.Enum.Parse(typeof(TargetType), note.type);
 
-        if (distanceToLine > 300f) return;
-
-        if (distanceToLine <= judgmentZonePerfect)
-            Perfect();
-        else if (distanceToLine <= judgmentZoneGood)
-            Good();
-        else
-            Miss();
-    }
-
-    private void Perfect()
-    {
-        isHit = true;
-        if (targetImage != null)
-            targetImage.color = perfectColor;
-
-        InputManager manager = FindAnyObjectByType<InputManager>();
-        if (manager != null)
-        {
-            manager.RemoveActiveTarget(this);
-            manager.AddScore(100);
-            manager.AddCombo();
-        }
-        if (hitEffect) Instantiate(hitEffect, transform.position, Quaternion.identity);
-
-        Destroy(gameObject, 0.2f);
-    }
-
-    private void Good()
-    {
-        isHit = true;
-        if (targetImage != null)
-            targetImage.color = goodColor;
-
-        InputManager manager = FindAnyObjectByType<InputManager>();
-        if (manager != null)
-        {
-            manager.RemoveActiveTarget(this);
-            manager.AddScore(50);
-            manager.ResetCombo();
-        }
-        if (hitEffect) Instantiate(hitEffect, transform.position, Quaternion.identity);
-
-        Destroy(gameObject, 0.2f);
-    }
-
-    private void Miss()
-    {
-        isHit = true;
-        if (targetImage != null)
-            targetImage.color = missColor;
-
-        InputManager manager = FindAnyObjectByType<InputManager>();
-        if (manager != null)
-        {
-            manager.RemoveActiveTarget(this);
-            manager.AddScore(0);
-            manager.ResetCombo();
-        }
-
-        Destroy(gameObject, 0.2f);
+        if (keyText != null)
+            keyText.text = KeyToString(requiredKey);
     }
 
     public void SetRequiredKey(KeyCode key)
     {
         requiredKey = key;
+
         if (targetImage != null)
         {
             originalColor = GetColorForKey(key);
-            Color appliedColor = new Color(originalColor.r, originalColor.g, originalColor.b, 1f);
-            targetImage.color = appliedColor;
+            targetImage.color = originalColor;
         }
+
+        if (keyText != null)
+            keyText.text = KeyToString(key);
+    }
+
+    private string KeyToString(KeyCode key)
+    {
+        return key switch
+        {
+            KeyCode.Q => "Q",
+            KeyCode.W => "W",
+            KeyCode.E => "E",
+            KeyCode.R => "R",
+            _ => key.ToString()
+        };
     }
 
     private Color GetColorForKey(KeyCode key)
@@ -194,33 +143,22 @@ public class TargetController : MonoBehaviour
     public void OnPressStart()
     {
         if (targetType == TargetType.Tap)
-        {
             CheckHit();
-        }
         else if (targetType == TargetType.Hold)
-        {
             holdTime = 0f;
-            Debug.Log("holding" + requiredKey);
-        }
     }
 
     public void OnPressHold()
     {
         if (targetType == TargetType.Hold && !isHit)
-        {
             holdTime += Time.deltaTime;
-        }
     }
 
     public void OnPressRelease()
     {
-        if (targetType == TargetType.Hold && !isHit)
+        if (targetType == TargetType.Hold && !isHit && judgmentLine != null)
         {
-            if (judgmentLine == null) return;
-
-            float yTarget = rectTransform.anchoredPosition.y;
-            float yLine = judgmentLine.anchoredPosition.y;
-            float distanceToLine = Mathf.Abs(yTarget - yLine);
+            float distanceToLine = Mathf.Abs(rectTransform.anchoredPosition.y - judgmentLine.anchoredPosition.y);
 
             if (holdTime >= requiredHoldTime)
             {
@@ -235,8 +173,71 @@ public class TargetController : MonoBehaviour
             {
                 Good();
             }
-
-            Debug.Log("holded for: " + holdTime);
         }
+    }
+
+public void CheckHit()
+{
+    if (isHit || inputLocked || judgmentLine == null) return;
+
+    float distanceToLine = Mathf.Abs(rectTransform.anchoredPosition.y - judgmentLine.anchoredPosition.y);
+
+    if (distanceToLine > judgmentZoneGood) return;
+
+    if (distanceToLine <= judgmentZonePerfect)
+        Perfect();
+    else
+        Good();
+}
+
+
+    private void Perfect()
+    {
+        isHit = true;
+        if (targetImage != null) targetImage.color = perfectColor;
+
+        var manager = FindAnyObjectByType<InputManager>();
+        if (manager != null)
+        {
+            manager.RemoveActiveTarget(this);
+            manager.AddScore(100);
+            manager.AddCombo();
+        }
+        if (hitEffect) Instantiate(hitEffect, transform.position, Quaternion.identity);
+
+        Destroy(gameObject, 0.2f);
+    }
+
+    private void Good()
+    {
+        isHit = true;
+        if (targetImage != null) targetImage.color = goodColor;
+
+        var manager = FindAnyObjectByType<InputManager>();
+        if (manager != null)
+        {
+            manager.RemoveActiveTarget(this);
+            manager.AddScore(50);
+            manager.ResetCombo();
+        }
+        if (hitEffect) Instantiate(hitEffect, transform.position, Quaternion.identity);
+
+        Destroy(gameObject, 0.2f);
+    }
+
+    private void Miss()
+    {
+        isHit = true;
+        if (targetImage != null) targetImage.color = missColor;
+
+        var manager = FindAnyObjectByType<InputManager>();
+        if (manager != null)
+        {
+            manager.RemoveActiveTarget(this);
+            manager.AddScore(0);
+            manager.ResetCombo();
+        }
+
+        Destroy(gameObject, 0.2f);
     }
 }

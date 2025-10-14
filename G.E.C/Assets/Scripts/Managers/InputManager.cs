@@ -13,12 +13,6 @@ public class InputManager : MonoBehaviour
     private int combo = 0;
     private List<TargetController> activeTargets = new List<TargetController>();
 
-    void Start()
-    {
-        if (judgmentLine == null)
-            Debug.LogError("JudgmentLine not found on inputManager");
-    }
-
     void Update()
     {
         HandleKey(KeyCode.Q);
@@ -29,53 +23,31 @@ public class InputManager : MonoBehaviour
 
     private void HandleKey(KeyCode key)
     {
-        if (Input.GetKeyDown(key))
-        {
-            HandlePressStart(key);
-        }
-
-        if (Input.GetKey(key))
-        {
-            HandlePressHold(key);
-        }
-
-        if (Input.GetKeyUp(key))
-        {
-            HandlePressRelease(key);
-        }
+        if (Input.GetKeyDown(key)) HandlePressStart(key);
+        if (Input.GetKey(key)) HandlePressHold(key);
+        if (Input.GetKeyUp(key)) HandlePressRelease(key);
     }
 
     private void HandlePressStart(KeyCode key)
     {
-        TargetController target = GetClosestTarget(key);
-        if (target != null)
-        {
-            target.OnPressStart();
-        }
+        TargetController target = GetClosestTargetInZone(key);
+        target?.OnPressStart();
     }
 
     private void HandlePressHold(KeyCode key)
     {
-        TargetController target = GetClosestTarget(key);
-        if (target != null)
-        {
-            target.OnPressHold();
-        }
+        TargetController target = GetClosestTargetInZone(key);
+        target?.OnPressHold();
     }
 
     private void HandlePressRelease(KeyCode key)
     {
-        TargetController target = GetClosestTarget(key);
-        if (target != null)
-        {
-            target.OnPressRelease();
-        }
+        TargetController target = GetClosestTargetInZone(key);
+        target?.OnPressRelease();
     }
 
-    private TargetController GetClosestTarget(KeyCode key)
+    private TargetController GetClosestTargetInZone(KeyCode key)
     {
-        if (activeTargets.Count == 0) return null;
-
         var validTargets = activeTargets.Where(t => t != null && !t.isHit && t.requiredKey == key).ToList();
         if (validTargets.Count == 0) return null;
 
@@ -85,7 +57,7 @@ public class InputManager : MonoBehaviour
         foreach (var t in validTargets)
         {
             float dist = Mathf.Abs(t.rectTransform.anchoredPosition.y - judgmentLine.anchoredPosition.y);
-            if (dist < minDistance)
+            if (dist < minDistance && dist <= t.judgmentZoneGood)
             {
                 minDistance = dist;
                 closest = t;
@@ -98,23 +70,20 @@ public class InputManager : MonoBehaviour
     public void AddScore(int points)
     {
         score += points;
-        UpdateScore();
+        scoreText.text = "Score: " + score;
     }
 
     public void AddCombo()
     {
         combo++;
-        UpdateCombo();
+        comboText.text = "Combo: " + combo;
     }
 
     public void ResetCombo()
     {
         combo = 0;
-        UpdateCombo();
+        comboText.text = "Combo: " + combo;
     }
-
-    private void UpdateScore() => scoreText.text = "Score: " + score;
-    private void UpdateCombo() => comboText.text = "Combo: " + combo;
 
     public void AddActiveTarget(TargetController target)
     {

@@ -1,0 +1,27 @@
+using System;
+using System.Collections.Generic;
+
+[Serializable]
+public class NoteData
+{
+    public float time;
+    public int lane;
+    public string type;
+    public float duration;
+    public float width = 100;
+    public float height = 100;
+    public float speed = 200;
+    public float judgmentPerfect = 20;
+    public float judgmentGood = 50;
+    public float judgmentMiss = 400;
+    public float requiredHoldTime = 0;
+}
+
+[Serializable]
+public class MapData
+{
+    public string song;
+    public float bpm;
+    public float offset;
+    public List<NoteData> notes;
+}

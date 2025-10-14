@@ -444,15 +444,14 @@ MonoBehaviour:
   - {fileID: 8003286702135324434, guid: b0fba0d6caf81a84c8b7f5d5b5b0f278, type: 3}
   - {fileID: 8424590141768587143, guid: d2a464f33581dc34986a37bc3cd020e7, type: 3}
   - {fileID: 3754451390060224126, guid: 1b20fb801733ac64fb44523c16ba8896, type: 3}
-  spawnPoint: {fileID: 0}
-  spawnInterval: 1
   judgmentLine: {fileID: 1689780309}
-  spawnY: 600
   lanePositionsX:
   - 0
   - 0
   - 0
   - 0
+  spawnY: 800
+  mapFileName: map1.json
 --- !u!1 &1689780308
 GameObject:
   m_ObjectHideFlags: 0

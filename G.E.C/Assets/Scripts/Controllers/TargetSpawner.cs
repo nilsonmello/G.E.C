@@ -1,53 +1,103 @@
 using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
 
 public class TargetSpawner : MonoBehaviour
 {
+    [Header("Prefabs")]
     public GameObject[] targetPrefabs;
-    public RectTransform spawnPoint;
-    public float spawnInterval = 2.5f;
+
+    [Header("Lanes and Spawn")]
+    public float[] lanePositionsX = { -200f, -60f, 60f, 200f };
+    public float spawnY = 500f;
     public RectTransform judgmentLine;
 
-    [Header("Spawn Settings")]
-    public float spawnY = 500f;
-    public float[] lanePositionsX = { -200f, -60f, 60f, 200f };
+    [Header("Map")]
+    public string mapFileName = "map1.json";
+
+    private MapData currentMap;
+    private AudioSource audioSource;
 
     void Start()
     {
-        spawnPoint = GetComponent<RectTransform>();
-        if (judgmentLine == null)
+        audioSource = GetComponent<AudioSource>();
+        currentMap = MapLoader.LoadMap(mapFileName);
+
+        if (currentMap == null)
         {
-            Debug.LogError("JudgmentLine not find on the spawner");
+            Debug.LogError("fail to load map");
+            return;
         }
-        StartCoroutine(SpawnTargets());
+
+        StartCoroutine(SpawnMap());
     }
 
-    IEnumerator SpawnTargets()
+    IEnumerator SpawnMap()
     {
-        while (true)
+        yield return new WaitForSeconds(currentMap.offset);
+
+        if (audioSource != null && !string.IsNullOrEmpty(currentMap.song))
         {
-            int randomIndex = Random.Range(0, targetPrefabs.Length);
-            GameObject newTarget = Instantiate(targetPrefabs[randomIndex], transform);
-
-            TargetController controller = newTarget.GetComponent<TargetController>();
-            if (controller != null)
+            AudioClip clip = Resources.Load<AudioClip>(currentMap.song);
+            if (clip != null)
             {
-                controller.judgmentLine = judgmentLine;
-                KeyCode[] keys = { KeyCode.Q, KeyCode.W, KeyCode.E, KeyCode.R };
-                controller.SetRequiredKey(keys[randomIndex]);
-
-                InputManager manager = FindAnyObjectByType<InputManager>();
-                if (manager != null)
-                {
-                    manager.AddActiveTarget(controller);
-                }
+                audioSource.clip = clip;
+                audioSource.Play();
             }
-
-            RectTransform targetRect = newTarget.GetComponent<RectTransform>();
-            float laneX = lanePositionsX[randomIndex];
-            targetRect.anchoredPosition = new Vector2(laneX, spawnY);
-
-            yield return new WaitForSeconds(spawnInterval);
+            else
+            {
+                Debug.LogError($"music not found '{currentMap.song}'");
+            }
         }
+
+        float startTime = Time.time;
+
+        foreach (var note in currentMap.notes)
+        {
+            float delay = note.time - (Time.time - startTime);
+            if (delay > 0f)
+                yield return new WaitForSeconds(delay);
+
+            SpawnTarget(note);
+        }
+    }
+
+    void SpawnTarget(NoteData note)
+    {
+        if (note.lane < 0 || note.lane >= lanePositionsX.Length) return;
+
+        GameObject prefab = targetPrefabs[0];
+        if (note.type == "Hold" && targetPrefabs.Length > 1)
+            prefab = targetPrefabs[1];
+
+        GameObject newTarget = Instantiate(prefab, transform);
+        TargetController controller = newTarget.GetComponent<TargetController>();
+
+        if (controller == null)
+        {
+            Debug.LogError("prefab needs a targetController");
+            Destroy(newTarget);
+            return;
+        }
+
+        controller.judgmentLine = judgmentLine;
+
+        if (note.width > 0 && note.height > 0)
+            controller.ApplyNoteData(note);
+
+        controller.SetRequiredKey(GetKeyFromLane(note.lane));
+
+        RectTransform rect = controller.rectTransform;
+        rect.anchoredPosition = new Vector2(lanePositionsX[note.lane], spawnY);
+
+        InputManager manager = FindAnyObjectByType<InputManager>();
+        if (manager != null)
+            manager.AddActiveTarget(controller);
+    }
+
+    KeyCode GetKeyFromLane(int lane)
+    {
+        KeyCode[] keys = { KeyCode.Q, KeyCode.W, KeyCode.E, KeyCode.R };
+        return keys[Mathf.Clamp(lane, 0, keys.Length - 1)];
     }
 }

@@ -1,0 +1,27 @@
+{
+  "song": "music",
+  "bpm": 120,
+  "offset": 1,
+  "notes": [
+    { "time": 1.0, "lane": 0, "type": "Tap",  "width": 100, "height": 100, "speed": 200, "judgmentPerfect": 20, "judgmentGood": 50, "judgmentMiss": 400, "requiredHoldTime": 0 },
+    { "time": 1.7, "lane": 1, "type": "Tap",  "width": 100, "height": 100, "speed": 200, "judgmentPerfect": 20, "judgmentGood": 50, "judgmentMiss": 400, "requiredHoldTime": 0 },
+    { "time": 2.5, "lane": 2, "type": "Hold", "width": 100, "height": 200, "speed": 200, "judgmentPerfect": 60, "judgmentGood": 100, "judgmentMiss": 400, "requiredHoldTime": 0.5 },
+    { "time": 3.3, "lane": 3, "type": "Tap",  "width": 100, "height": 100, "speed": 200, "judgmentPerfect": 20, "judgmentGood": 50, "judgmentMiss": 400, "requiredHoldTime": 0 },
+    { "time": 4.2, "lane": 0, "type": "Tap",  "width": 100, "height": 100, "speed": 200, "judgmentPerfect": 20, "judgmentGood": 50, "judgmentMiss": 400, "requiredHoldTime": 0 },
+    { "time": 5.0, "lane": 1, "type": "Hold", "width": 100, "height": 200, "speed": 200, "judgmentPerfect": 60, "judgmentGood": 100, "judgmentMiss": 400, "requiredHoldTime": 0.6 },
+    { "time": 5.8, "lane": 2, "type": "Tap",  "width": 100, "height": 100, "speed": 200, "judgmentPerfect": 20, "judgmentGood": 50, "judgmentMiss": 400, "requiredHoldTime": 0 },
+    { "time": 6.6, "lane": 3, "type": "Tap",  "width": 100, "height": 100, "speed": 200, "judgmentPerfect": 20, "judgmentGood": 50, "judgmentMiss": 400, "requiredHoldTime": 0 },
+    { "time": 7.5, "lane": 0, "type": "Hold", "width": 100, "height": 180, "speed": 200, "judgmentPerfect": 50, "judgmentGood": 90, "judgmentMiss": 400, "requiredHoldTime": 0.7 },
+    { "time": 8.5, "lane": 1, "type": "Tap",  "width": 100, "height": 100, "speed": 220, "judgmentPerfect": 20, "judgmentGood": 50, "judgmentMiss": 400, "requiredHoldTime": 0 },
+    { "time": 9.5, "lane": 2, "type": "Tap",  "width": 100, "height": 100, "speed": 220, "judgmentPerfect": 20, "judgmentGood": 50, "judgmentMiss": 400, "requiredHoldTime": 0 },
+    { "time": 10.5, "lane": 3, "type": "Hold", "width": 100, "height": 200, "speed": 220, "judgmentPerfect": 70, "judgmentGood": 110, "judgmentMiss": 400, "requiredHoldTime": 0.8 },
+    { "time": 11.5, "lane": 0, "type": "Tap",  "width": 100, "height": 100, "speed": 220, "judgmentPerfect": 20, "judgmentGood": 50, "judgmentMiss": 400, "requiredHoldTime": 0 },
+    { "time": 12.5, "lane": 1, "type": "Tap",  "width": 100, "height": 100, "speed": 220, "judgmentPerfect": 20, "judgmentGood": 50, "judgmentMiss": 400, "requiredHoldTime": 0 },
+    { "time": 13.5, "lane": 2, "type": "Tap",  "width": 100, "height": 100, "speed": 220, "judgmentPerfect": 20, "judgmentGood": 50, "judgmentMiss": 400, "requiredHoldTime": 0 },
+    { "time": 14.5, "lane": 3, "type": "Hold", "width": 100, "height": 200, "speed": 220, "judgmentPerfect": 60, "judgmentGood": 100, "judgmentMiss": 400, "requiredHoldTime": 0.6 },
+    { "time": 15.5, "lane": 0, "type": "Tap", "width": 100, "height": 100, "speed": 230, "judgmentPerfect": 20, "judgmentGood": 50, "judgmentMiss": 400, "requiredHoldTime": 0 },
+    { "time": 16.5, "lane": 1, "type": "Tap", "width": 100, "height": 100, "speed": 230, "judgmentPerfect": 20, "judgmentGood": 50, "judgmentMiss": 400, "requiredHoldTime": 0 },
+    { "time": 17.5, "lane": 2, "type": "Hold", "width": 100, "height": 200, "speed": 230, "judgmentPerfect": 60, "judgmentGood": 100, "judgmentMiss": 400, "requiredHoldTime": 0.7 },
+    { "time": 18.5, "lane": 3, "type": "Hold", "width": 100, "height": 200, "speed": 230, "judgmentPerfect": 60, "judgmentGood": 100, "judgmentMiss": 400, "requiredHoldTime": 0.7 }
+  ]
+}
