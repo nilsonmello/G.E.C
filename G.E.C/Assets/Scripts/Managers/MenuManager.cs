@@ -128,6 +128,15 @@ public class MenuManager : MonoBehaviour
         currentScreen = null;
     }
 
+    public void CloseTabScreen()
+    {
+        string tabScreenId = "3";
+
+        if (currentScreen != null && currentScreen.screenId == tabScreenId && !currentScreen.IsTransitioning())
+        {
+            StartCoroutine(HideCurrentAndReset());
+        }
+    }
 
     public void ShowScreen(string screenId)
     {

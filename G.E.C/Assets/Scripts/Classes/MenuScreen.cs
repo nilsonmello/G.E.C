@@ -22,6 +22,11 @@ public class MenuScreen : MonoBehaviour
         canvasGroup.alpha = 0f;
         gameObject.SetActive(false);
     }
+    
+    public void OnResumeButtonPressed()
+    {
+        MenuManager.Instance.CloseTabScreen();
+    }
 
     public virtual void OnShow()
     {
