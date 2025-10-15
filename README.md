@@ -24,6 +24,7 @@ Assets/
 │       └── Gameplay           # Prefab de objetos de gameplay
 │
 ├── StreamingAssets             # Mapas de nível de música usando .JSON
+│
 │ └── ScriptableObjects/        # Dados e configurações de jogo
 │ └── Audio/                    # Sons para música e UI de jogo
 │       └── Music               # Musicas de menu e jogo
