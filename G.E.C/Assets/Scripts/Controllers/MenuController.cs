@@ -7,14 +7,8 @@ public class MenuController : MonoBehaviour
     [Header("Scene Settings")]
     public string menuSceneName = "MenuScene";
 
-    void Start()
-    {
-        Debug.Log($"MenuController: Target scene is '{menuSceneName}'");
-    }
-
     public void ReturnToMenu()
     {
-        Debug.Log($"Attempting to return to menu: {menuSceneName}");
         
         EnsureTransitionManagerExists();
 
@@ -27,8 +21,6 @@ public class MenuController : MonoBehaviour
         {
             GameObject transitionObj = new GameObject("SceneTransitionManager");
             transitionObj.AddComponent<SceneTransitionManager>();
-            
-            Debug.Log("SceneTransitionManager created automatically");
         }
     }
 

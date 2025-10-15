@@ -1,6 +1,14 @@
 using UnityEngine;
-using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 using System.Collections;
+using System.Collections.Generic;
+
+[System.Serializable]
+public struct SceneInitialScreen
+{
+    public string sceneName;
+    public string screenId;
+}
 
 public class MenuManager : MonoBehaviour
 {
@@ -11,6 +19,9 @@ public class MenuManager : MonoBehaviour
     public List<MenuScreen> sceneScreens = new List<MenuScreen>();
     public Transform screenParent;
 
+    [Header("Initial screens per scene")]
+    public List<SceneInitialScreen> initialScreens;
+
     private Dictionary<string, MenuScreen> screenLookup = new Dictionary<string, MenuScreen>();
     private Stack<MenuScreen> screenHistory = new Stack<MenuScreen>();
     private MenuScreen currentScreen;
@@ -20,7 +31,13 @@ public class MenuManager : MonoBehaviour
     void Awake()
     {
         if (Instance == null) Instance = this;
-        else Destroy(gameObject);
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        DontDestroyOnLoad(gameObject);
 
         foreach (var prefab in screenPrefabs)
         {
@@ -43,23 +60,79 @@ public class MenuManager : MonoBehaviour
                 screenLookup.Add(screen.screenId, screen);
         }
 
-        Debug.Log("Registered screens:");
-        foreach (var kv in screenLookup)
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        HideCurrentScreenImmediate();
+
+        foreach (var entry in initialScreens)
         {
-            Debug.Log($" - {kv.Key}");
+            if (entry.sceneName == scene.name)
+            {
+                if (screenLookup.TryGetValue(entry.screenId, out var screen))
+                    StartCoroutine(ShowScreenDelayed(screen));
+                break;
+            }
         }
     }
 
-    void Start()
+    private IEnumerator ShowScreenDelayed(MenuScreen screen)
     {
-        ShowScreen("1");
+        screen.gameObject.SetActive(true);
+        yield return null;
+        ShowScreen(screen.screenId);
     }
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Tab))
+        {
+            string tabScreenId = "3";
+
+            if (currentScreen != null && currentScreen.screenId != tabScreenId)
+            {
+                return;
+            }
+            ToggleScreen(tabScreenId);
+        }
+    }
+
+    public void ToggleScreen(string screenId)
+    {
+        if (currentScreen != null)
+        {
+            if (currentScreen.screenId == screenId)
+            {
+                if (!currentScreen.IsTransitioning())
+                    StartCoroutine(HideCurrentAndReset());
+            }
+        }
+        else
+        {
+            ShowScreen(screenId);
+        }
+    }
+
+    private IEnumerator HideCurrentAndReset()
+    {
+        MenuScreen screenToHide = currentScreen;
+        screenToHide.OnHide();
+        yield return new WaitUntil(() => !screenToHide.IsTransitioning());
+        currentScreen = null;
+    }
+
 
     public void ShowScreen(string screenId)
     {
         if (isTransitioning)
         {
-            Debug.Log($"transition in progress. Queuing screen: {screenId}");
             pendingScreenId = screenId;
             return;
         }
@@ -74,22 +147,19 @@ public class MenuManager : MonoBehaviour
         if (currentScreen != null)
         {
             currentScreen.OnHide();
-
             yield return new WaitUntil(() => !currentScreen.IsTransitioning() && !currentScreen.gameObject.activeInHierarchy);
-
             screenHistory.Push(currentScreen);
         }
 
         if (screenLookup.TryGetValue(screenId, out var nextScreen))
         {
             currentScreen = nextScreen;
-            currentScreen.OnShow();
 
+            if (!currentScreen.gameObject.activeInHierarchy)
+                currentScreen.gameObject.SetActive(true);
+
+            currentScreen.OnShow();
             yield return new WaitUntil(() => !currentScreen.IsTransitioning());
-        }
-        else
-        {
-            Debug.LogWarning($"screen {screenId} not found!");
         }
 
         isTransitioning = false;
@@ -105,13 +175,7 @@ public class MenuManager : MonoBehaviour
     public void GoBack()
     {
         if (screenHistory.Count > 0 && !isTransitioning)
-        {
             StartCoroutine(TransitionBack());
-        }
-        else
-        {
-            Debug.Log("no previous screen to go back to or transition in progress.");
-        }
     }
 
     private IEnumerator TransitionBack()
@@ -125,11 +189,32 @@ public class MenuManager : MonoBehaviour
         }
 
         currentScreen = screenHistory.Pop();
-        currentScreen.OnShow();
 
+        if (!currentScreen.gameObject.activeInHierarchy)
+            currentScreen.gameObject.SetActive(true);
+
+        currentScreen.OnShow();
         yield return new WaitUntil(() => !currentScreen.IsTransitioning());
 
         isTransitioning = false;
+    }
+
+    public void HideScreen(string screenId)
+    {
+        if (screenLookup.TryGetValue(screenId, out var screen) && screen == currentScreen)
+        {
+            screen.OnHide();
+            currentScreen = null;
+        }
+    }
+
+    public void HideCurrentScreenImmediate()
+    {
+        if (currentScreen != null)
+        {
+            currentScreen.OnHideImmediate();
+            currentScreen = null;
+        }
     }
 
     public bool IsTransitioning()

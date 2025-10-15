@@ -80,21 +80,13 @@ public class SceneTransitionManager : MonoBehaviour
     {
         isTransitioning = true;
 
-        Debug.Log("Starting scene transition to: " + sceneName);
-
         yield return StartCoroutine(Fade(0f, 1f));
-        
-        Debug.Log("Fade In complete, loading scene");
 
         SceneManager.LoadScene(sceneName);
         
         yield return null;
         
-        Debug.Log("Scene loaded, starting Fade Out");
-
         yield return StartCoroutine(Fade(1f, 0f));
-
-        Debug.Log("Scene transition complete");
 
         isTransitioning = false;
     }
