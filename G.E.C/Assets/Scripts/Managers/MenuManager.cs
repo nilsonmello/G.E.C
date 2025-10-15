@@ -59,7 +59,7 @@ public class MenuManager : MonoBehaviour
     {
         if (isTransitioning)
         {
-            Debug.Log($"Transition in progress. Queuing screen: {screenId}");
+            Debug.Log($"transition in progress. Queuing screen: {screenId}");
             pendingScreenId = screenId;
             return;
         }
@@ -89,7 +89,7 @@ public class MenuManager : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning($"Screen {screenId} not found!");
+            Debug.LogWarning($"screen {screenId} not found!");
         }
 
         isTransitioning = false;
@@ -110,7 +110,7 @@ public class MenuManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("No previous screen to go back to or transition in progress.");
+            Debug.Log("no previous screen to go back to or transition in progress.");
         }
     }
 

@@ -52,13 +52,34 @@ public class TargetSpawner : MonoBehaviour
 
         float startTime = Time.time;
 
-        foreach (var note in currentMap.notes)
-        {
-            float delay = note.time - (Time.time - startTime);
-            if (delay > 0f)
-                yield return new WaitForSeconds(delay);
+        int noteIndex = 0;
+        int eventIndex = 0;
 
-            SpawnTarget(note);
+        while (noteIndex < currentMap.notes.Count || (currentMap.events != null && eventIndex < currentMap.events.Count))
+        {
+            float elapsed = Time.time - startTime;
+
+            if (noteIndex < currentMap.notes.Count)
+            {
+                NoteData note = currentMap.notes[noteIndex];
+                if (elapsed >= note.time)
+                {
+                    SpawnTarget(note);
+                    noteIndex++;
+                }
+            }
+
+            if (currentMap.events != null && eventIndex < currentMap.events.Count)
+            {
+                EventData evt = currentMap.events[eventIndex];
+                if (elapsed >= evt.time)
+                {
+                    HandleEvent(evt);
+                    eventIndex++;
+                }
+            }
+
+            yield return null;
         }
     }
 
@@ -75,7 +96,7 @@ public class TargetSpawner : MonoBehaviour
 
         if (controller == null)
         {
-            Debug.LogError("prefab needs a targetController");
+            Debug.LogError("prefab needs a TargetController");
             Destroy(newTarget);
             return;
         }
@@ -93,6 +114,28 @@ public class TargetSpawner : MonoBehaviour
         InputManager manager = FindAnyObjectByType<InputManager>();
         if (manager != null)
             manager.AddActiveTarget(controller);
+    }
+
+    private void HandleEvent(EventData evt)
+    {
+        if (evt.type == "SpawnParabola")
+        {
+            ParabolaSpawner spawner = FindAnyObjectByType<ParabolaSpawner>();
+            if (spawner != null)
+            {
+                spawner.height = evt.height;
+                spawner.duration = evt.duration;
+                spawner.SpawnObject();
+            }
+            else
+            {
+                Debug.LogError("no parabolaspawner found in scene.");
+            }
+        }
+        else
+        {
+            Debug.LogWarning($"unknown event type: {evt.type}");
+        }
     }
 
     KeyCode GetKeyFromLane(int lane)

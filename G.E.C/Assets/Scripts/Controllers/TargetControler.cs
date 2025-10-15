@@ -41,13 +41,11 @@ public class TargetController : MonoBehaviour
         targetImage = GetComponent<Image>();
 
         if (targetImage == null)
-            Debug.LogError("target need a image component");
+            Debug.LogError("target needs a image component");
 
         if (targetImage != null)
             targetImage.color = originalColor;
     }
-
-    void Start() { }
 
     void Update()
     {
@@ -195,14 +193,18 @@ public class TargetController : MonoBehaviour
         isHit = true;
         if (targetImage != null) targetImage.color = perfectColor;
 
-        var manager = FindAnyObjectByType<InputManager>();
-        if (manager != null)
+        if (ScoreManager.Instance != null)
         {
-            manager.RemoveActiveTarget(this);
-            manager.AddScore(100);
-            manager.AddCombo();
+            ScoreManager.Instance.AddScore(100);
+            ScoreManager.Instance.AddCombo();
         }
-        if (hitEffect) Instantiate(hitEffect, transform.position, Quaternion.identity);
+
+        var inputManager = FindAnyObjectByType<InputManager>();
+        if (inputManager != null)
+            inputManager.RemoveActiveTarget(this);
+
+        if (hitEffect)
+            Instantiate(hitEffect, transform.position, Quaternion.identity);
 
         Destroy(gameObject, 0.2f);
     }
@@ -212,14 +214,18 @@ public class TargetController : MonoBehaviour
         isHit = true;
         if (targetImage != null) targetImage.color = goodColor;
 
-        var manager = FindAnyObjectByType<InputManager>();
-        if (manager != null)
+        if (ScoreManager.Instance != null)
         {
-            manager.RemoveActiveTarget(this);
-            manager.AddScore(50);
-            manager.ResetCombo();
+            ScoreManager.Instance.AddScore(50);
+            ScoreManager.Instance.ResetCombo();
         }
-        if (hitEffect) Instantiate(hitEffect, transform.position, Quaternion.identity);
+
+        var inputManager = FindAnyObjectByType<InputManager>();
+        if (inputManager != null)
+            inputManager.RemoveActiveTarget(this);
+
+        if (hitEffect)
+            Instantiate(hitEffect, transform.position, Quaternion.identity);
 
         Destroy(gameObject, 0.2f);
     }
@@ -229,13 +235,15 @@ public class TargetController : MonoBehaviour
         isHit = true;
         if (targetImage != null) targetImage.color = missColor;
 
-        var manager = FindAnyObjectByType<InputManager>();
-        if (manager != null)
+        if (ScoreManager.Instance != null)
         {
-            manager.RemoveActiveTarget(this);
-            manager.AddScore(0);
-            manager.ResetCombo();
+            ScoreManager.Instance.AddScore(0);
+            ScoreManager.Instance.ResetCombo();
         }
+
+        var inputManager = FindAnyObjectByType<InputManager>();
+        if (inputManager != null)
+            inputManager.RemoveActiveTarget(this);
 
         Destroy(gameObject, 0.2f);
     }

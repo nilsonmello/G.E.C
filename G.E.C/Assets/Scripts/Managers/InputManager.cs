@@ -6,11 +6,7 @@ using System.Linq;
 public class InputManager : MonoBehaviour
 {
     public RectTransform judgmentLine;
-    public TextMeshProUGUI scoreText;
-    public TextMeshProUGUI comboText;
 
-    private int score = 0;
-    private int combo = 0;
     private List<TargetController> activeTargets = new List<TargetController>();
 
     void Update()
@@ -48,7 +44,10 @@ public class InputManager : MonoBehaviour
 
     private TargetController GetClosestTargetInZone(KeyCode key)
     {
-        var validTargets = activeTargets.Where(t => t != null && !t.isHit && t.requiredKey == key).ToList();
+        var validTargets = activeTargets
+            .Where(t => t != null && !t.isHit && t.requiredKey == key)
+            .ToList();
+
         if (validTargets.Count == 0) return null;
 
         TargetController closest = null;
@@ -65,24 +64,6 @@ public class InputManager : MonoBehaviour
         }
 
         return closest;
-    }
-
-    public void AddScore(int points)
-    {
-        score += points;
-        scoreText.text = "Score: " + score;
-    }
-
-    public void AddCombo()
-    {
-        combo++;
-        comboText.text = "Combo: " + combo;
-    }
-
-    public void ResetCombo()
-    {
-        combo = 0;
-        comboText.text = "Combo: " + combo;
     }
 
     public void AddActiveTarget(TargetController target)

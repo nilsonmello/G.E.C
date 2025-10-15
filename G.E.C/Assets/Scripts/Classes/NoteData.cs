@@ -18,10 +18,20 @@ public class NoteData
 }
 
 [Serializable]
+public class EventData
+{
+    public float time;
+    public string type;
+    public float height;
+    public float duration;
+}
+
+[Serializable]
 public class MapData
 {
     public string song;
     public float bpm;
     public float offset;
     public List<NoteData> notes;
+    public List<EventData> events;
 }
