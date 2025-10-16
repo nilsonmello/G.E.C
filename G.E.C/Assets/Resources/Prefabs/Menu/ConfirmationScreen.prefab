@@ -781,7 +781,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db37098ed67bbf24b81239b8c56adfb8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  screenId: ConfirmationScreen
+  screenId: 7
   fadeDuration: 0.3
   canvasGroup: {fileID: 0}
   titleText: {fileID: 1330433686017340632}

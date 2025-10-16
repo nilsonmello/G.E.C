@@ -40,7 +40,6 @@ public class MenuManager : MonoBehaviour
 
         DontDestroyOnLoad(gameObject);
 
-        // Instancia os prefabs de tela globais
         foreach (var prefab in screenPrefabs)
         {
             if (prefab == null) continue;
@@ -52,7 +51,6 @@ public class MenuManager : MonoBehaviour
                 screenLookup.Add(screenInstance.screenId, screenInstance);
         }
 
-        // Registra telas específicas da cena
         foreach (var screen in sceneScreens)
         {
             if (screen == null) continue;
@@ -233,11 +231,9 @@ public class MenuManager : MonoBehaviour
         return isTransitioning;
     }
 
-    // ⚙️ Cria e mostra popup de confirmação
     public ConfirmationPopup ShowConfirmation(string title, string message, Action onConfirm, Action onCancel = null)
     {
-        // Garante que o prefab esteja instanciado
-        if (!screenLookup.ContainsKey("ConfirmationScreen"))
+        if (!screenLookup.ContainsKey("7"))
         {
             var prefab = Resources.Load<ConfirmationPopup>("Prefabs/Menu/ConfirmationScreen");
             if (prefab != null)
@@ -253,11 +249,9 @@ public class MenuManager : MonoBehaviour
             }
         }
 
-        // Mostra a tela
-        ShowScreen("ConfirmationScreen");
+        ShowScreen("7");
 
-        // Configura
-        if (screenLookup.TryGetValue("ConfirmationScreen", out var screen))
+        if (screenLookup.TryGetValue("7", out var screen))
         {
             var popup = screen as ConfirmationPopup;
             popup.Setup(title, message, onConfirm, onCancel);
