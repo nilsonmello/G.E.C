@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
 using System.Collections.Generic;
+using System;
 
 [System.Serializable]
 public struct SceneInitialScreen
@@ -39,6 +40,7 @@ public class MenuManager : MonoBehaviour
 
         DontDestroyOnLoad(gameObject);
 
+        // Instancia os prefabs de tela globais
         foreach (var prefab in screenPrefabs)
         {
             if (prefab == null) continue;
@@ -50,6 +52,7 @@ public class MenuManager : MonoBehaviour
                 screenLookup.Add(screenInstance.screenId, screenInstance);
         }
 
+        // Registra telas específicas da cena
         foreach (var screen in sceneScreens)
         {
             if (screen == null) continue;
@@ -97,9 +100,8 @@ public class MenuManager : MonoBehaviour
             string tabScreenId = "3";
 
             if (currentScreen != null && currentScreen.screenId != tabScreenId)
-            {
                 return;
-            }
+
             ToggleScreen(tabScreenId);
         }
     }
@@ -229,5 +231,40 @@ public class MenuManager : MonoBehaviour
     public bool IsTransitioning()
     {
         return isTransitioning;
+    }
+
+    // ⚙️ Cria e mostra popup de confirmação
+    public ConfirmationPopup ShowConfirmation(string title, string message, Action onConfirm, Action onCancel = null)
+    {
+        // Garante que o prefab esteja instanciado
+        if (!screenLookup.ContainsKey("ConfirmationScreen"))
+        {
+            var prefab = Resources.Load<ConfirmationPopup>("Prefabs/Menu/ConfirmationScreen");
+            if (prefab != null)
+            {
+                var instance = Instantiate(prefab, screenParent);
+                instance.OnHideImmediate();
+                screenLookup.Add(instance.screenId, instance);
+            }
+            else
+            {
+                Debug.LogWarning("ConfirmationPopup prefab not found in Resources/Prefabs/Menu!");
+                return null;
+            }
+        }
+
+        // Mostra a tela
+        ShowScreen("ConfirmationScreen");
+
+        // Configura
+        if (screenLookup.TryGetValue("ConfirmationScreen", out var screen))
+        {
+            var popup = screen as ConfirmationPopup;
+            popup.Setup(title, message, onConfirm, onCancel);
+            return popup;
+        }
+
+        Debug.LogWarning("ConfirmationPopup not found!");
+        return null;
     }
 }

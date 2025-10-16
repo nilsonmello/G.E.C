@@ -51,8 +51,17 @@ public class MenuRouter : MonoBehaviour
         }
     }
 
-    public void QuitGame()
+    public void OnQuitButtonPressed()
     {
-        Application.Quit();
+        MenuManager.Instance.ShowConfirmation(
+        "Sair do Jogo",
+        "Tem certeza que deseja sair?",
+        () => Application.Quit(),
+        () =>
+        { 
+            Debug.Log("Jogador cancelou a saída.");
+            MenuManager.Instance.GoBack();
+        }
+        );
     }
 }
