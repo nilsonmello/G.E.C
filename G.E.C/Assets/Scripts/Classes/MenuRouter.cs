@@ -58,6 +58,19 @@ public class MenuRouter : MonoBehaviour
         "Are you sure you want to quit?",
         () => Application.Quit(),
         () =>
+        {
+            MenuManager.Instance.GoBack();
+        }
+        );
+    }
+    
+        public void OnReturnButtonPressed()
+    {
+        MenuManager.Instance.ShowConfirmation(
+        "Quit Game",
+        "Are you sure you want to quit?",
+        () => GoToGameScene("MenuScene"),
+        () =>
         { 
             MenuManager.Instance.GoBack();
         }

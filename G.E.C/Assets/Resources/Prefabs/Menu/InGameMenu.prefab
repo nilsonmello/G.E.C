@@ -747,7 +747,7 @@ GameObject:
   - component: {fileID: 5306065324829284925}
   - component: {fileID: 1738185139241240380}
   m_Layer: 5
-  m_Name: ConfigButton
+  m_Name: ReturnButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -857,8 +857,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 8539204170825472469}
         m_TargetAssemblyTypeName: MenuRouter, Assembly-CSharp
-        m_MethodName: GoToGameScene
-        m_Mode: 5
+        m_MethodName: OnReturnButtonPressed
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
