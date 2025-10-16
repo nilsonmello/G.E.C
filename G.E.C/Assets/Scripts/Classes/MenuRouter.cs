@@ -67,7 +67,7 @@ public class MenuRouter : MonoBehaviour
         public void OnReturnButtonPressed()
     {
         MenuManager.Instance.ShowConfirmation(
-        "Quit Game",
+        "Return to Main Menu",
         "Are you sure you want to quit?",
         () => GoToGameScene("MenuScene"),
         () =>
