@@ -40,6 +40,8 @@ public class ParabolaMover : MonoBehaviour
 
     void OnMouseEnter()
     {
+        if (Time.timeScale == 0) return;
+
         float mouseX = Input.GetAxis("Mouse X");
         float mouseY = Input.GetAxis("Mouse Y");
         bool isMouseMoving = Mathf.Abs(mouseX) > 0f || Mathf.Abs(mouseY) > 0f;

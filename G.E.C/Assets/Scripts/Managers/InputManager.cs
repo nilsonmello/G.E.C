@@ -11,6 +11,8 @@ public class InputManager : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0) return;
+        
         HandleKey(KeyCode.Q);
         HandleKey(KeyCode.W);
         HandleKey(KeyCode.E);

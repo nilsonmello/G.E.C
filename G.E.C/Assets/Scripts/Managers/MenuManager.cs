@@ -23,6 +23,9 @@ public class MenuManager : MonoBehaviour
     [Header("Initial screens per scene")]
     public List<SceneInitialScreen> initialScreens;
 
+    [Header("Pause Settings")]
+    public string pauseScreenId = "3";
+
     private Dictionary<string, MenuScreen> screenLookup = new Dictionary<string, MenuScreen>();
     private Stack<MenuScreen> screenHistory = new Stack<MenuScreen>();
     private MenuScreen currentScreen;
@@ -39,6 +42,7 @@ public class MenuManager : MonoBehaviour
         }
 
         DontDestroyOnLoad(gameObject);
+        Time.timeScale = 1f; 
 
         foreach (var prefab in screenPrefabs)
         {
@@ -72,6 +76,7 @@ public class MenuManager : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         HideCurrentScreenImmediate();
+        Time.timeScale = 1f;
 
         foreach (var entry in initialScreens)
         {
@@ -93,14 +98,12 @@ public class MenuManager : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Tab))
+        if (Input.GetKeyDown(KeyCode.Escape))
         {
-            string tabScreenId = "3";
-
-            if (currentScreen != null && currentScreen.screenId != tabScreenId)
+            if (currentScreen != null && currentScreen.screenId != pauseScreenId)
                 return;
 
-            ToggleScreen(tabScreenId);
+            ToggleScreen(pauseScreenId);
         }
     }
 
@@ -125,14 +128,18 @@ public class MenuManager : MonoBehaviour
         MenuScreen screenToHide = currentScreen;
         screenToHide.OnHide();
         yield return new WaitUntil(() => !screenToHide.IsTransitioning());
+        
+        if (screenToHide.screenId == pauseScreenId)
+        {
+            Time.timeScale = 1f; 
+        }
+
         currentScreen = null;
     }
 
     public void CloseTabScreen()
     {
-        string tabScreenId = "3";
-
-        if (currentScreen != null && currentScreen.screenId == tabScreenId && !currentScreen.IsTransitioning())
+        if (currentScreen != null && currentScreen.screenId == pauseScreenId && !currentScreen.IsTransitioning())
         {
             StartCoroutine(HideCurrentAndReset());
         }
@@ -163,6 +170,11 @@ public class MenuManager : MonoBehaviour
         if (screenLookup.TryGetValue(screenId, out var nextScreen))
         {
             currentScreen = nextScreen;
+
+            if (currentScreen.screenId == pauseScreenId)
+            {
+                Time.timeScale = 0f; 
+            }
 
             if (!currentScreen.gameObject.activeInHierarchy)
                 currentScreen.gameObject.SetActive(true);
@@ -197,6 +209,11 @@ public class MenuManager : MonoBehaviour
             yield return new WaitUntil(() => !currentScreen.IsTransitioning() && !currentScreen.gameObject.activeInHierarchy);
         }
 
+        if (currentScreen != null && currentScreen.screenId == pauseScreenId)
+        {
+            Time.timeScale = 1f; 
+        }
+
         currentScreen = screenHistory.Pop();
 
         if (!currentScreen.gameObject.activeInHierarchy)
@@ -214,6 +231,11 @@ public class MenuManager : MonoBehaviour
         {
             screen.OnHide();
             currentScreen = null;
+            
+            if (screenId == pauseScreenId)
+            {
+                Time.timeScale = 1f;
+            }
         }
     }
 
@@ -221,6 +243,11 @@ public class MenuManager : MonoBehaviour
     {
         if (currentScreen != null)
         {
+            if (currentScreen.screenId == pauseScreenId)
+            {
+                Time.timeScale = 1f;
+            }
+            
             currentScreen.OnHideImmediate();
             currentScreen = null;
         }

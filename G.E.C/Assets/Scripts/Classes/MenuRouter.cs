@@ -64,7 +64,7 @@ public class MenuRouter : MonoBehaviour
         );
     }
     
-        public void OnReturnButtonPressed()
+    public void OnReturnButtonPressed()
     {
         MenuManager.Instance.ShowConfirmation(
         "Return to Main Menu",

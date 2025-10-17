@@ -84,7 +84,7 @@ public class SceneTransitionManager : MonoBehaviour
 
         SceneManager.LoadScene(sceneName);
         
-        yield return null;
+        yield return null; 
         
         yield return StartCoroutine(Fade(1f, 0f));
 
@@ -101,7 +101,9 @@ public class SceneTransitionManager : MonoBehaviour
         {
             float alpha = Mathf.Lerp(from, to, elapsedTime / fadeDuration);
             fadeImage.color = new Color(0, 0, 0, alpha);
-            elapsedTime += Time.deltaTime;
+            
+            elapsedTime += Time.unscaledDeltaTime; 
+            
             yield return null;
         }
 
