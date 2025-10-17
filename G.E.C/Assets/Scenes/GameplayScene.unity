@@ -680,7 +680,7 @@ MonoBehaviour:
   - 0
   spawnY: 800
   judgmentLine: {fileID: 1689780309}
-  mapFileName: map1.json
+  mapFileName: map2.json
 --- !u!1 &832034776
 GameObject:
   m_ObjectHideFlags: 0
@@ -1216,6 +1216,7 @@ MonoBehaviour:
   m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
   m_RequiresDepthTexture: 0
   m_RequiresColorTexture: 0
+  m_Version: 2
   m_TaaSettings:
     m_Quality: 3
     m_FrameInfluence: 0.1
@@ -1223,7 +1224,6 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
-  m_Version: 2
 --- !u!1 &2117481561
 GameObject:
   m_ObjectHideFlags: 0
