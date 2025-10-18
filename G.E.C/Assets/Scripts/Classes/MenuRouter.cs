@@ -24,6 +24,10 @@ public class MenuRouter : MonoBehaviour
         if (!MenuManager.Instance.IsTransitioning())
         {
             EnsureTransitionManagerExists();
+            
+            MenuManager.Instance.HideCurrentScreenImmediate();
+            Time.timeScale = 1f;
+            
             SceneTransitionManager.Instance.TransitionToScene(sceneName);
         }
     }
@@ -63,15 +67,15 @@ public class MenuRouter : MonoBehaviour
         }
         );
     }
-    
+   
     public void OnReturnButtonPressed()
     {
         MenuManager.Instance.ShowConfirmation(
         "Return to Main Menu",
-        "Are you sure you want to quit?",
+        "Are you sure you want to return to the main menu?",
         () => GoToGameScene("MenuScene"),
         () =>
-        { 
+        {
             MenuManager.Instance.GoBack();
         }
         );

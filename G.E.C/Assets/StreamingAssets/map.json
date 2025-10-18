@@ -1,0 +1,73 @@
+{
+    "song": "music",
+    "bpm": 120.0,
+    "offset": 0.0,
+    "notes": [
+        {
+            "time": 0.0,
+            "lane": 0,
+            "type": "Tap",
+            "duration": 0.0,
+            "width": 100.0,
+            "height": 100.0,
+            "speed": 200.0,
+            "judgmentPerfect": 20.0,
+            "judgmentGood": 50.0,
+            "judgmentMiss": 400.0,
+            "requiredHoldTime": 0.0
+        },
+        {
+            "time": 2.0,
+            "lane": 1,
+            "type": "Tap",
+            "duration": 0.0,
+            "width": 100.0,
+            "height": 100.0,
+            "speed": 200.0,
+            "judgmentPerfect": 20.0,
+            "judgmentGood": 50.0,
+            "judgmentMiss": 400.0,
+            "requiredHoldTime": 0.0
+        },
+        {
+            "time": 3.0,
+            "lane": 0,
+            "type": "Tap",
+            "duration": 0.0,
+            "width": 100.0,
+            "height": 100.0,
+            "speed": 200.0,
+            "judgmentPerfect": 20.0,
+            "judgmentGood": 50.0,
+            "judgmentMiss": 400.0,
+            "requiredHoldTime": 0.0
+        },
+        {
+            "time": 4.0,
+            "lane": 3,
+            "type": "Tap",
+            "duration": 0.0,
+            "width": 100.0,
+            "height": 100.0,
+            "speed": 200.0,
+            "judgmentPerfect": 20.0,
+            "judgmentGood": 50.0,
+            "judgmentMiss": 400.0,
+            "requiredHoldTime": 0.0
+        }
+    ],
+    "events": [
+        {
+            "time": 7.0,
+            "type": "SpawnParabola",
+            "height": 5.0,
+            "duration": 1.0
+        },
+        {
+            "time": 9.0,
+            "type": "SpawnParabola",
+            "height": 5.0,
+            "duration": 1.0
+        }
+    ]
+}

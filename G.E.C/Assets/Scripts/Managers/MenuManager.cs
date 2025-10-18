@@ -42,7 +42,7 @@ public class MenuManager : MonoBehaviour
         }
 
         DontDestroyOnLoad(gameObject);
-        Time.timeScale = 1f; 
+        Time.timeScale = 1f;
 
         foreach (var prefab in screenPrefabs)
         {
@@ -128,10 +128,11 @@ public class MenuManager : MonoBehaviour
         MenuScreen screenToHide = currentScreen;
         screenToHide.OnHide();
         yield return new WaitUntil(() => !screenToHide.IsTransitioning());
-        
+       
         if (screenToHide.screenId == pauseScreenId)
         {
-            Time.timeScale = 1f; 
+            Time.timeScale = 1f;
+            ResumeGameMusic();
         }
 
         currentScreen = null;
@@ -173,7 +174,8 @@ public class MenuManager : MonoBehaviour
 
             if (currentScreen.screenId == pauseScreenId)
             {
-                Time.timeScale = 0f; 
+                Time.timeScale = 0f;
+                PauseGameMusic();
             }
 
             if (!currentScreen.gameObject.activeInHierarchy)
@@ -211,7 +213,8 @@ public class MenuManager : MonoBehaviour
 
         if (currentScreen != null && currentScreen.screenId == pauseScreenId)
         {
-            Time.timeScale = 1f; 
+            Time.timeScale = 1f;
+            ResumeGameMusic();
         }
 
         currentScreen = screenHistory.Pop();
@@ -231,10 +234,11 @@ public class MenuManager : MonoBehaviour
         {
             screen.OnHide();
             currentScreen = null;
-            
+           
             if (screenId == pauseScreenId)
             {
                 Time.timeScale = 1f;
+                ResumeGameMusic();
             }
         }
     }
@@ -246,10 +250,29 @@ public class MenuManager : MonoBehaviour
             if (currentScreen.screenId == pauseScreenId)
             {
                 Time.timeScale = 1f;
+                ResumeGameMusic();
             }
-            
+           
             currentScreen.OnHideImmediate();
             currentScreen = null;
+        }
+    }
+
+    private void PauseGameMusic()
+    {
+        TargetSpawner spawner = FindAnyObjectByType<TargetSpawner>();
+        if (spawner != null)
+        {
+            spawner.OnGamePaused();
+        }
+    }
+
+    private void ResumeGameMusic()
+    {
+        TargetSpawner spawner = FindAnyObjectByType<TargetSpawner>();
+        if (spawner != null)
+        {
+            spawner.OnGameResumed();
         }
     }
 
@@ -271,7 +294,6 @@ public class MenuManager : MonoBehaviour
             }
             else
             {
-                Debug.LogWarning("ConfirmationPopup prefab not found in Resources/Prefabs/Menu!");
                 return null;
             }
         }
@@ -284,8 +306,6 @@ public class MenuManager : MonoBehaviour
             popup.Setup(title, message, onConfirm, onCancel);
             return popup;
         }
-
-        Debug.LogWarning("ConfirmationPopup not found!");
         return null;
     }
 }

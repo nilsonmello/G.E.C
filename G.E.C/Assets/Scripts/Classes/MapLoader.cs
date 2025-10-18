@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.IO;
+using System.Linq;
 
 public static class MapLoader
 {
@@ -17,6 +18,14 @@ public static class MapLoader
         {
             string json = File.ReadAllText(filePath);
             MapData mapData = JsonUtility.FromJson<MapData>(json);
+            
+            if (mapData.musicOffset == 0 && mapData.notes != null && mapData.notes.Count > 0)
+            {
+                float firstNoteTime = mapData.notes.Min(n => n.time);
+                mapData.musicOffset = Mathf.Max(0, firstNoteTime - 2f);
+            }
+
+            
             return mapData;
         }
         catch (System.Exception e)
@@ -32,7 +41,6 @@ public static class MapLoader
         {
             string json = JsonUtility.ToJson(mapData, true);
             File.WriteAllText(filePath, json);
-            Debug.Log($"Map saved successfully: {filePath}");
         }
         catch (System.Exception e)
         {

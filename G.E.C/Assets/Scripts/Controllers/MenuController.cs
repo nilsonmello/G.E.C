@@ -9,9 +9,10 @@ public class MenuController : MonoBehaviour
 
     public void ReturnToMenu()
     {
-        
         EnsureTransitionManagerExists();
 
+        Time.timeScale = 1f;
+        
         SceneTransitionManager.Instance.TransitionToScene(menuSceneName);
     }
 

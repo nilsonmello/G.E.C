@@ -8,9 +8,9 @@ public class SceneTransitionManager : MonoBehaviour
     public static SceneTransitionManager Instance;
 
     [Header("Transition Settings")]
-    public Image fadeImage;
     public float fadeDuration = 1f;
-    
+   
+    private Image persistentFadeImage;
     private bool isTransitioning = false;
 
     void Awake()
@@ -19,7 +19,8 @@ public class SceneTransitionManager : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
-            SetupFadeImage();
+           
+            CreatePersistentFadeCanvas();
         }
         else
         {
@@ -27,45 +28,35 @@ public class SceneTransitionManager : MonoBehaviour
         }
     }
 
-    void SetupFadeImage()
-    {
-        if (fadeImage == null)
-        {
-            CreateFadeCanvas();
-        }
-        
-        fadeImage.gameObject.SetActive(true);
-        fadeImage.raycastTarget = false;
-        fadeImage.color = new Color(0, 0, 0, 0);
-    }
-
-    void CreateFadeCanvas()
+    void CreatePersistentFadeCanvas()
     {
         GameObject canvasObj = new GameObject("TransitionCanvas");
         canvasObj.transform.SetParent(transform);
-        
+       
         Canvas canvas = canvasObj.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = 9999;
-        
+       
         CanvasScaler scaler = canvasObj.AddComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920, 1080);
-        
-        GraphicRaycaster raycaster = canvasObj.AddComponent<GraphicRaycaster>();
+       
+        canvasObj.AddComponent<GraphicRaycaster>();
 
-        GameObject imageObj = new GameObject("FadeImage");
+        GameObject imageObj = new GameObject("PersistentFadeImage");
         imageObj.transform.SetParent(canvasObj.transform);
-        
-        fadeImage = imageObj.AddComponent<Image>();
-        fadeImage.color = new Color(0, 0, 0, 0);
-        fadeImage.raycastTarget = false;
-        
-        RectTransform rect = fadeImage.GetComponent<RectTransform>();
+       
+        persistentFadeImage = imageObj.AddComponent<Image>();
+        persistentFadeImage.color = new Color(0, 0, 0, 0);
+        persistentFadeImage.raycastTarget = false;
+       
+        RectTransform rect = persistentFadeImage.GetComponent<RectTransform>();
         rect.anchorMin = Vector2.zero;
         rect.anchorMax = Vector2.one;
         rect.offsetMin = Vector2.zero;
         rect.offsetMax = Vector2.zero;
+       
+        persistentFadeImage.gameObject.SetActive(true);
     }
 
     public void TransitionToScene(string sceneName)
@@ -82,10 +73,24 @@ public class SceneTransitionManager : MonoBehaviour
 
         yield return StartCoroutine(Fade(0f, 1f));
 
-        SceneManager.LoadScene(sceneName);
-        
-        yield return null; 
-        
+        AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName);
+        asyncLoad.allowSceneActivation = false;
+
+        while (asyncLoad.progress < 0.9f)
+        {
+            yield return null;
+        }
+
+        asyncLoad.allowSceneActivation = true;
+
+        while (!asyncLoad.isDone)
+        {
+            yield return null;
+        }
+
+        yield return null;
+        yield return null;
+
         yield return StartCoroutine(Fade(1f, 0f));
 
         isTransitioning = false;
@@ -93,21 +98,29 @@ public class SceneTransitionManager : MonoBehaviour
 
     private IEnumerator Fade(float from, float to)
     {
-        if (fadeImage == null) yield break;
+        if (persistentFadeImage == null) yield break;
+
+        if (!persistentFadeImage.gameObject.activeInHierarchy)
+            persistentFadeImage.gameObject.SetActive(true);
 
         float elapsedTime = 0f;
 
         while (elapsedTime < fadeDuration)
         {
             float alpha = Mathf.Lerp(from, to, elapsedTime / fadeDuration);
-            fadeImage.color = new Color(0, 0, 0, alpha);
-            
-            elapsedTime += Time.unscaledDeltaTime; 
-            
+            persistentFadeImage.color = new Color(0, 0, 0, alpha);
+           
+            elapsedTime += Time.unscaledDeltaTime;
+           
             yield return null;
         }
 
-        fadeImage.color = new Color(0, 0, 0, to);
+        persistentFadeImage.color = new Color(0, 0, 0, to);
+
+        if (to == 0f)
+        {
+            persistentFadeImage.gameObject.SetActive(false);
+        }
     }
 
     public bool IsTransitioning()

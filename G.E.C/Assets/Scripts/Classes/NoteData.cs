@@ -30,8 +30,10 @@ public class EventData
 public class MapData
 {
     public string song;
+    public string songPath;
     public float bpm;
     public float offset;
+    public float musicOffset;
     public List<NoteData> notes;
     public List<EventData> events;
 }

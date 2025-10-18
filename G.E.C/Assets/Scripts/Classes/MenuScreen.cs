@@ -22,7 +22,7 @@ public class MenuScreen : MonoBehaviour
         canvasGroup.alpha = 0f;
         gameObject.SetActive(false);
     }
-    
+   
     public void OnResumeButtonPressed()
     {
         MenuManager.Instance.CloseTabScreen();
@@ -65,7 +65,7 @@ public class MenuScreen : MonoBehaviour
         while (elapsedTime < fadeDuration)
         {
             canvasGroup.alpha = Mathf.Lerp(0f, 1f, elapsedTime / fadeDuration);
-            elapsedTime += Time.unscaledDeltaTime; 
+            elapsedTime += Time.unscaledDeltaTime;
             yield return null;
         }
 
@@ -82,7 +82,7 @@ public class MenuScreen : MonoBehaviour
         while (elapsedTime < fadeDuration)
         {
             canvasGroup.alpha = Mathf.Lerp(1f, 0f, elapsedTime / fadeDuration);
-            elapsedTime += Time.unscaledDeltaTime; 
+            elapsedTime += Time.unscaledDeltaTime;
             yield return null;
         }
 
