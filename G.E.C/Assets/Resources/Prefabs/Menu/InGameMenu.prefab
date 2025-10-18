@@ -284,6 +284,7 @@ GameObject:
   - component: {fileID: 8167339083481205541}
   - component: {fileID: 5058480592145094426}
   - component: {fileID: 2220337884907933590}
+  - component: {fileID: 3183932020924912088}
   m_Layer: 5
   m_Name: ConfigButton
   m_TagString: Untagged
@@ -405,6 +406,32 @@ MonoBehaviour:
           m_StringArgument: 2
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &3183932020924912088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3158544871137127274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 439030605cfff5e448564ac4aa2b3b45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fadeInDuration: 0.3
+  fadeOutDuration: 0.3
+  appearDelay: 0
+  disappearDelay: 0
+  useScaleEffect: 1
+  hoverScaleMultiplier: 1.05
+  clickScaleMultiplier: 0.95
+  scaleDuration: 0.1
+  useColorEffect: 1
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  hoverColor: {r: 0.9, g: 0.9, b: 0.9, a: 1}
+  clickColor: {r: 0.8, g: 0.8, b: 0.8, a: 1}
+  fadeEase: 1
+  scaleEase: 1
 --- !u!1 &4601621009687128210
 GameObject:
   m_ObjectHideFlags: 0
@@ -417,6 +444,7 @@ GameObject:
   - component: {fileID: 8772213832720431389}
   - component: {fileID: 5879403569792157261}
   - component: {fileID: 7268194018787875620}
+  - component: {fileID: 4946099068601169229}
   m_Layer: 5
   m_Name: StartButton
   m_TagString: Untagged
@@ -538,6 +566,32 @@ MonoBehaviour:
           m_StringArgument: MenuScene
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &4946099068601169229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4601621009687128210}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 439030605cfff5e448564ac4aa2b3b45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fadeInDuration: 0.3
+  fadeOutDuration: 0.3
+  appearDelay: 0
+  disappearDelay: 0
+  useScaleEffect: 1
+  hoverScaleMultiplier: 1.05
+  clickScaleMultiplier: 0.95
+  scaleDuration: 0.1
+  useColorEffect: 1
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  hoverColor: {r: 0.9, g: 0.9, b: 0.9, a: 1}
+  clickColor: {r: 0.8, g: 0.8, b: 0.8, a: 1}
+  fadeEase: 1
+  scaleEase: 1
 --- !u!1 &5591321410144587202
 GameObject:
   m_ObjectHideFlags: 0
@@ -746,6 +800,7 @@ GameObject:
   - component: {fileID: 4188179228570390802}
   - component: {fileID: 5306065324829284925}
   - component: {fileID: 1738185139241240380}
+  - component: {fileID: 3237948496196235085}
   m_Layer: 5
   m_Name: ReturnButton
   m_TagString: Untagged
@@ -867,6 +922,32 @@ MonoBehaviour:
           m_StringArgument: MenuScene
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &3237948496196235085
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8304073748374264024}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 439030605cfff5e448564ac4aa2b3b45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fadeInDuration: 0.3
+  fadeOutDuration: 0.3
+  appearDelay: 0
+  disappearDelay: 0
+  useScaleEffect: 1
+  hoverScaleMultiplier: 1.05
+  clickScaleMultiplier: 0.95
+  scaleDuration: 0.1
+  useColorEffect: 1
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  hoverColor: {r: 0.9, g: 0.9, b: 0.9, a: 1}
+  clickColor: {r: 0.8, g: 0.8, b: 0.8, a: 1}
+  fadeEase: 1
+  scaleEase: 1
 --- !u!1 &8589370201149370485
 GameObject:
   m_ObjectHideFlags: 0

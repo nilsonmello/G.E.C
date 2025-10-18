@@ -31,6 +31,7 @@ public class MenuManager : MonoBehaviour
     private MenuScreen currentScreen;
     private bool isTransitioning = false;
     private string pendingScreenId = "";
+    public MenuScreen CurrentScreen => currentScreen;
 
     void Awake()
     {

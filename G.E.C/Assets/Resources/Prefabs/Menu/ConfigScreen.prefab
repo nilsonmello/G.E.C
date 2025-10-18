@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2542558329194192159}
   - component: {fileID: 603499106021456024}
   - component: {fileID: 2907768463098553459}
+  - component: {fileID: 2426702271003865538}
   m_Layer: 5
   m_Name: Graphics
   m_TagString: Untagged
@@ -133,6 +134,32 @@ MonoBehaviour:
           m_StringArgument: 4
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &2426702271003865538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 648886451895170351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 439030605cfff5e448564ac4aa2b3b45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fadeInDuration: 0.3
+  fadeOutDuration: 0.3
+  appearDelay: 0
+  disappearDelay: 0
+  useScaleEffect: 1
+  hoverScaleMultiplier: 1.05
+  clickScaleMultiplier: 0.95
+  scaleDuration: 0.1
+  useColorEffect: 1
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  hoverColor: {r: 0.9, g: 0.9, b: 0.9, a: 1}
+  clickColor: {r: 0.8, g: 0.8, b: 0.8, a: 1}
+  fadeEase: 1
+  scaleEase: 1
 --- !u!1 &675881382920680283
 GameObject:
   m_ObjectHideFlags: 0
@@ -482,6 +509,7 @@ GameObject:
   - component: {fileID: 7802109687252045746}
   - component: {fileID: 6864180825670545027}
   - component: {fileID: 1582790565269953009}
+  - component: {fileID: 3515123059842142646}
   m_Layer: 5
   m_Name: Inputs
   m_TagString: Untagged
@@ -603,6 +631,32 @@ MonoBehaviour:
           m_StringArgument: 6
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &3515123059842142646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3328374066130394266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 439030605cfff5e448564ac4aa2b3b45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fadeInDuration: 0.3
+  fadeOutDuration: 0.3
+  appearDelay: 0
+  disappearDelay: 0
+  useScaleEffect: 1
+  hoverScaleMultiplier: 1.05
+  clickScaleMultiplier: 0.95
+  scaleDuration: 0.1
+  useColorEffect: 1
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  hoverColor: {r: 0.9, g: 0.9, b: 0.9, a: 1}
+  clickColor: {r: 0.8, g: 0.8, b: 0.8, a: 1}
+  fadeEase: 1
+  scaleEase: 1
 --- !u!1 &6053753981304458059
 GameObject:
   m_ObjectHideFlags: 0
@@ -1019,6 +1073,7 @@ GameObject:
   - component: {fileID: 8841056587473007997}
   - component: {fileID: 7342473682026455645}
   - component: {fileID: 1360484828822956482}
+  - component: {fileID: 1200800496410502650}
   m_Layer: 5
   m_Name: Audio
   m_TagString: Untagged
@@ -1140,6 +1195,32 @@ MonoBehaviour:
           m_StringArgument: 5
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1200800496410502650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7089487094309895368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 439030605cfff5e448564ac4aa2b3b45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fadeInDuration: 0.3
+  fadeOutDuration: 0.3
+  appearDelay: 0
+  disappearDelay: 0
+  useScaleEffect: 1
+  hoverScaleMultiplier: 1.05
+  clickScaleMultiplier: 0.95
+  scaleDuration: 0.1
+  useColorEffect: 1
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  hoverColor: {r: 0.9, g: 0.9, b: 0.9, a: 1}
+  clickColor: {r: 0.8, g: 0.8, b: 0.8, a: 1}
+  fadeEase: 1
+  scaleEase: 1
 --- !u!1 &8312029802022718848
 GameObject:
   m_ObjectHideFlags: 0
@@ -1152,6 +1233,7 @@ GameObject:
   - component: {fileID: 171829434424906356}
   - component: {fileID: 186580200521834080}
   - component: {fileID: 4604239641387612149}
+  - component: {fileID: 5407484954357417092}
   m_Layer: 5
   m_Name: Return
   m_TagString: Untagged
@@ -1273,3 +1355,29 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &5407484954357417092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8312029802022718848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 439030605cfff5e448564ac4aa2b3b45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fadeInDuration: 0.3
+  fadeOutDuration: 0.3
+  appearDelay: 0
+  disappearDelay: 0
+  useScaleEffect: 1
+  hoverScaleMultiplier: 1.05
+  clickScaleMultiplier: 0.95
+  scaleDuration: 0.1
+  useColorEffect: 1
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  hoverColor: {r: 0.9, g: 0.9, b: 0.9, a: 1}
+  clickColor: {r: 0.8, g: 0.8, b: 0.8, a: 1}
+  fadeEase: 1
+  scaleEase: 1

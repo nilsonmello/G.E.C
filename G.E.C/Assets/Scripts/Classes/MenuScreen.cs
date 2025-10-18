@@ -12,6 +12,7 @@ public class MenuScreen : MonoBehaviour
     public CanvasGroup canvasGroup;
 
     private bool isTransitioning = false;
+    private MenuButtonEffects[] buttonEffects;
 
     void Awake()
     {
@@ -19,7 +20,9 @@ public class MenuScreen : MonoBehaviour
         if (canvasGroup == null)
             canvasGroup = gameObject.AddComponent<CanvasGroup>();
 
-        canvasGroup.alpha = 0f;
+        buttonEffects = GetComponentsInChildren<MenuButtonEffects>(true);
+
+        canvasGroup.alpha = 1f;
         gameObject.SetActive(false);
     }
    
@@ -34,7 +37,20 @@ public class MenuScreen : MonoBehaviour
             gameObject.SetActive(true);
 
         StopAllCoroutines();
-        StartCoroutine(FadeIn());
+
+        if (buttonEffects != null)
+        {
+            foreach (var buttonEffect in buttonEffects)
+            {
+                if (buttonEffect != null)
+                    buttonEffect.OnScreenShown();
+            }
+        }
+        
+        if (buttonEffects == null || buttonEffects.Length == 0)
+        {
+            canvasGroup.alpha = 1f;
+        }
     }
 
     public virtual void OnHide()
@@ -42,55 +58,65 @@ public class MenuScreen : MonoBehaviour
         if (!gameObject.activeInHierarchy || isTransitioning) return;
 
         StopAllCoroutines();
-        StartCoroutine(FadeOutAndDeactivate());
+
+        if (buttonEffects != null)
+        {
+            foreach (var buttonEffect in buttonEffects)
+            {
+                if (buttonEffect != null)
+                    buttonEffect.OnScreenHidden();
+            }
+        }
+
+        if (buttonEffects == null || buttonEffects.Length == 0)
+        {
+            gameObject.SetActive(false);
+            isTransitioning = false;
+        }
+        else
+        {
+            StartCoroutine(DeactivateAfterButtonFade());
+        }
+    }
+
+    private IEnumerator DeactivateAfterButtonFade()
+    {
+        isTransitioning = true;
+        
+        float maxFadeTime = 0f;
+        foreach (var buttonEffect in buttonEffects)
+        {
+            if (buttonEffect != null)
+            {
+                float buttonFadeTime = buttonEffect.disappearDelay + buttonEffect.fadeOutDuration;
+                if (buttonFadeTime > maxFadeTime)
+                    maxFadeTime = buttonFadeTime;
+            }
+        }
+        
+        yield return new WaitForSecondsRealtime(maxFadeTime);
+        
+        gameObject.SetActive(false);
+        isTransitioning = false;
+
+        OnFadeOutComplete();
     }
 
     public virtual void OnHideImmediate()
     {
         StopAllCoroutines();
 
-        if (canvasGroup != null)
-            canvasGroup.alpha = 0f;
+        if (buttonEffects != null)
+        {
+            foreach (var buttonEffect in buttonEffects)
+            {
+                if (buttonEffect != null)
+                    buttonEffect.OnScreenHiddenImmediate();
+            }
+        }
 
         gameObject.SetActive(false);
         isTransitioning = false;
-    }
-
-    private IEnumerator FadeIn()
-    {
-        isTransitioning = true;
-        canvasGroup.alpha = 0f;
-
-        float elapsedTime = 0f;
-        while (elapsedTime < fadeDuration)
-        {
-            canvasGroup.alpha = Mathf.Lerp(0f, 1f, elapsedTime / fadeDuration);
-            elapsedTime += Time.unscaledDeltaTime;
-            yield return null;
-        }
-
-        canvasGroup.alpha = 1f;
-        isTransitioning = false;
-    }
-
-    private IEnumerator FadeOutAndDeactivate()
-    {
-        isTransitioning = true;
-        canvasGroup.alpha = 1f;
-
-        float elapsedTime = 0f;
-        while (elapsedTime < fadeDuration)
-        {
-            canvasGroup.alpha = Mathf.Lerp(1f, 0f, elapsedTime / fadeDuration);
-            elapsedTime += Time.unscaledDeltaTime;
-            yield return null;
-        }
-
-        canvasGroup.alpha = 0f;
-        gameObject.SetActive(false);
-        isTransitioning = false;
-
-        OnFadeOutComplete();
     }
 
     protected virtual void OnFadeOutComplete() { }

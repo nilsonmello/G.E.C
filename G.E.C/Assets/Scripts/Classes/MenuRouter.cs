@@ -24,10 +24,12 @@ public class MenuRouter : MonoBehaviour
         if (!MenuManager.Instance.IsTransitioning())
         {
             EnsureTransitionManagerExists();
-            
-            MenuManager.Instance.HideCurrentScreenImmediate();
+
+            if (MenuManager.Instance.CurrentScreen != null)
+                MenuManager.Instance.CurrentScreen.OnHide();
+
             Time.timeScale = 1f;
-            
+
             SceneTransitionManager.Instance.TransitionToScene(sceneName);
         }
     }
