@@ -8,7 +8,7 @@ public class ScoreManager : MonoBehaviour
     public TextMeshProUGUI scoreText;
     public TextMeshProUGUI comboText;
     public float comboScaleFactor = 10f;
-    private int score = 0;
+    public int score = 0;
     private int combo = 0;
 
     private void Awake()

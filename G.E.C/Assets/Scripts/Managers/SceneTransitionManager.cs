@@ -73,11 +73,15 @@ public class SceneTransitionManager : MonoBehaviour
         isTransitioning = true;
 
         yield return StartCoroutine(Fade(0f, 1f));
-        
+
+        if (PauseBackgroundController.Instance != null)
+            PauseBackgroundController.Instance.HideBackground();
+            
         preSceneLoadAction?.Invoke();
 
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName);
         asyncLoad.allowSceneActivation = false;
+
 
         while (asyncLoad.progress < 0.9f)
         {

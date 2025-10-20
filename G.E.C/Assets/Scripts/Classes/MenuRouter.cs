@@ -30,11 +30,10 @@ public class MenuRouter : MonoBehaviour
             Action preSceneLoadAction = () =>
             {
                 MenuManager.Instance.HideCurrentScreenImmediate();
-                Debug.Log("Limpeza de tela e fundo executada após fade-in.");
             };
             
-                if (PauseBackgroundController.Instance != null)
-                    PauseBackgroundController.Instance.HideBackground();
+                // if (PauseBackgroundController.Instance != null)
+                //     PauseBackgroundController.Instance.HideBackground();
             SceneTransitionManager.Instance.TransitionToScene(sceneName, preSceneLoadAction);
         }
     }
