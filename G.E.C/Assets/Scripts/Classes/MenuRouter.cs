@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using System;
 
 public class MenuRouter : MonoBehaviour
 {
@@ -25,12 +26,16 @@ public class MenuRouter : MonoBehaviour
         {
             EnsureTransitionManagerExists();
 
-            if (MenuManager.Instance.CurrentScreen != null)
-                MenuManager.Instance.CurrentScreen.OnHide();
 
-            Time.timeScale = 1f;
-
-            SceneTransitionManager.Instance.TransitionToScene(sceneName);
+            Action preSceneLoadAction = () =>
+            {
+                MenuManager.Instance.HideCurrentScreenImmediate();
+                Debug.Log("Limpeza de tela e fundo executada após fade-in.");
+            };
+            
+                if (PauseBackgroundController.Instance != null)
+                    PauseBackgroundController.Instance.HideBackground();
+            SceneTransitionManager.Instance.TransitionToScene(sceneName, preSceneLoadAction);
         }
     }
 
@@ -69,7 +74,7 @@ public class MenuRouter : MonoBehaviour
         }
         );
     }
-   
+    
     public void OnReturnButtonPressed()
     {
         MenuManager.Instance.ShowConfirmation(
@@ -82,4 +87,5 @@ public class MenuRouter : MonoBehaviour
         }
         );
     }
+    
 }

@@ -8,12 +8,12 @@
         {
             "time": 0.0,
             "lane": 0,
-            "type": "Tap",
+            "type": "tap",
             "duration": 0.0,
             "width": 100.0,
             "height": 100.0,
             "speed": 310.0,
-            "judgmentPerfect": 30.0,
+            "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
             "requiredHoldTime": 0.0
@@ -21,12 +21,12 @@
         {
             "time": 1.0,
             "lane": 2,
-            "type": "Tap",
+            "type": "tap",
             "duration": 0.0,
             "width": 100.0,
             "height": 100.0,
             "speed": 310.0,
-            "judgmentPerfect": 30.0,
+            "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
             "requiredHoldTime": 0.0
@@ -34,12 +34,12 @@
         {
             "time": 1.5,
             "lane": 1,
-            "type": "Tap",
+            "type": "tap",
             "duration": 0.0,
             "width": 100.0,
             "height": 100.0,
             "speed": 310.0,
-            "judgmentPerfect": 30.0,
+            "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
             "requiredHoldTime": 0.0
@@ -47,12 +47,12 @@
         {
             "time": 2.0,
             "lane": 0,
-            "type": "Tap",
+            "type": "tap",
             "duration": 0.0,
             "width": 100.0,
             "height": 100.0,
             "speed": 310.0,
-            "judgmentPerfect": 30.0,
+            "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
             "requiredHoldTime": 0.0
@@ -60,16 +60,36 @@
         {
             "time": 2.5,
             "lane": 3,
-            "type": "Tap",
+            "type": "tap",
             "duration": 0.0,
             "width": 100.0,
             "height": 100.0,
             "speed": 310.0,
-            "judgmentPerfect": 30.0,
+            "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
             "requiredHoldTime": 0.0
+        },
+        {
+            "time": 4.0,
+            "lane": 0,
+            "type": "hold",
+            "duration": 0.0,
+            "width": 100.0,
+            "height": 200.0,
+            "speed": 310.0,
+            "judgmentPerfect": 70.0,
+            "judgmentGood": 100.0,
+            "judgmentMiss": 600.0,
+            "requiredHoldTime": 0.20000000298023225
         }
     ],
-    "events": []
+    "events": [
+        {
+            "time": 4.5,
+            "type": "SpawnParabola",
+            "height": 5.0,
+            "duration": 1.0
+        }
+    ]
 }

@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using System;
 
 public class SceneTransitionManager : MonoBehaviour
 {
@@ -9,7 +10,7 @@ public class SceneTransitionManager : MonoBehaviour
 
     [Header("Transition Settings")]
     public float fadeDuration = 1f;
-   
+    
     private Image persistentFadeImage;
     private bool isTransitioning = false;
 
@@ -19,7 +20,7 @@ public class SceneTransitionManager : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
-           
+            
             CreatePersistentFadeCanvas();
         }
         else
@@ -32,46 +33,48 @@ public class SceneTransitionManager : MonoBehaviour
     {
         GameObject canvasObj = new GameObject("TransitionCanvas");
         canvasObj.transform.SetParent(transform);
-       
+        
         Canvas canvas = canvasObj.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = 9999;
-       
+        
         CanvasScaler scaler = canvasObj.AddComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920, 1080);
-       
+        
         canvasObj.AddComponent<GraphicRaycaster>();
 
         GameObject imageObj = new GameObject("PersistentFadeImage");
         imageObj.transform.SetParent(canvasObj.transform);
-       
+        
         persistentFadeImage = imageObj.AddComponent<Image>();
         persistentFadeImage.color = new Color(0, 0, 0, 0);
         persistentFadeImage.raycastTarget = false;
-       
+        
         RectTransform rect = persistentFadeImage.GetComponent<RectTransform>();
         rect.anchorMin = Vector2.zero;
         rect.anchorMax = Vector2.one;
         rect.offsetMin = Vector2.zero;
         rect.offsetMax = Vector2.zero;
-       
+        
         persistentFadeImage.gameObject.SetActive(true);
     }
 
-    public void TransitionToScene(string sceneName)
+    public void TransitionToScene(string sceneName, Action preSceneLoadAction = null)
     {
         if (!isTransitioning)
         {
-            StartCoroutine(TransitionCoroutine(sceneName));
+            StartCoroutine(TransitionCoroutine(sceneName, preSceneLoadAction));
         }
     }
 
-    private IEnumerator TransitionCoroutine(string sceneName)
+    private IEnumerator TransitionCoroutine(string sceneName, Action preSceneLoadAction)
     {
         isTransitioning = true;
 
         yield return StartCoroutine(Fade(0f, 1f));
+        
+        preSceneLoadAction?.Invoke();
 
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName);
         asyncLoad.allowSceneActivation = false;
@@ -109,9 +112,9 @@ public class SceneTransitionManager : MonoBehaviour
         {
             float alpha = Mathf.Lerp(from, to, elapsedTime / fadeDuration);
             persistentFadeImage.color = new Color(0, 0, 0, alpha);
-           
+            
             elapsedTime += Time.unscaledDeltaTime;
-           
+            
             yield return null;
         }
 

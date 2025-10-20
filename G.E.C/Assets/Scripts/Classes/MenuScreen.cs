@@ -25,7 +25,7 @@ public class MenuScreen : MonoBehaviour
         canvasGroup.alpha = 1f;
         gameObject.SetActive(false);
     }
-   
+
     public void OnResumeButtonPressed()
     {
         MenuManager.Instance.CloseTabScreen();
@@ -41,16 +41,11 @@ public class MenuScreen : MonoBehaviour
         if (buttonEffects != null)
         {
             foreach (var buttonEffect in buttonEffects)
-            {
                 if (buttonEffect != null)
                     buttonEffect.OnScreenShown();
-            }
         }
-        
-        if (buttonEffects == null || buttonEffects.Length == 0)
-        {
-            canvasGroup.alpha = 1f;
-        }
+
+        canvasGroup.alpha = 1f;
     }
 
     public virtual void OnHide()
@@ -62,10 +57,8 @@ public class MenuScreen : MonoBehaviour
         if (buttonEffects != null)
         {
             foreach (var buttonEffect in buttonEffects)
-            {
                 if (buttonEffect != null)
                     buttonEffect.OnScreenHidden();
-            }
         }
 
         if (buttonEffects == null || buttonEffects.Length == 0)
@@ -82,8 +75,8 @@ public class MenuScreen : MonoBehaviour
     private IEnumerator DeactivateAfterButtonFade()
     {
         isTransitioning = true;
-        
         float maxFadeTime = 0f;
+
         foreach (var buttonEffect in buttonEffects)
         {
             if (buttonEffect != null)
@@ -93,12 +86,10 @@ public class MenuScreen : MonoBehaviour
                     maxFadeTime = buttonFadeTime;
             }
         }
-        
+
         yield return new WaitForSecondsRealtime(maxFadeTime);
-        
         gameObject.SetActive(false);
         isTransitioning = false;
-
         OnFadeOutComplete();
     }
 
@@ -109,10 +100,8 @@ public class MenuScreen : MonoBehaviour
         if (buttonEffects != null)
         {
             foreach (var buttonEffect in buttonEffects)
-            {
                 if (buttonEffect != null)
                     buttonEffect.OnScreenHiddenImmediate();
-            }
         }
 
         gameObject.SetActive(false);
@@ -121,8 +110,5 @@ public class MenuScreen : MonoBehaviour
 
     protected virtual void OnFadeOutComplete() { }
 
-    public bool IsTransitioning()
-    {
-        return isTransitioning;
-    }
+    public bool IsTransitioning() => isTransitioning;
 }

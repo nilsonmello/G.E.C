@@ -94,7 +94,12 @@ public class TargetController : MonoBehaviour
         judgmentZoneGood = note.judgmentGood;
         JudgementZoneMiss = note.judgmentMiss;
         requiredHoldTime = note.requiredHoldTime;
-        targetType = (TargetType)System.Enum.Parse(typeof(TargetType), note.type);
+        
+        // CORREÇÃO: Converter string para enum de forma segura
+        if (!System.Enum.TryParse<TargetType>(note.type, true, out targetType))
+        {
+            targetType = TargetType.Tap; // Valor padrão se a conversão falhar
+        }
 
         if (keyText != null)
             keyText.text = KeyToString(requiredKey);

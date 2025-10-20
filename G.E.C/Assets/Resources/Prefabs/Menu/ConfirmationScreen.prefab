@@ -838,6 +838,11 @@ MonoBehaviour:
   screenId: 7
   fadeDuration: 0.3
   canvasGroup: {fileID: 0}
+  useSlideAnimation: 0
+  slidingImage: {fileID: 0}
+  slideDuration: 0.5
+  targetPosition: {x: 0, y: 0}
+  startPosition: {x: 0, y: 0}
   titleText: {fileID: 1330433686017340632}
   messageText: {fileID: 2864961656678900395}
   confirmButton: {fileID: 8428626360143063872}

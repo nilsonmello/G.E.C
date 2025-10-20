@@ -680,7 +680,9 @@ MonoBehaviour:
   - 0
   spawnY: 800
   judgmentLine: {fileID: 1689780309}
-  mapFileName: jokenMap.json
+  mapFileName: JokenMap.json
+  preloadAudio: 1
+  preloadBufferTime: 3
 --- !u!1 &832034776
 GameObject:
   m_ObjectHideFlags: 0

@@ -129,11 +129,14 @@ public class MenuManager : MonoBehaviour
         MenuScreen screenToHide = currentScreen;
         screenToHide.OnHide();
         yield return new WaitUntil(() => !screenToHide.IsTransitioning());
-       
+        
         if (screenToHide.screenId == pauseScreenId)
         {
             Time.timeScale = 1f;
             ResumeGameMusic();
+
+            if (PauseBackgroundController.Instance != null)
+                PauseBackgroundController.Instance.HideBackground();
         }
 
         currentScreen = null;
@@ -177,6 +180,9 @@ public class MenuManager : MonoBehaviour
             {
                 Time.timeScale = 0f;
                 PauseGameMusic();
+
+                if (PauseBackgroundController.Instance != null)
+                    PauseBackgroundController.Instance.ShowBackground();
             }
 
             if (!currentScreen.gameObject.activeInHierarchy)
@@ -216,6 +222,11 @@ public class MenuManager : MonoBehaviour
         {
             Time.timeScale = 1f;
             ResumeGameMusic();
+
+            if (PauseBackgroundController.Instance != null)
+                PauseBackgroundController.Instance.HideBackground();
+
+            Debug.Log("Rodou esse caralho");
         }
 
         currentScreen = screenHistory.Pop();
@@ -235,11 +246,14 @@ public class MenuManager : MonoBehaviour
         {
             screen.OnHide();
             currentScreen = null;
-           
+            
             if (screenId == pauseScreenId)
             {
                 Time.timeScale = 1f;
                 ResumeGameMusic();
+
+                if (PauseBackgroundController.Instance != null)
+                    PauseBackgroundController.Instance.HideBackground();
             }
         }
     }
@@ -252,8 +266,11 @@ public class MenuManager : MonoBehaviour
             {
                 Time.timeScale = 1f;
                 ResumeGameMusic();
+
+                if (PauseBackgroundController.Instance != null)
+                    PauseBackgroundController.Instance.HideBackground();
             }
-           
+
             currentScreen.OnHideImmediate();
             currentScreen = null;
         }
