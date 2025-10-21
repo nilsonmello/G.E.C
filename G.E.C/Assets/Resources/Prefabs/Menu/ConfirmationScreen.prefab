@@ -204,8 +204,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: -7207618747999307358, guid: e132e06c07f441b4489528ae2fce984e, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -624,8 +624,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: -6067698966008434133, guid: ce0a3bf6c4a423a44a2ac6605fe56c96, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -838,11 +838,6 @@ MonoBehaviour:
   screenId: 7
   fadeDuration: 0.3
   canvasGroup: {fileID: 0}
-  useSlideAnimation: 0
-  slidingImage: {fileID: 0}
-  slideDuration: 0.5
-  targetPosition: {x: 0, y: 0}
-  startPosition: {x: 0, y: 0}
   titleText: {fileID: 1330433686017340632}
   messageText: {fileID: 2864961656678900395}
   confirmButton: {fileID: 8428626360143063872}

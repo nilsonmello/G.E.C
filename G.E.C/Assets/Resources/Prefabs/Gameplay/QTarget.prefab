@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4958025676978121271}
   - component: {fileID: 8900854012571148169}
   - component: {fileID: 7458032842687829454}
+  - component: {fileID: 3111818194254990282}
   m_Layer: 5
   m_Name: QTarget
   m_TagString: Untagged
@@ -91,7 +92,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TargetController
   rectTransform: {fileID: 0}
   requiredKey: 113
-  keyText: {fileID: 4403958758018721711}
   speed: 200
   judgmentZonePerfect: 20
   judgmentZoneGood: 50
@@ -103,6 +103,29 @@ MonoBehaviour:
   targetType: 0
   holdTime: 0
   requiredHoldTime: 1
+  keyText: {fileID: 4403958758018721711}
+--- !u!95 &3111818194254990282
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4913383472953534133}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: b56dd0842a133ac46a87c3fb9743aab5, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &5711535923937005180
 GameObject:
   m_ObjectHideFlags: 0

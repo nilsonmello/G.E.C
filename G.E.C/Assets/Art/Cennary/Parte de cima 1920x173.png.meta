@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b473413468e64d14faed2e2f77d7de2e
+guid: 67f57f67b7c6d144a8ea127e3d11b641
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5039403819848444005
-    second: IMG-20251012-WA0006_0
+      213: 6765408639311957516
+    second: Parte de cima 1920x173_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: IMG-20251012-WA0006_0
+      name: Parte de cima 1920x173_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1600
-        height: 843
+        width: 1920
+        height: 173
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b97df2efce0701ab0800000000000000
-      internalID: -5039403819848444005
+      spriteID: c0e4c82105f83ed50800000000000000
+      internalID: 6765408639311957516
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      IMG-20251012-WA0006_0: -5039403819848444005
+      Parte de cima 1920x173_0: 6765408639311957516
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

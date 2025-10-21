@@ -1,6 +1,6 @@
 {
-    "song": "jokenpo",
-    "songPath": "Music/jokenpo",
+    "song": "Test",
+    "songPath": "Music/Test",
     "bpm": 120.0,
     "offset": 0.0,
     "musicOffset": 0.0,
@@ -33,7 +33,7 @@
         },
         {
             "time": 1.0,
-            "lane": 0,
+            "lane": 1,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -85,7 +85,7 @@
         },
         {
             "time": 3.0,
-            "lane": 0,
+            "lane": 2,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -137,7 +137,7 @@
         },
         {
             "time": 5.0,
-            "lane": 0,
+            "lane": 3,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -163,7 +163,7 @@
         },
         {
             "time": 6.0,
-            "lane": 0,
+            "lane": 1,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -176,7 +176,7 @@
         },
         {
             "time": 7.0,
-            "lane": 0,
+            "lane": 2,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -189,7 +189,7 @@
         },
         {
             "time": 8.0,
-            "lane": 0,
+            "lane": 3,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -215,7 +215,7 @@
         },
         {
             "time": 10.0,
-            "lane": 0,
+            "lane": 1,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -241,7 +241,7 @@
         },
         {
             "time": 12.0,
-            "lane": 0,
+            "lane": 3,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -254,7 +254,7 @@
         },
         {
             "time": 13.0,
-            "lane": 0,
+            "lane": 1,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -280,7 +280,7 @@
         },
         {
             "time": 15.0,
-            "lane": 0,
+            "lane": 2,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -293,7 +293,7 @@
         },
         {
             "time": 16.0,
-            "lane": 0,
+            "lane": 3,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -306,7 +306,7 @@
         },
         {
             "time": 17.0,
-            "lane": 0,
+            "lane": 1,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -332,7 +332,7 @@
         },
         {
             "time": 19.0,
-            "lane": 0,
+            "lane": 2,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -654,59 +654,14 @@
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
             "requiredHoldTime": 0.0
-        },
-        {
-            "time": 226.0,
-            "lane": 0,
-            "type": "tap",
-            "duration": 0.0,
-            "width": 100.0,
-            "height": 100.0,
-            "speed": 200.0,
-            "judgmentPerfect": 20.0,
-            "judgmentGood": 50.0,
-            "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
-        },
-        {
-            "time": 227.0,
-            "lane": 0,
-            "type": "tap",
-            "duration": 0.0,
-            "width": 100.0,
-            "height": 100.0,
-            "speed": 200.0,
-            "judgmentPerfect": 20.0,
-            "judgmentGood": 50.0,
-            "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
-        },
-        {
-            "time": 228.0,
-            "lane": 0,
-            "type": "tap",
-            "duration": 0.0,
-            "width": 100.0,
-            "height": 100.0,
-            "speed": 200.0,
-            "judgmentPerfect": 20.0,
-            "judgmentGood": 50.0,
-            "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
-        },
-        {
-            "time": 229.0,
-            "lane": 0,
-            "type": "tap",
-            "duration": 0.0,
-            "width": 100.0,
-            "height": 100.0,
-            "speed": 200.0,
-            "judgmentPerfect": 20.0,
-            "judgmentGood": 50.0,
-            "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
         }
     ],
-    "events": []
+    "events": [
+        {
+            "time": 6.0,
+            "type": "SpawnParabola",
+            "height": 5.0,
+            "duration": 1.0
+        }
+    ]
 }

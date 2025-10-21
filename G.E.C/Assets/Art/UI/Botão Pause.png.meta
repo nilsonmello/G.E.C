@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 2e1e2dd9ff03cde4ba4dfe29f4b9a9da
+guid: fdd449c2bbc99e74096c4a49d8647948
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1128496167606084587
-    second: Grade pausa_0
+      213: 3355097875424017531
+    second: "Bot\xE3o Pause_0"
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Grade pausa_0
+      name: "Bot\xE3o Pause_0"
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1920
-        height: 1080
+        x: 29
+        y: 26
+        width: 120
+        height: 122
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: be3ec80194939af00800000000000000
-      internalID: 1128496167606084587
+      spriteID: b7cf05bddb3bf8e20800000000000000
+      internalID: 3355097875424017531
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Grade pausa_0: 1128496167606084587
+      "Bot\xE3o Pause_0": 3355097875424017531
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,13 +1,10 @@
 fileFormatVersion: 2
-guid: d71911ab42315f44ba9c445c955d75d3
+guid: 9ace5ce609a7a2a4a8eb4c6e109eb3bd
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7121819778050679306
-    second: Mesa_0
-  - first:
-      213: 5133410768679365504
-    second: Mesa_1
+      213: 5963327322132618090
+    second: Mesa 1920x322_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -103,35 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Mesa_0
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 925
-        width: 1920
-        height: 155
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a02ef09ea59c5d260800000000000000
-      internalID: 7121819778050679306
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Mesa_1
+      name: Mesa 1920x322_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1920
-        height: 313
+        height: 322
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -140,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 08b6c4965e98d3740800000000000000
-      internalID: 5133410768679365504
+      spriteID: a6b981bba9ef1c250800000000000000
+      internalID: 5963327322132618090
       vertices: []
       indices: 
       edges: []
@@ -160,8 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Mesa_0: 7121819778050679306
-      Mesa_1: 5133410768679365504
+      Mesa 1920x322_0: 5963327322132618090
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

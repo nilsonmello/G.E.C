@@ -204,7 +204,7 @@ MonoBehaviour:
   backgroundImage: {fileID: 1025782749}
   startPosition: {x: 0, y: 1080}
   targetPosition: {x: 0, y: 0}
-  slideDuration: 0.1
+  slideDuration: 0.5
 --- !u!1 &696930792
 GameObject:
   m_ObjectHideFlags: 0
@@ -524,7 +524,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 349084770061525313, guid: 069db87e178bcda449dd90cd632679db, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -724,7 +724,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_TargetDisplay: 0
 --- !u!224 &1857560807
 RectTransform:
