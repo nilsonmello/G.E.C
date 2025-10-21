@@ -32,8 +32,6 @@ public class MenuRouter : MonoBehaviour
                 MenuManager.Instance.HideCurrentScreenImmediate();
             };
             
-                // if (PauseBackgroundController.Instance != null)
-                //     PauseBackgroundController.Instance.HideBackground();
             SceneTransitionManager.Instance.TransitionToScene(sceneName, preSceneLoadAction);
         }
     }

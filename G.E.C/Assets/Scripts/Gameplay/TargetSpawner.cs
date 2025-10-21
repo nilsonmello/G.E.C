@@ -19,6 +19,10 @@ public class TargetSpawner : MonoBehaviour
     public bool preloadAudio = true;
     public float preloadBufferTime = 3f;
 
+    // NOVO: Tempo máximo de espera após o fim da música para limpar targets
+    [Header("End Game Verification")]
+    public float maxTargetClearTime = 10f; 
+
     private MapData currentMap;
     private AudioSource audioSource;
     private bool musicStarted = false;
@@ -29,6 +33,11 @@ public class TargetSpawner : MonoBehaviour
     private float pauseStartTime;
     private float totalPauseTime = 0f;
     private float musicTimeWhenPaused = 0f;
+    
+    private Coroutine musicEndCheckCoroutine; 
+    
+    // NOVA FLAG: Indica que todas as notas foram geradas pelo spawner
+    private bool allNotesSpawned = false; 
 
     void Start()
     {
@@ -38,6 +47,7 @@ public class TargetSpawner : MonoBehaviour
         {
             audioSource = gameObject.AddComponent<AudioSource>();
         }
+        audioSource.loop = false; 
 
         currentMap = MapLoader.LoadMap(mapFileName);
 
@@ -149,6 +159,10 @@ public class TargetSpawner : MonoBehaviour
 
             yield return null;
         }
+        
+        // PONTO CHAVE: Define a flag quando o spawn termina
+        allNotesSpawned = true;
+        Debug.Log("Todas as notas foram geradas. Iniciando checagem de targets restantes.");
     }
 
     IEnumerator PlayMusicCoroutine(float musicStartTime)
@@ -186,8 +200,73 @@ public class TargetSpawner : MonoBehaviour
                 audioSource.clip = clipToPlay;
                 audioSource.Play();
                 musicStarted = true;
+                
+                // Inicia a coroutine que verifica o fim da música E o fim dos targets
+                if (musicEndCheckCoroutine != null) StopCoroutine(musicEndCheckCoroutine);
+                musicEndCheckCoroutine = StartCoroutine(EndGameCheckCoroutine(clipToPlay.length));
             }
         }
+    }
+    
+    // NOVO: Coroutine que verifica o FIM DA MÚSICA E A LIMPEZA DA TELA
+    IEnumerator EndGameCheckCoroutine(float clipLength)
+    {
+        float expectedMusicEndTime = (currentMap.musicOffset + clipLength) + Time.time;
+        
+        // 1. Espera o fim da música
+        // Continua rodando enquanto a música estiver tocando OU enquanto o tempo real (descontando pausas) não atingir o fim esperado da música.
+        while (audioSource.isPlaying || (Time.time - totalPauseTime) < expectedMusicEndTime)
+        {
+            yield return null; 
+        }
+
+        Debug.Log("Música terminou. Verificando targets restantes...");
+
+        // 2. Espera que o spawn de todas as notas termine (Garante que a lista do InputManager está completa)
+        yield return new WaitUntil(() => allNotesSpawned);
+
+        InputManager inputManager = FindAnyObjectByType<InputManager>();
+        
+        if (inputManager == null)
+        {
+            Debug.LogError("InputManager não encontrado para verificar targets.");
+            EndGameSequence();
+            yield break;
+        }
+
+        float startTime = Time.time;
+        
+        // 3. Espera até que todos os targets desapareçam OU o tempo de buffer (10s) acabe (o que ocorrer primeiro)
+        while (inputManager.ActiveTargetCount > 0 && (Time.time - startTime) < maxTargetClearTime)
+        {
+            yield return null;
+        }
+
+        if (inputManager.ActiveTargetCount > 0)
+        {
+             Debug.LogWarning($"Fim de jogo forçado após {maxTargetClearTime} segundos. Targets restantes: {inputManager.ActiveTargetCount}");
+        } else
+        {
+             Debug.Log("Todos os targets desapareceram. Fim de jogo.");
+        }
+        
+        // 4. Dispara a sequência de fim de jogo
+        EndGameSequence();
+    }
+    
+    private void EndGameSequence()
+    {
+        if (MenuManager.Instance != null)
+        {
+            MenuManager.Instance.ShowEndGameScreen();
+        }
+        else
+        {
+            Debug.LogError("MenuManager not found. Cannot show End Game screen.");
+        }
+
+        // Destroi este objeto para parar a lógica do jogo
+        Destroy(gameObject);
     }
 
     IEnumerator SpawnEventsCoroutine(float startTime)
@@ -312,38 +391,6 @@ public class TargetSpawner : MonoBehaviour
             }
         }
     }
-
-    // void OnGUI()
-    // {
-    //     if (currentMap != null)
-    //     {
-    //         GUIStyle style = new GUIStyle();
-    //         style.normal.textColor = Color.white;
-    //         style.fontSize = 20;
-            
-    //         float currentTime = Time.time;
-    //         float mapStartTime = currentMap.offset;
-    //         float musicStartTime = mapStartTime + currentMap.musicOffset;
-            
-    //         GUI.Label(new Rect(10, 10, 500, 30), $"Tempo: {currentTime:F2}s", style);
-    //         GUI.Label(new Rect(10, 40, 500, 30), $"Map Start: {mapStartTime:F2}s", style);
-    //         GUI.Label(new Rect(10, 70, 500, 30), $"Music Start: {musicStartTime:F2}s", style);
-    //         GUI.Label(new Rect(10, 100, 500, 30), $"Música: {(musicStarted ? (isPaused ? "PAUSADA" : "TOCANDO") : "AGUARDANDO")}", style);
-    //         GUI.Label(new Rect(10, 130, 500, 30), $"Áudio Pré-carregado: {(audioPreloaded ? "SIM" : "NÃO")}", style);
-    //         GUI.Label(new Rect(10, 160, 500, 30), $"Tempo Total de Pausa: {totalPauseTime:F2}s", style);
-            
-    //         if (currentMap.notes != null)
-    //         {
-    //             int spawnedNotes = 0;
-    //             foreach (var note in currentMap.notes)
-    //             {
-    //                 if ((currentTime - totalPauseTime) >= mapStartTime + note.time)
-    //                     spawnedNotes++;
-    //             }
-    //             GUI.Label(new Rect(10, 190, 500, 30), $"Targets: {spawnedNotes}/{currentMap.notes.Count}", style);
-    //         }
-    //     }
-    // }
 
     void OnDestroy()
     {

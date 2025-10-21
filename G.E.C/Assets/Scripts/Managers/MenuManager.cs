@@ -25,6 +25,10 @@ public class MenuManager : MonoBehaviour
 
     [Header("Pause Settings")]
     public string pauseScreenId = "3";
+    
+    // NOVO: Configuração para a tela final do jogo
+    [Header("End Game Settings")]
+    public string endGameScreenId = "END";
 
     private Dictionary<string, MenuScreen> screenLookup = new Dictionary<string, MenuScreen>();
     private Stack<MenuScreen> screenHistory = new Stack<MenuScreen>();
@@ -101,6 +105,10 @@ public class MenuManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Escape))
         {
+            // Adicionado: Não permite abrir a pausa se estiver na tela final
+            if (currentScreen != null && currentScreen.screenId == endGameScreenId) 
+                return;
+            
             if (currentScreen != null && currentScreen.screenId != pauseScreenId)
                 return;
 
@@ -169,7 +177,12 @@ public class MenuManager : MonoBehaviour
         {
             currentScreen.OnHide();
             yield return new WaitUntil(() => !currentScreen.IsTransitioning() && !currentScreen.gameObject.activeInHierarchy);
-            screenHistory.Push(currentScreen);
+            
+            // Adicionado: Não adiciona a tela final ao histórico para evitar loop de "voltar"
+            if (currentScreen.screenId != endGameScreenId) 
+            {
+                 screenHistory.Push(currentScreen);
+            }
         }
 
         if (screenLookup.TryGetValue(screenId, out var nextScreen))
@@ -183,6 +196,11 @@ public class MenuManager : MonoBehaviour
 
                 if (PauseBackgroundController.Instance != null)
                     PauseBackgroundController.Instance.ShowBackground();
+            }
+            // Adicionado: Se for a tela final, assegura o timeScale=1 para a UI funcionar
+            else if (currentScreen.screenId == endGameScreenId)
+            {
+                Time.timeScale = 1f;
             }
 
             if (!currentScreen.gameObject.activeInHierarchy)
@@ -270,6 +288,10 @@ public class MenuManager : MonoBehaviour
                 if (PauseBackgroundController.Instance != null)
                     PauseBackgroundController.Instance.HideBackground();
             }
+            else if (currentScreen.screenId == endGameScreenId)
+            {
+                Time.timeScale = 1f; // Garantir que está 1 para não travar após esconder
+            }
 
             currentScreen.OnHideImmediate();
             currentScreen = null;
@@ -325,5 +347,24 @@ public class MenuManager : MonoBehaviour
             return popup;
         }
         return null;
+    }
+
+    // NOVO: Método para acionar a tela final do jogo
+    public void ShowEndGameScreen()
+    {
+        if (!screenLookup.ContainsKey(endGameScreenId))
+        {
+            Debug.LogError($"Screen with ID '{endGameScreenId}' not found. Cannot show End Game screen. Check your MenuManager setup.");
+            return;
+        }
+
+        // Garante que o jogo não está pausado antes de abrir a tela
+        Time.timeScale = 1f;
+
+        // Esconde qualquer tela anterior
+        HideCurrentScreenImmediate();
+
+        // Mostra a tela final
+        ShowScreen(endGameScreenId);
     }
 }

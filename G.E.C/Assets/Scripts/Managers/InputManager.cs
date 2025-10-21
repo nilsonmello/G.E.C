@@ -9,6 +9,8 @@ public class InputManager : MonoBehaviour
 
     private List<TargetController> activeTargets = new List<TargetController>();
 
+    public int ActiveTargetCount => activeTargets.Count;
+
     void Update()
     {
         if (Time.timeScale == 0) return;
