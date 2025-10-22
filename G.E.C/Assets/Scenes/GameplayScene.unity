@@ -580,8 +580,8 @@ Canvas:
   m_GameObject: {fileID: 687397198}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
-  m_Camera: {fileID: 0}
+  m_RenderMode: 1
+  m_Camera: {fileID: 2103802778}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -827,7 +827,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 470}
+  m_AnchoredPosition: {x: -0.000061035, y: 471.5}
   m_SizeDelta: {x: 1920, y: 137}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1388463979
@@ -879,7 +879,7 @@ GameObject:
   - component: {fileID: 1472867972}
   - component: {fileID: 1472867973}
   m_Layer: 0
-  m_Name: Background.G.E.C.2049x1080_0
+  m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -894,8 +894,8 @@ Transform:
   m_GameObject: {fileID: 1472867971}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.59253, y: 1.80361, z: 0}
-  m_LocalScale: {x: 0.9452, y: 0.9452, z: 0.9452}
+  m_LocalPosition: {x: -2.9504, y: 1.7845, z: 0}
+  m_LocalScale: {x: 0.87664413, y: 0.9283534, z: 0.9283534}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1750147566}
@@ -1089,11 +1089,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParabolaSpawner
   prefabToSpawn: {fileID: 7559763273649800605, guid: f18a438eb30eb7b4c86b9c1a8072786f, type: 3}
-  startPoint: {fileID: 1678516791}
-  endPoint: {fileID: 1180769563}
-  height: 20
-  heightRandomOffset: 1
-  duration: 1
+  spawnPoint: {fileID: 1678516791}
+  possibleIngredients:
+  - {fileID: 11400000, guid: b2deed832d40cce4e8d9a36f24551cb1, type: 2}
+  - {fileID: 11400000, guid: 5e6d6abb7b236cc4490b26e4b0b94d4d, type: 2}
+  maxHeight: 6
+  totalAirTime: 2.5
+  randomHeightOffset: 1
+  randomTimeOffset: 0.3
 --- !u!4 &1678516791
 Transform:
   m_ObjectHideFlags: 0
@@ -1103,7 +1106,7 @@ Transform:
   m_GameObject: {fileID: 1678516789}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.79, y: -5.06, z: 0}
+  m_LocalPosition: {x: 5.3, y: -5.06, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1621,11 +1624,11 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 2103802779}
+  - {fileID: 1678516791}
   - {fileID: 1563910289}
   - {fileID: 1750147566}
   - {fileID: 2117481565}
   - {fileID: 2123790275}
-  - {fileID: 1678516791}
   - {fileID: 1180769563}
   - {fileID: 416974455}
   - {fileID: 1696331506}

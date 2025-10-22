@@ -38,8 +38,6 @@ public class ClientController : MonoBehaviour
         {
             NpcExit();
         }
-
-
     }
 
     private void NpcEnter()
