@@ -494,7 +494,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 5963327322132618090, guid: 9ace5ce609a7a2a4a8eb4c6e109eb3bd, type: 3}
+  m_Sprite: {fileID: 4902502340739672196, guid: adc357432cdecd54380f4c9e4a85b10d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -648,7 +648,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -174, y: 9}
+  m_AnchoredPosition: {x: -727, y: 9}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &727936415
@@ -664,21 +664,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TargetSpawner
   targetPrefabs:
-  - {fileID: 4913383472953534133, guid: 05367bd13e31d9c48913f2c3db743ec0, type: 3}
-  - {fileID: 8003286702135324434, guid: b0fba0d6caf81a84c8b7f5d5b5b0f278, type: 3}
   - {fileID: 8424590141768587143, guid: d2a464f33581dc34986a37bc3cd020e7, type: 3}
-  - {fileID: 3754451390060224126, guid: 1b20fb801733ac64fb44523c16ba8896, type: 3}
   lanePositionsX:
   - 0
-  - 0
-  - 0
-  - 0
+  - 80
+  - -80
+  - 20
   spawnY: 800
   judgmentLine: {fileID: 1689780309}
   mapFileName: TestMap.json
   preloadAudio: 1
   preloadBufferTime: 3
   maxTargetClearTime: 10
+  maxHorizontalAmplitude: 80
+  minHorizontalFrequency: 1
+  maxHorizontalFrequency: 3
 --- !u!1 &832034776
 GameObject:
   m_ObjectHideFlags: 0
@@ -1146,8 +1146,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -682.0589, y: 7.8272}
-  m_SizeDelta: {x: 507.5663, y: 15.655}
+  m_AnchoredPosition: {x: -714.45496, y: 5}
+  m_SizeDelta: {x: 490.6564, y: 15.655}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1689780310
 MonoBehaviour:

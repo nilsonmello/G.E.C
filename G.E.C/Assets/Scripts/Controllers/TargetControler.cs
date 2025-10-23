@@ -12,21 +12,30 @@ public class TargetController : MonoBehaviour
 {
     [HideInInspector] public RectTransform rectTransform;
     public KeyCode requiredKey;
+
+    [Header("Movement Settings")]
     public float speed = 200f;
+    public float horizontalAmplitude = 50f;
+    public float horizontalFrequency = 2f;
+    private float initialX;
+    private float spawnTime;
+
+    [Header("Judgment Settings")]
     public float judgmentZonePerfect = 20f;
     public float judgmentZoneGood = 50f;
     public float JudgementZoneMiss = 400f;
     public RectTransform judgmentLine;
     public GameObject hitEffect;
+
     [HideInInspector] public bool isHit = false;
     [HideInInspector] public bool inputLocked = false;
 
     private Image targetImage;
     private Color originalColor = Color.white;
 
-    private Color perfectColor = new Color(1f, 0f, 1f, 1f);
-    private Color goodColor = new Color(1f, 0.5f, 0.8f, 1f);
-    private Color missColor = new Color(0.5f, 0.5f, 0.5f, 1f);
+    private readonly Color perfectColor = new Color(1f, 0f, 1f, 1f);
+    private readonly Color goodColor = new Color(1f, 0.5f, 0.8f, 1f);
+    private readonly Color missColor = new Color(0.5f, 0.5f, 0.5f, 1f);
 
     public TargetType targetType = TargetType.Tap;
 
@@ -40,32 +49,44 @@ public class TargetController : MonoBehaviour
         rectTransform = GetComponent<RectTransform>();
         targetImage = GetComponent<Image>();
 
-        if (targetImage == null)
-            Debug.LogError("target needs a image component");
-
         if (targetImage != null)
             targetImage.color = originalColor;
     }
 
+    public void InitializePosition()
+    {
+        initialX = rectTransform.anchoredPosition.x;
+        spawnTime = Time.time;
+    }
+
     void Update()
     {
-        if (!isHit && rectTransform != null)
-        {
-            rectTransform.anchoredPosition += Vector2.down * speed * Time.deltaTime;
-            UpdateVisualIndicator();
+        if (isHit || rectTransform == null) return;
 
-            if (judgmentLine != null)
-            {
-                float yTarget = rectTransform.anchoredPosition.y;
-                float yLine = judgmentLine.anchoredPosition.y;
+        Vector2 newPos = rectTransform.anchoredPosition;
+        newPos += Vector2.down * speed * Time.deltaTime;
 
-                if (yTarget < yLine - judgmentZoneGood && !inputLocked)
-                    inputLocked = true;
+        float horizontalOffset = Mathf.Sin((Time.time - spawnTime) * horizontalFrequency) * horizontalAmplitude;
+        newPos.x = initialX + horizontalOffset;
 
-                if (yTarget < yLine - JudgementZoneMiss)
-                    Miss();
-            }
-        }
+        rectTransform.anchoredPosition = newPos;
+
+        UpdateVisualIndicator();
+        CheckMissCondition();
+    }
+
+    private void CheckMissCondition()
+    {
+        if (judgmentLine == null) return;
+
+        float yTarget = rectTransform.anchoredPosition.y;
+        float yLine = judgmentLine.anchoredPosition.y;
+
+        if (yTarget < yLine - judgmentZoneGood && !inputLocked)
+            inputLocked = true;
+
+        if (yTarget < yLine - JudgementZoneMiss)
+            Miss();
     }
 
     private void UpdateVisualIndicator()
@@ -94,15 +115,15 @@ public class TargetController : MonoBehaviour
         judgmentZoneGood = note.judgmentGood;
         JudgementZoneMiss = note.judgmentMiss;
         requiredHoldTime = note.requiredHoldTime;
-        
-        // CORREÇÃO: Converter string para enum de forma segura
+
         if (!System.Enum.TryParse<TargetType>(note.type, true, out targetType))
-        {
-            targetType = TargetType.Tap; // Valor padrão se a conversão falhar
-        }
+            targetType = TargetType.Tap;
 
         if (keyText != null)
             keyText.text = KeyToString(requiredKey);
+
+        if (note.horizontalAmplitude > 0) horizontalAmplitude = note.horizontalAmplitude;
+        if (note.horizontalFrequency > 0) horizontalFrequency = note.horizontalFrequency;
     }
 
     public void SetRequiredKey(KeyCode key)
@@ -198,20 +219,16 @@ public class TargetController : MonoBehaviour
         isHit = true;
         if (targetImage != null) targetImage.color = perfectColor;
 
-        if (ScoreManager.Instance != null)
-        {
-            ScoreManager.Instance.AddScore(100);
-            ScoreManager.Instance.AddCombo();
-        }
+        ScoreManager.Instance?.AddScore(100);
+        ScoreManager.Instance?.AddCombo();
 
         var inputManager = FindAnyObjectByType<InputManager>();
-        if (inputManager != null)
-            inputManager.RemoveActiveTarget(this);
+        inputManager?.RemoveActiveTarget(this);
 
         if (hitEffect)
             Instantiate(hitEffect, transform.position, Quaternion.identity);
 
-        Destroy(gameObject, 0.2f);
+        speed = 0;
     }
 
     private void Good()
@@ -219,20 +236,16 @@ public class TargetController : MonoBehaviour
         isHit = true;
         if (targetImage != null) targetImage.color = goodColor;
 
-        if (ScoreManager.Instance != null)
-        {
-            ScoreManager.Instance.AddScore(50);
-            ScoreManager.Instance.ResetCombo();
-        }
+        ScoreManager.Instance?.AddScore(50);
+        ScoreManager.Instance?.ResetCombo();
 
         var inputManager = FindAnyObjectByType<InputManager>();
-        if (inputManager != null)
-            inputManager.RemoveActiveTarget(this);
+        inputManager?.RemoveActiveTarget(this);
 
         if (hitEffect)
             Instantiate(hitEffect, transform.position, Quaternion.identity);
 
-        Destroy(gameObject, 0.2f);
+        speed = 0;
     }
 
     private void Miss()
@@ -240,15 +253,11 @@ public class TargetController : MonoBehaviour
         isHit = true;
         if (targetImage != null) targetImage.color = missColor;
 
-        if (ScoreManager.Instance != null)
-        {
-            ScoreManager.Instance.AddScore(0);
-            ScoreManager.Instance.ResetCombo();
-        }
+        ScoreManager.Instance?.AddScore(0);
+        ScoreManager.Instance?.ResetCombo();
 
         var inputManager = FindAnyObjectByType<InputManager>();
-        if (inputManager != null)
-            inputManager.RemoveActiveTarget(this);
+        inputManager?.RemoveActiveTarget(this);
 
         Destroy(gameObject, 0.2f);
     }

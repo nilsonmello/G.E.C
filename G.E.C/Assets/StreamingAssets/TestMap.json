@@ -16,23 +16,12 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
             "time": 0.5,
-            "lane": 0,
-            "type": "tap",
-            "duration": 0.0,
-            "width": 100.0,
-            "height": 100.0,
-            "speed": 200.0,
-            "judgmentPerfect": 20.0,
-            "judgmentGood": 50.0,
-            "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
-        },
-        {
-            "time": 1.0,
             "lane": 1,
             "type": "tap",
             "duration": 0.0,
@@ -42,11 +31,13 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
-            "time": 1.5,
-            "lane": 0,
+            "time": 1.0,
+            "lane": 2,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -55,7 +46,24 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
+        },
+        {
+            "time": 1.5,
+            "lane": 3,
+            "type": "tap",
+            "duration": 0.0,
+            "width": 100.0,
+            "height": 100.0,
+            "speed": 200.0,
+            "judgmentPerfect": 20.0,
+            "judgmentGood": 50.0,
+            "judgmentMiss": 400.0,
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
             "time": 2.0,
@@ -68,11 +76,13 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
             "time": 2.5,
-            "lane": 0,
+            "lane": 1,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -81,7 +91,9 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
             "time": 3.0,
@@ -94,11 +106,13 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
             "time": 3.5,
-            "lane": 0,
+            "lane": 3,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -107,7 +121,9 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
             "time": 4.0,
@@ -120,49 +136,12 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
             "time": 4.5,
-            "lane": 0,
-            "type": "tap",
-            "duration": 0.0,
-            "width": 100.0,
-            "height": 100.0,
-            "speed": 200.0,
-            "judgmentPerfect": 20.0,
-            "judgmentGood": 50.0,
-            "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
-        },
-        {
-            "time": 5.0,
-            "lane": 3,
-            "type": "tap",
-            "duration": 0.0,
-            "width": 100.0,
-            "height": 100.0,
-            "speed": 200.0,
-            "judgmentPerfect": 20.0,
-            "judgmentGood": 50.0,
-            "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
-        },
-        {
-            "time": 5.5,
-            "lane": 0,
-            "type": "tap",
-            "duration": 0.0,
-            "width": 100.0,
-            "height": 100.0,
-            "speed": 200.0,
-            "judgmentPerfect": 20.0,
-            "judgmentGood": 50.0,
-            "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
-        },
-        {
-            "time": 6.0,
             "lane": 1,
             "type": "tap",
             "duration": 0.0,
@@ -172,7 +151,69 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
+        },
+        {
+            "time": 5.0,
+            "lane": 2,
+            "type": "tap",
+            "duration": 0.0,
+            "width": 100.0,
+            "height": 100.0,
+            "speed": 200.0,
+            "judgmentPerfect": 20.0,
+            "judgmentGood": 50.0,
+            "judgmentMiss": 400.0,
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
+        },
+        {
+            "time": 5.5,
+            "lane": 3,
+            "type": "tap",
+            "duration": 0.0,
+            "width": 100.0,
+            "height": 100.0,
+            "speed": 200.0,
+            "judgmentPerfect": 20.0,
+            "judgmentGood": 50.0,
+            "judgmentMiss": 400.0,
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
+        },
+        {
+            "time": 6.0,
+            "lane": 0,
+            "type": "tap",
+            "duration": 0.0,
+            "width": 100.0,
+            "height": 100.0,
+            "speed": 200.0,
+            "judgmentPerfect": 20.0,
+            "judgmentGood": 50.0,
+            "judgmentMiss": 400.0,
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
+        },
+        {
+            "time": 6.5,
+            "lane": 1,
+            "type": "tap",
+            "duration": 0.0,
+            "width": 100.0,
+            "height": 100.0,
+            "speed": 200.0,
+            "judgmentPerfect": 20.0,
+            "judgmentGood": 50.0,
+            "judgmentMiss": 400.0,
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
             "time": 7.0,
@@ -185,10 +226,12 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
-            "time": 8.0,
+            "time": 7.5,
             "lane": 3,
             "type": "tap",
             "duration": 0.0,
@@ -198,10 +241,12 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
-            "time": 9.0,
+            "time": 8.0,
             "lane": 0,
             "type": "tap",
             "duration": 0.0,
@@ -211,10 +256,12 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
-            "time": 10.0,
+            "time": 9.0,
             "lane": 1,
             "type": "tap",
             "duration": 0.0,
@@ -224,11 +271,13 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
-            "time": 11.0,
-            "lane": 0,
+            "time": 10.0,
+            "lane": 2,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -237,10 +286,12 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
-            "time": 12.0,
+            "time": 11.0,
             "lane": 3,
             "type": "tap",
             "duration": 0.0,
@@ -250,7 +301,24 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
+        },
+        {
+            "time": 12.0,
+            "lane": 0,
+            "type": "tap",
+            "duration": 0.0,
+            "width": 100.0,
+            "height": 100.0,
+            "speed": 200.0,
+            "judgmentPerfect": 20.0,
+            "judgmentGood": 50.0,
+            "judgmentMiss": 400.0,
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
             "time": 13.0,
@@ -263,23 +331,12 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
             "time": 14.0,
-            "lane": 0,
-            "type": "tap",
-            "duration": 0.0,
-            "width": 100.0,
-            "height": 100.0,
-            "speed": 200.0,
-            "judgmentPerfect": 20.0,
-            "judgmentGood": 50.0,
-            "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
-        },
-        {
-            "time": 15.0,
             "lane": 2,
             "type": "tap",
             "duration": 0.0,
@@ -289,10 +346,12 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
-            "time": 16.0,
+            "time": 15.0,
             "lane": 3,
             "type": "tap",
             "duration": 0.0,
@@ -302,7 +361,24 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
+        },
+        {
+            "time": 16.0,
+            "lane": 0,
+            "type": "tap",
+            "duration": 0.0,
+            "width": 100.0,
+            "height": 100.0,
+            "speed": 200.0,
+            "judgmentPerfect": 20.0,
+            "judgmentGood": 50.0,
+            "judgmentMiss": 400.0,
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
             "time": 17.0,
@@ -315,23 +391,12 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
             "time": 18.0,
-            "lane": 0,
-            "type": "tap",
-            "duration": 0.0,
-            "width": 100.0,
-            "height": 100.0,
-            "speed": 200.0,
-            "judgmentPerfect": 20.0,
-            "judgmentGood": 50.0,
-            "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
-        },
-        {
-            "time": 19.0,
             "lane": 2,
             "type": "tap",
             "duration": 0.0,
@@ -341,7 +406,24 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
+        },
+        {
+            "time": 19.0,
+            "lane": 3,
+            "type": "tap",
+            "duration": 0.0,
+            "width": 100.0,
+            "height": 100.0,
+            "speed": 200.0,
+            "judgmentPerfect": 20.0,
+            "judgmentGood": 50.0,
+            "judgmentMiss": 400.0,
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
             "time": 20.0,
@@ -354,11 +436,13 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
             "time": 21.0,
-            "lane": 0,
+            "lane": 1,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -367,11 +451,13 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
             "time": 22.0,
-            "lane": 0,
+            "lane": 2,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -380,11 +466,13 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
             "time": 23.0,
-            "lane": 0,
+            "lane": 3,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -393,7 +481,9 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
             "time": 24.0,
@@ -406,11 +496,13 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
             "time": 25.0,
-            "lane": 0,
+            "lane": 1,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -419,11 +511,13 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
             "time": 26.0,
-            "lane": 0,
+            "lane": 2,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -432,11 +526,13 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
             "time": 27.0,
-            "lane": 0,
+            "lane": 3,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -445,7 +541,9 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
             "time": 28.0,
@@ -458,11 +556,13 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
             "time": 29.0,
-            "lane": 0,
+            "lane": 1,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -471,11 +571,13 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
             "time": 30.0,
-            "lane": 0,
+            "lane": 2,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -484,11 +586,13 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         },
         {
             "time": 31.0,
-            "lane": 0,
+            "lane": 3,
             "type": "tap",
             "duration": 0.0,
             "width": 100.0,
@@ -497,168 +601,62 @@
             "judgmentPerfect": 20.0,
             "judgmentGood": 50.0,
             "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
-        },
-        {
-            "time": 32.0,
-            "lane": 0,
-            "type": "tap",
-            "duration": 0.0,
-            "width": 100.0,
-            "height": 100.0,
-            "speed": 200.0,
-            "judgmentPerfect": 20.0,
-            "judgmentGood": 50.0,
-            "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
-        },
-        {
-            "time": 33.0,
-            "lane": 0,
-            "type": "tap",
-            "duration": 0.0,
-            "width": 100.0,
-            "height": 100.0,
-            "speed": 200.0,
-            "judgmentPerfect": 20.0,
-            "judgmentGood": 50.0,
-            "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
-        },
-        {
-            "time": 34.0,
-            "lane": 0,
-            "type": "tap",
-            "duration": 0.0,
-            "width": 100.0,
-            "height": 100.0,
-            "speed": 200.0,
-            "judgmentPerfect": 20.0,
-            "judgmentGood": 50.0,
-            "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
-        },
-        {
-            "time": 35.0,
-            "lane": 0,
-            "type": "tap",
-            "duration": 0.0,
-            "width": 100.0,
-            "height": 100.0,
-            "speed": 200.0,
-            "judgmentPerfect": 20.0,
-            "judgmentGood": 50.0,
-            "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
-        },
-        {
-            "time": 36.0,
-            "lane": 0,
-            "type": "tap",
-            "duration": 0.0,
-            "width": 100.0,
-            "height": 100.0,
-            "speed": 200.0,
-            "judgmentPerfect": 20.0,
-            "judgmentGood": 50.0,
-            "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
-        },
-        {
-            "time": 37.0,
-            "lane": 0,
-            "type": "tap",
-            "duration": 0.0,
-            "width": 100.0,
-            "height": 100.0,
-            "speed": 200.0,
-            "judgmentPerfect": 20.0,
-            "judgmentGood": 50.0,
-            "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
-        },
-        {
-            "time": 38.0,
-            "lane": 0,
-            "type": "tap",
-            "duration": 0.0,
-            "width": 100.0,
-            "height": 100.0,
-            "speed": 200.0,
-            "judgmentPerfect": 20.0,
-            "judgmentGood": 50.0,
-            "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
-        },
-        {
-            "time": 39.0,
-            "lane": 0,
-            "type": "tap",
-            "duration": 0.0,
-            "width": 100.0,
-            "height": 100.0,
-            "speed": 200.0,
-            "judgmentPerfect": 20.0,
-            "judgmentGood": 50.0,
-            "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
-        },
-        {
-            "time": 40.0,
-            "lane": 0,
-            "type": "tap",
-            "duration": 0.0,
-            "width": 100.0,
-            "height": 100.0,
-            "speed": 200.0,
-            "judgmentPerfect": 20.0,
-            "judgmentGood": 50.0,
-            "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
-        },
-        {
-            "time": 41.0,
-            "lane": 0,
-            "type": "tap",
-            "duration": 0.0,
-            "width": 100.0,
-            "height": 100.0,
-            "speed": 200.0,
-            "judgmentPerfect": 20.0,
-            "judgmentGood": 50.0,
-            "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
-        },
-        {
-            "time": 42.0,
-            "lane": 0,
-            "type": "tap",
-            "duration": 0.0,
-            "width": 100.0,
-            "height": 100.0,
-            "speed": 200.0,
-            "judgmentPerfect": 20.0,
-            "judgmentGood": 50.0,
-            "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
-        },
-        {
-            "time": 43.0,
-            "lane": 0,
-            "type": "tap",
-            "duration": 0.0,
-            "width": 100.0,
-            "height": 100.0,
-            "speed": 200.0,
-            "judgmentPerfect": 20.0,
-            "judgmentGood": 50.0,
-            "judgmentMiss": 400.0,
-            "requiredHoldTime": 0.0
+            "requiredHoldTime": 0.0,
+            "horizontalAmplitude": 0.0,
+            "horizontalFrequency": 0.0
         }
     ],
     "events": [
         {
+            "time": 2.0,
+            "type": "SpawnParabola",
+            "height": 5.0,
+            "duration": 1.0
+        },
+        {
             "time": 6.0,
+            "type": "SpawnParabola",
+            "height": 5.0,
+            "duration": 1.0
+        },
+        {
+            "time": 8.0,
+            "type": "SpawnParabola",
+            "height": 5.0,
+            "duration": 1.0
+        },
+        {
+            "time": 10.0,
+            "type": "SpawnParabola",
+            "height": 5.0,
+            "duration": 1.0
+        },
+        {
+            "time": 14.0,
+            "type": "SpawnParabola",
+            "height": 5.0,
+            "duration": 1.0
+        },
+        {
+            "time": 18.0,
+            "type": "SpawnParabola",
+            "height": 5.0,
+            "duration": 1.0
+        },
+        {
+            "time": 22.0,
+            "type": "SpawnParabola",
+            "height": 5.0,
+            "duration": 1.0
+        },
+        {
+            "time": 26.0,
+            "type": "SpawnParabola",
+            "height": 5.0,
+            "duration": 1.0
+        },
+        {
+            "time": 30.0,
             "type": "SpawnParabola",
             "height": 5.0,
             "duration": 1.0

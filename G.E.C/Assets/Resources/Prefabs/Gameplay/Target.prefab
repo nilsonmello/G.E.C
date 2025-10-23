@@ -148,9 +148,8 @@ GameObject:
   - component: {fileID: 1135773760903977383}
   - component: {fileID: 8612913840622914197}
   - component: {fileID: 2894129995908124262}
-  - component: {fileID: -1786606453487744367}
   m_Layer: 5
-  m_Name: ETarget
+  m_Name: Target
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -229,6 +228,8 @@ MonoBehaviour:
   rectTransform: {fileID: 0}
   requiredKey: 101
   speed: 200
+  horizontalAmplitude: 80
+  horizontalFrequency: 2
   judgmentZonePerfect: 80
   judgmentZoneGood: 130
   JudgementZoneMiss: 400
@@ -240,25 +241,3 @@ MonoBehaviour:
   holdTime: 0
   requiredHoldTime: 0.5
   keyText: {fileID: 2384992775424200298}
---- !u!95 &-1786606453487744367
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8424590141768587143}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: b56dd0842a133ac46a87c3fb9743aab5, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0

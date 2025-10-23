@@ -15,6 +15,9 @@ public class NoteData
     public float judgmentGood = 50;
     public float judgmentMiss = 400;
     public float requiredHoldTime = 0;
+
+    public float horizontalAmplitude = 0f;
+    public float horizontalFrequency = 0f;
 }
 
 [Serializable]
