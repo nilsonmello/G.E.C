@@ -8,8 +8,8 @@ public class NoteData
     public int lane;
     public string type;
     public float duration;
-    public float width = 100;
-    public float height = 100;
+    public float width = 103;
+    public float height = 140;
     public float speed = 200;
     public float judgmentPerfect = 20;
     public float judgmentGood = 50;

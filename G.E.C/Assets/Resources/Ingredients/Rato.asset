@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7831621edf7cc14badaf0614dea6afb, type: 3}
+  m_Name: Rato
+  m_EditorClassIdentifier: 
+  wholeSprite: {fileID: -2010448123564969280, guid: 55587831162be5c4490373c34b051cd8, type: 3}
+  leftHalfSprite: {fileID: -3383270788003557753, guid: d06f310c15b60a147a1c53c1e18065df, type: 3}
+  rightHalfSprite: {fileID: 430237941680613854, guid: 97b9f81fa077f1c43bd1b8c8043237f2, type: 3}
+  fragmentPrefab: {fileID: 7559763273649800605, guid: 73610cff0195dca4d99f16a134c910ae, type: 3}
+  scoreValue: 100

@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using DG.Tweening;
 
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(SpriteRenderer))] 
@@ -7,14 +8,20 @@ public class RandomImpulse : MonoBehaviour
 {
     private Rigidbody2D rb2D;
     private SpriteRenderer sr;
+
+    [Header("Impulse Settings")]
     public float baseImpulseForce = 10f; 
-    public float destroyDelay = 3f;
     [Range(0f, 1f)] public float randomVariation = 0.2f;
     public bool useCompletelyRandomDirection = true;
     [Range(0f, 360f)] public float minAngle = 0f;
     [Range(0f, 360f)] public float maxAngle = 360f;
 
+    [Header("Lifetime Settings")]
+    public float destroyDelay = 3f;
+    public float fadeDuration = 0.8f;
+
     private float _direction;
+    private Tween fadeTween;
 
     void Awake()
     {
@@ -73,14 +80,23 @@ public class RandomImpulse : MonoBehaviour
 
     public void InitiateDelayedDestruction()
     {
-        StartCoroutine(DestroyAfterDelay(gameObject, destroyDelay));
+        StartCoroutine(FadeOutAndDestroy());
     }
 
-    IEnumerator DestroyAfterDelay(GameObject objectToDestroy, float delay)
+    IEnumerator FadeOutAndDestroy()
     {
-        yield return new WaitForSeconds(delay);
+        yield return new WaitForSeconds(destroyDelay);
 
-        if (objectToDestroy != null)
-            Destroy(objectToDestroy);
+        if (sr == null)
+        {
+            Destroy(gameObject);
+            yield break;
+        }
+
+        sr.DOKill();
+
+        fadeTween = sr.DOFade(0f, fadeDuration)
+            .SetEase(Ease.OutQuad)
+            .OnComplete(() => Destroy(gameObject));
     }
 }

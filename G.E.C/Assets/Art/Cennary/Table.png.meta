@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: adc357432cdecd54380f4c9e4a85b10d
+guid: f70c6c150640efc4ead53f7e7d541e1b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4902502340739672196
-    second: Mesa pronta 1920x508 _0
+      213: 3147770964748715582
+    second: mesa prontaaaaaaaaaaaaaaaaaaaaaaaaaaaa_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Mesa pronta 1920x508 _0
+      name: mesa prontaaaaaaaaaaaaaaaaaaaaaaaaaaaa_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1920
-        height: 508
+        height: 710
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4882f4287ef290440800000000000000
-      internalID: 4902502340739672196
+      spriteID: e36c22cc3012fab20800000000000000
+      internalID: 3147770964748715582
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Mesa pronta 1920x508 _0: 4902502340739672196
+      mesa prontaaaaaaaaaaaaaaaaaaaaaaaaaaaa_0: 3147770964748715582
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

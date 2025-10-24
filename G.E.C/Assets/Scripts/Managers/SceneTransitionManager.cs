@@ -60,15 +60,15 @@ public class SceneTransitionManager : MonoBehaviour
         persistentFadeImage.gameObject.SetActive(true);
     }
 
-    public void TransitionToScene(string sceneName, Action preSceneLoadAction = null)
+    public void TransitionToScene(string sceneName, Action preSceneLoadAction = null, Action postSceneLoadAction = null)
     {
         if (!isTransitioning)
         {
-            StartCoroutine(TransitionCoroutine(sceneName, preSceneLoadAction));
+            StartCoroutine(TransitionCoroutine(sceneName, preSceneLoadAction, postSceneLoadAction));
         }
     }
 
-    private IEnumerator TransitionCoroutine(string sceneName, Action preSceneLoadAction)
+    private IEnumerator TransitionCoroutine(string sceneName, Action preSceneLoadAction, Action postSceneLoadAction)
     {
         isTransitioning = true;
 
@@ -100,10 +100,11 @@ public class SceneTransitionManager : MonoBehaviour
 
         yield return StartCoroutine(Fade(1f, 0f));
 
+        postSceneLoadAction?.Invoke();
+
         isTransitioning = false;
     }
 
-    // ALTERADO: O método Fade deve ser público para ser acessado pelo MenuManager
     public IEnumerator Fade(float from, float to)
     {
         if (persistentFadeImage == null) yield break;
@@ -113,7 +114,6 @@ public class SceneTransitionManager : MonoBehaviour
 
         float elapsedTime = 0f;
 
-        // Usamos Time.unscaledDeltaTime para que o fade funcione mesmo com Time.timeScale = 0
         while (elapsedTime < fadeDuration)
         {
             float alpha = Mathf.Lerp(from, to, elapsedTime / fadeDuration);

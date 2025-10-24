@@ -27,7 +27,7 @@ public class MenuManager : MonoBehaviour
     public string pauseScreenId = "3";
     
     [Header("End Game Settings")]
-    public string endGameScreenId = "END";
+    public string endGameScreenId = "End";
 
     private Dictionary<string, MenuScreen> screenLookup = new Dictionary<string, MenuScreen>();
     private Stack<MenuScreen> screenHistory = new Stack<MenuScreen>();
@@ -106,9 +106,9 @@ public class MenuManager : MonoBehaviour
         {
             if (currentScreen != null && currentScreen.screenId == endGameScreenId) 
                 return;
-            
-            if (currentScreen != null && currentScreen.screenId != pauseScreenId)
-                return;
+
+            // if (currentScreen != null && currentScreen.screenId != pauseScreenId)
+            //     return;
 
             ToggleScreen(pauseScreenId);
         }
@@ -346,15 +346,26 @@ public class MenuManager : MonoBehaviour
 
     public void ShowEndGameScreen()
     {
-        if (!screenLookup.ContainsKey(endGameScreenId))
+        Time.timeScale = 1f;
+        
+        string endGameSceneName = "EndScene";
+
+        if (SceneTransitionManager.Instance == null)
         {
-            return;
+            GameObject transitionObj = new GameObject("SceneTransitionManager");
+            transitionObj.AddComponent<SceneTransitionManager>();
         }
 
-        Time.timeScale = 1f;
+        Action preSceneLoadAction = () =>
+        {
+            HideCurrentScreenImmediate();
+        };
 
-        HideCurrentScreenImmediate();
+        Action postSceneLoadAction = () =>
+        {
+            ShowScreen(endGameScreenId);
+        };
 
-        ShowScreen(endGameScreenId);
+        SceneTransitionManager.Instance.TransitionToScene(endGameSceneName, preSceneLoadAction, postSceneLoadAction);
     }
 }

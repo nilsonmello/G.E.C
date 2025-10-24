@@ -12,6 +12,12 @@ public class TargetSpawner : MonoBehaviour
     public float spawnY = 500f;
     public RectTransform judgmentLine;
 
+    [Header("Lane Sprites")]
+    public Sprite[] qSprites;
+    public Sprite[] wSprites;
+    public Sprite[] eSprites;
+    public Sprite[] rSprites;
+
     [Header("Map")]
     public string mapFileName = "map1.json";
 
@@ -41,6 +47,22 @@ public class TargetSpawner : MonoBehaviour
     private Coroutine musicEndCheckCoroutine;
     private bool allNotesSpawned = false;
 
+    void Awake()
+    {
+        if (targetPrefabs != null && targetPrefabs.Length > 0)
+        {
+            foreach (var prefab in targetPrefabs)
+            {
+                if (prefab != null)
+                {
+                    var temp = Instantiate(prefab);
+                    temp.SetActive(false);
+                    Destroy(temp);
+                }
+            }
+        }
+    }
+
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
@@ -49,8 +71,7 @@ public class TargetSpawner : MonoBehaviour
         audioSource.loop = false;
 
         currentMap = MapLoader.LoadMap(mapFileName);
-        if (currentMap == null)
-            return;
+        if (currentMap == null) return;
 
         if (preloadAudio)
             PreloadAudio();
@@ -70,30 +91,25 @@ public class TargetSpawner : MonoBehaviour
     {
         if (audioPreloaded) return;
 
-        if (!string.IsNullOrEmpty(currentMap.songPath) || !string.IsNullOrEmpty(currentMap.song))
+        AudioClip clip = null;
+        if (!string.IsNullOrEmpty(currentMap.songPath))
+            clip = Resources.Load<AudioClip>(currentMap.songPath);
+        if (clip == null && !string.IsNullOrEmpty(currentMap.song))
+            clip = Resources.Load<AudioClip>(currentMap.song);
+
+        if (clip != null)
         {
-            AudioClip clip = null;
+            preloadedClip = clip;
+            audioPreloaded = true;
 
-            if (!string.IsNullOrEmpty(currentMap.songPath))
-                clip = Resources.Load<AudioClip>(currentMap.songPath);
+            GameObject tempAudioObject = new GameObject("TempAudioPreloader");
+            AudioSource tempSource = tempAudioObject.AddComponent<AudioSource>();
+            tempSource.clip = preloadedClip;
+            tempSource.volume = 0f;
+            tempSource.Play();
+            StartCoroutine(DestroyTempAudio(tempAudioObject, 0.1f));
 
-            if (clip == null && !string.IsNullOrEmpty(currentMap.song))
-                clip = Resources.Load<AudioClip>(currentMap.song);
-
-            if (clip != null)
-            {
-                preloadedClip = clip;
-                audioPreloaded = true;
-
-                GameObject tempAudioObject = new GameObject("TempAudioPreloader");
-                AudioSource tempSource = tempAudioObject.AddComponent<AudioSource>();
-                tempSource.clip = preloadedClip;
-                tempSource.volume = 0f;
-                tempSource.Play();
-                StartCoroutine(DestroyTempAudio(tempAudioObject, 0.1f));
-
-                Resources.UnloadUnusedAssets();
-            }
+            Resources.UnloadUnusedAssets();
         }
     }
 
@@ -147,19 +163,15 @@ public class TargetSpawner : MonoBehaviour
     IEnumerator PlayMusicCoroutine(float musicStartTime)
     {
         float waitTime = musicStartTime - Time.time;
-        if (waitTime > 0)
-            yield return new WaitForSeconds(waitTime);
+        if (waitTime > 0) yield return new WaitForSeconds(waitTime);
 
         if (audioSource != null)
         {
-            AudioClip clipToPlay = null;
-            if (audioPreloaded && preloadedClip != null)
-                clipToPlay = preloadedClip;
-            else
+            AudioClip clipToPlay = (audioPreloaded && preloadedClip != null) ? preloadedClip : null;
+            if (clipToPlay == null)
             {
                 if (!string.IsNullOrEmpty(currentMap.songPath))
                     clipToPlay = Resources.Load<AudioClip>(currentMap.songPath);
-
                 if (clipToPlay == null && !string.IsNullOrEmpty(currentMap.song))
                     clipToPlay = Resources.Load<AudioClip>(currentMap.song);
             }
@@ -229,6 +241,16 @@ public class TargetSpawner : MonoBehaviour
         }
     }
 
+    private void HandleEvent(EventData evt)
+    {
+        if (evt.type == "SpawnParabola")
+        {
+            VerticalPhysicsSpawner spawner = FindAnyObjectByType<VerticalPhysicsSpawner>();
+            if (spawner != null)
+                spawner.SpawnObject();
+        }
+    }
+
     public void PauseMusic()
     {
         if (audioSource != null && audioSource.isPlaying && musicStarted)
@@ -275,8 +297,12 @@ public class TargetSpawner : MonoBehaviour
 
         controller.judgmentLine = judgmentLine;
 
-        if (note.width > 0 && note.height > 0)
-            controller.ApplyNoteData(note);
+        Sprite[] laneSprites = GetLaneSprites(note.lane);
+        Sprite defaultSpr = laneSprites.Length > 0 ? laneSprites[0] : null;
+        Sprite goodSpr = laneSprites.Length > 1 ? laneSprites[1] : null;
+        Sprite perfectSpr = laneSprites.Length > 2 ? laneSprites[2] : null;
+        
+        controller.ApplyNoteData(note, defaultSpr, goodSpr, perfectSpr);
 
         controller.SetRequiredKey(GetKeyFromLane(note.lane));
 
@@ -293,36 +319,22 @@ public class TargetSpawner : MonoBehaviour
             manager.AddActiveTarget(controller);
     }
 
-    private void HandleEvent(EventData evt)
+    private Sprite[] GetLaneSprites(int lane)
     {
-        if (evt.type == "SpawnParabola")
+        return lane switch
         {
-            VerticalPhysicsSpawner spawner = FindAnyObjectByType<VerticalPhysicsSpawner>();
-            if (spawner != null)
-                spawner.SpawnObject();
-        }
+            0 => qSprites,
+            1 => wSprites,
+            2 => eSprites,
+            3 => rSprites,
+            _ => qSprites
+        };
     }
 
     KeyCode GetKeyFromLane(int lane)
     {
         KeyCode[] keys = { KeyCode.Q, KeyCode.W, KeyCode.E, KeyCode.R };
         return keys[Mathf.Clamp(lane, 0, keys.Length - 1)];
-    }
-
-    void Awake()
-    {
-        if (targetPrefabs != null && targetPrefabs.Length > 0)
-        {
-            foreach (var prefab in targetPrefabs)
-            {
-                if (prefab != null)
-                {
-                    var temp = Instantiate(prefab);
-                    temp.SetActive(false);
-                    Destroy(temp);
-                }
-            }
-        }
     }
 
     void OnDestroy()

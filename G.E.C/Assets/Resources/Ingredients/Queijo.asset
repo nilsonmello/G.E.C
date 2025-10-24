@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7831621edf7cc14badaf0614dea6afb, type: 3}
+  m_Name: Queijo
+  m_EditorClassIdentifier: 
+  wholeSprite: {fileID: -6870550273238834158, guid: 2d5eb10c5b51f6041a26b9f8c0ad78c9, type: 3}
+  leftHalfSprite: {fileID: 8085918467608761937, guid: 88109a44c46ea4849a641717de2c8c03, type: 3}
+  rightHalfSprite: {fileID: 3160115661001756251, guid: 0ed92b53cf876e94b93503e8768e88fb, type: 3}
+  fragmentPrefab: {fileID: 7559763273649800605, guid: 73610cff0195dca4d99f16a134c910ae, type: 3}
+  scoreValue: 100

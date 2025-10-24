@@ -188,7 +188,7 @@ MonoBehaviour:
   - sceneName: MenuScene
     screenId: 1
   pauseScreenId: 3
-  endGameScreenId: 20
+  endGameScreenId: End
 --- !u!114 &110805765
 MonoBehaviour:
   m_ObjectHideFlags: 0
