@@ -66,4 +66,17 @@ public class PauseBackgroundController : MonoBehaviour
 
         backgroundImage.anchoredPosition = targetPos;
     }
+
+    public IEnumerator SlideOutAndWait()
+    {
+        if (!isVisible || backgroundImage == null)
+            yield break;
+
+        if (slideCoroutine != null)
+            StopCoroutine(slideCoroutine);
+
+        slideCoroutine = StartCoroutine(SlideTo(startPosition));
+        yield return new WaitForSecondsRealtime(slideDuration);
+        isVisible = false;
+    }
 }
