@@ -41,7 +41,11 @@ public class MenuManager : MonoBehaviour
     public int finalMaxCombo = 0;
     public string finalRank = "F";
 
-    private AudioSource menuAudioSource; 
+    private AudioSource menuAudioSource;
+    private Coroutine currentMusicFadeCoroutine;
+    [Header("Audio Fade Settings")]
+    public float musicFadeDuration = 1.2f;
+    public float musicVolume = 1f;
 
     void Awake()
     {
@@ -56,8 +60,9 @@ public class MenuManager : MonoBehaviour
         Time.timeScale = 1f;
 
         menuAudioSource = gameObject.AddComponent<AudioSource>();
-        menuAudioSource.loop = true; 
+        menuAudioSource.loop = true;
         menuAudioSource.playOnAwake = false;
+        menuAudioSource.volume = 0f;
 
         foreach (var prefab in screenPrefabs)
         {
@@ -92,7 +97,7 @@ public class MenuManager : MonoBehaviour
     {
         HideCurrentScreenImmediate();
         Time.timeScale = 1f;
-        StopScreenMusic();
+        StopScreenMusic(true);
 
         foreach (var entry in initialScreens)
         {
@@ -296,31 +301,74 @@ public class MenuManager : MonoBehaviour
                 Time.timeScale = 1f; 
             }
             
-            StopScreenMusic();
+            StopScreenMusic(true);
 
             currentScreen.OnHideImmediate();
             currentScreen = null;
         }
     }
 
-
     public void PlayScreenMusic(AudioClip clip)
     {
         if (menuAudioSource == null || clip == null) return;
-        
+
         if (menuAudioSource.clip == clip && menuAudioSource.isPlaying)
             return;
 
-        menuAudioSource.clip = clip;
-        menuAudioSource.Play();
+        if (currentMusicFadeCoroutine != null)
+            StopCoroutine(currentMusicFadeCoroutine);
+
+        currentMusicFadeCoroutine = StartCoroutine(FadeInMusic(clip));
     }
 
-    public void StopScreenMusic()
+    public void StopScreenMusic(bool immediate = false)
     {
-        if (menuAudioSource != null && menuAudioSource.isPlaying)
+        if (menuAudioSource == null || !menuAudioSource.isPlaying) return;
+
+        if (currentMusicFadeCoroutine != null)
+            StopCoroutine(currentMusicFadeCoroutine);
+
+        if (immediate)
         {
-            menuAudioSource.Stop(); 
+            menuAudioSource.Stop();
+            menuAudioSource.volume = 0f;
         }
+        else
+        {
+            currentMusicFadeCoroutine = StartCoroutine(FadeOutMusic());
+        }
+    }
+
+    private IEnumerator FadeInMusic(AudioClip clip)
+    {
+        menuAudioSource.clip = clip;
+        menuAudioSource.volume = 0f;
+        menuAudioSource.Play();
+
+        float elapsed = 0f;
+        while (elapsed < musicFadeDuration)
+        {
+            menuAudioSource.volume = Mathf.Lerp(0f, musicVolume, elapsed / musicFadeDuration);
+            elapsed += Time.unscaledDeltaTime;
+            yield return null;
+        }
+        menuAudioSource.volume = musicVolume;
+    }
+
+    private IEnumerator FadeOutMusic()
+    {
+        float startVol = menuAudioSource.volume;
+        float elapsed = 0f;
+
+        while (elapsed < musicFadeDuration)
+        {
+            menuAudioSource.volume = Mathf.Lerp(startVol, 0f, elapsed / musicFadeDuration);
+            elapsed += Time.unscaledDeltaTime;
+            yield return null;
+        }
+
+        menuAudioSource.volume = 0f;
+        menuAudioSource.Stop();
     }
 
     private void PauseGameMusic()
@@ -341,10 +389,7 @@ public class MenuManager : MonoBehaviour
         }
     }
 
-    public bool IsTransitioning()
-    {
-        return isTransitioning;
-    }
+    public bool IsTransitioning() => isTransitioning;
 
     public ConfirmationPopup ShowConfirmation(string title, string message, Action onConfirm, Action onCancel = null)
     {

@@ -97,7 +97,6 @@ public class EndGameScreen : MenuScreen
 
         if (scoreEntryPrefab == null) 
         {
-            Debug.LogError("scoreEntryPrefab is not assigned in EndGameScreen.");
             return;
         }
 
