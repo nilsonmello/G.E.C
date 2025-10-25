@@ -11,10 +11,13 @@ public class MenuScreen : MonoBehaviour
     public float fadeDuration = 0.3f;
     public CanvasGroup canvasGroup;
 
+    [Header("Audio Settings")]
+    public AudioClip screenMusic;
+
     private bool isTransitioning = false;
     private MenuButtonEffects[] buttonEffects;
 
-    void Awake()
+    public void Awake()
     {
         canvasGroup = GetComponent<CanvasGroup>();
         if (canvasGroup == null)
@@ -46,6 +49,8 @@ public class MenuScreen : MonoBehaviour
         }
 
         canvasGroup.alpha = 1f;
+        
+        MenuManager.Instance.PlayScreenMusic(screenMusic);
     }
 
     public virtual void OnHide()
@@ -53,6 +58,8 @@ public class MenuScreen : MonoBehaviour
         if (!gameObject.activeInHierarchy || isTransitioning) return;
 
         StopAllCoroutines();
+        
+        MenuManager.Instance.StopScreenMusic();
 
         if (buttonEffects != null)
         {
@@ -103,7 +110,7 @@ public class MenuScreen : MonoBehaviour
                 if (buttonEffect != null)
                     buttonEffect.OnScreenHiddenImmediate();
         }
-
+        
         gameObject.SetActive(false);
         isTransitioning = false;
     }

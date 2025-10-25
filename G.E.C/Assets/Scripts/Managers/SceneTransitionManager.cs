@@ -82,7 +82,6 @@ public class SceneTransitionManager : MonoBehaviour
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName);
         asyncLoad.allowSceneActivation = false;
 
-
         while (asyncLoad.progress < 0.9f)
         {
             yield return null;
@@ -98,9 +97,11 @@ public class SceneTransitionManager : MonoBehaviour
         yield return null;
         yield return null;
 
-        yield return StartCoroutine(Fade(1f, 0f));
+        postSceneLoadAction?.Invoke(); 
+        
+        yield return null; 
 
-        postSceneLoadAction?.Invoke();
+        yield return StartCoroutine(Fade(1f, 0f));
 
         isTransitioning = false;
     }

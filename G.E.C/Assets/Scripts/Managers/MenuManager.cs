@@ -36,6 +36,13 @@ public class MenuManager : MonoBehaviour
     private string pendingScreenId = "";
     public MenuScreen CurrentScreen => currentScreen;
 
+    [Header("Game Results")]
+    public int finalScore = 0;
+    public int finalMaxCombo = 0;
+    public string finalRank = "F";
+
+    private AudioSource menuAudioSource; 
+
     void Awake()
     {
         if (Instance == null) Instance = this;
@@ -47,6 +54,10 @@ public class MenuManager : MonoBehaviour
 
         DontDestroyOnLoad(gameObject);
         Time.timeScale = 1f;
+
+        menuAudioSource = gameObject.AddComponent<AudioSource>();
+        menuAudioSource.loop = true; 
+        menuAudioSource.playOnAwake = false;
 
         foreach (var prefab in screenPrefabs)
         {
@@ -81,6 +92,7 @@ public class MenuManager : MonoBehaviour
     {
         HideCurrentScreenImmediate();
         Time.timeScale = 1f;
+        StopScreenMusic();
 
         foreach (var entry in initialScreens)
         {
@@ -106,9 +118,6 @@ public class MenuManager : MonoBehaviour
         {
             if (currentScreen != null && currentScreen.screenId == endGameScreenId) 
                 return;
-
-            // if (currentScreen != null && currentScreen.screenId != pauseScreenId)
-            //     return;
 
             ToggleScreen(pauseScreenId);
         }
@@ -239,7 +248,6 @@ public class MenuManager : MonoBehaviour
 
             if (PauseBackgroundController.Instance != null)
                 PauseBackgroundController.Instance.HideBackground();
-
         }
 
         currentScreen = screenHistory.Pop();
@@ -287,9 +295,31 @@ public class MenuManager : MonoBehaviour
             {
                 Time.timeScale = 1f; 
             }
+            
+            StopScreenMusic();
 
             currentScreen.OnHideImmediate();
             currentScreen = null;
+        }
+    }
+
+
+    public void PlayScreenMusic(AudioClip clip)
+    {
+        if (menuAudioSource == null || clip == null) return;
+        
+        if (menuAudioSource.clip == clip && menuAudioSource.isPlaying)
+            return;
+
+        menuAudioSource.clip = clip;
+        menuAudioSource.Play();
+    }
+
+    public void StopScreenMusic()
+    {
+        if (menuAudioSource != null && menuAudioSource.isPlaying)
+        {
+            menuAudioSource.Stop(); 
         }
     }
 
@@ -346,8 +376,27 @@ public class MenuManager : MonoBehaviour
 
     public void ShowEndGameScreen()
     {
+        ScoreManager scoreManager = FindAnyObjectByType<ScoreManager>();
+
+        if (scoreManager != null)
+        {
+            finalScore = scoreManager.GetScore();
+            finalMaxCombo = scoreManager.GetMaxCombo();
+
+            int totalTargets = scoreManager.GetTotalTargets();
+            int totalHits = scoreManager.GetTotalHits();
+
+            finalRank = RankCalculator.GetRank(totalTargets, totalHits, finalMaxCombo);
+        }
+        else
+        {
+            finalScore = 0;
+            finalMaxCombo = 0;
+            finalRank = "F";
+        }
+
         Time.timeScale = 1f;
-        
+
         string endGameSceneName = "EndScene";
 
         if (SceneTransitionManager.Instance == null)

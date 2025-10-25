@@ -223,7 +223,6 @@ public class TargetController : MonoBehaviour
             Good();
     }
 
-
     private void Perfect()
     {
         isHit = true;
@@ -239,6 +238,7 @@ public class TargetController : MonoBehaviour
         ScoreManager.Instance?.AddScore(100);
         ScoreManager.Instance?.AddCombo();
         GameEvents.PerfectHit();
+        ScoreManager.Instance?.AddHit();
         FindAnyObjectByType<InputManager>()?.RemoveActiveTarget(this);
 
         if (hitEffect) Instantiate(hitEffect, transform.position, Quaternion.identity);
@@ -260,6 +260,7 @@ public class TargetController : MonoBehaviour
 
         ScoreManager.Instance?.AddScore(50);
         ScoreManager.Instance?.ResetCombo();
+        ScoreManager.Instance?.AddHit();
         FindAnyObjectByType<InputManager>()?.RemoveActiveTarget(this);
 
         if (hitEffect) Instantiate(hitEffect, transform.position, Quaternion.identity);

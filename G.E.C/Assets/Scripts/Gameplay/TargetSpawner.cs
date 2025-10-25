@@ -301,7 +301,7 @@ public class TargetSpawner : MonoBehaviour
         Sprite defaultSpr = laneSprites.Length > 0 ? laneSprites[0] : null;
         Sprite goodSpr = laneSprites.Length > 1 ? laneSprites[1] : null;
         Sprite perfectSpr = laneSprites.Length > 2 ? laneSprites[2] : null;
-        
+
         controller.ApplyNoteData(note, defaultSpr, goodSpr, perfectSpr);
 
         controller.SetRequiredKey(GetKeyFromLane(note.lane));
@@ -313,6 +313,8 @@ public class TargetSpawner : MonoBehaviour
         controller.horizontalFrequency = Random.Range(minHorizontalFrequency, maxHorizontalFrequency);
 
         controller.InitializePosition();
+
+        ScoreManager.Instance?.IncrementTotalTargets();
 
         InputManager manager = FindAnyObjectByType<InputManager>();
         if (manager != null)

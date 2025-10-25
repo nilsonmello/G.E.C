@@ -1,2 +1,13 @@
 fileFormatVersion: 2
 guid: 07a39373e6a19fd43af4dfd795068d14
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - HoverSound: {fileID: 8300000, guid: e4fa3069d36ed9249848f6d26c9e906c, type: 3}
+  - ClickSound: {fileID: 8300000, guid: dc43d57aefe7384469fe07689ae21596, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

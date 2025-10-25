@@ -1,0 +1,63 @@
+using System.Collections.Generic;
+using System.Linq;
+using System;
+using UnityEngine;
+
+public static class SaveManager
+{
+    private const string HighScoresKey = "RhythmGameHighScores";
+    private const int MaxEntries = 10;
+
+    public static void AddNewScore(string name, int score, int maxCombo, string rank) 
+    {
+        List<ScoreEntry> scores = LoadScores();
+        
+        ScoreEntry newEntry = new ScoreEntry(name, score, maxCombo, rank); 
+        
+        scores.Add(newEntry);
+        
+        scores = scores.OrderByDescending(s => s.score)
+                       .ThenByDescending(s => s.maxCombo)
+                       .ToList();
+        
+        if (scores.Count > MaxEntries)
+        {
+            scores.RemoveRange(MaxEntries, scores.Count - MaxEntries);
+        }
+
+        SaveScores(scores);
+    }
+
+    public static List<ScoreEntry> LoadScores()
+    {
+        if (PlayerPrefs.HasKey(HighScoresKey))
+        {
+            try
+            {
+                string json = PlayerPrefs.GetString(HighScoresKey);
+                HighScoresWrapper wrapper = JsonUtility.FromJson<HighScoresWrapper>(json);
+                return wrapper?.scores ?? new List<ScoreEntry>();
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"error loading high scores: {e.Message}");
+                return new List<ScoreEntry>(); 
+            }
+        }
+        return new List<ScoreEntry>();
+    }
+
+    private static void SaveScores(List<ScoreEntry> scores)
+    {
+        HighScoresWrapper wrapper = new HighScoresWrapper { scores = scores };
+        string json = JsonUtility.ToJson(wrapper);
+        PlayerPrefs.SetString(HighScoresKey, json);
+        PlayerPrefs.Save();
+    }
+}
+
+[Serializable]
+public class HighScoresWrapper
+{
+    public List<ScoreEntry> scores = new List<ScoreEntry>();
+}

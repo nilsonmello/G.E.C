@@ -3,7 +3,9 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using DG.Tweening;
 using System.Collections;
+using System.Collections.Generic;
 
+[RequireComponent(typeof(AudioSource))]
 public class MenuButtonEffects : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler, ISelectHandler, IDeselectHandler
 {
     [Header("Fade Settings")]
@@ -11,13 +13,13 @@ public class MenuButtonEffects : MonoBehaviour, IPointerEnterHandler, IPointerEx
     public float fadeOutDuration = 0.3f;
     public float appearDelay = 0f;
     public float disappearDelay = 0f;
-    
+
     [Header("Scale Settings")]
     public bool useScaleEffect = true;
     public float hoverScaleMultiplier = 1.05f;
     public float clickScaleMultiplier = 0.95f;
     public float scaleDuration = 0.1f;
-    
+
     [Header("Color Settings")]
     public bool useColorEffect = true;
     public Color normalColor = Color.white;
@@ -27,16 +29,21 @@ public class MenuButtonEffects : MonoBehaviour, IPointerEnterHandler, IPointerEx
     [Header("Ease Curves")]
     public Ease fadeEase = Ease.OutQuad;
     public Ease scaleEase = Ease.OutBack;
-    
+
     private CanvasGroup canvasGroup;
     private Button button;
     private Image buttonImage;
     private Text buttonText;
     private Vector3 originalScale;
     private bool isInitialized = false;
-    
+
     private Tween currentFadeTween;
     private Tween currentScaleTween;
+
+    [Header("Audio")]
+    [SerializeField] private AudioClip HoverSound;
+    [SerializeField] private AudioClip ClickSound;
+    private AudioSource audioSource;
 
     void Awake()
     {
@@ -56,10 +63,17 @@ public class MenuButtonEffects : MonoBehaviour, IPointerEnterHandler, IPointerEx
         buttonText = GetComponentInChildren<Text>();
 
         originalScale = transform.localScale;
-        
+
         canvasGroup.alpha = 0f;
         canvasGroup.interactable = false;
         canvasGroup.blocksRaycasts = false;
+
+        audioSource = GetComponent<AudioSource>();
+
+        if (audioSource != null)
+        {
+            audioSource.playOnAwake = false;
+        }
 
         isInitialized = true;
     }
@@ -73,9 +87,9 @@ public class MenuButtonEffects : MonoBehaviour, IPointerEnterHandler, IPointerEx
     public void ShowButton()
     {
         if (!isInitialized) Initialize();
-        
+
         StopAllTweens();
-        
+
         if (appearDelay > 0f)
         {
             currentFadeTween = DOVirtual.DelayedCall(appearDelay, () => PlayFadeAnimation(0f, 1f, fadeInDuration));
@@ -89,9 +103,9 @@ public class MenuButtonEffects : MonoBehaviour, IPointerEnterHandler, IPointerEx
     public void HideButton()
     {
         if (!isInitialized) Initialize();
-        
+
         StopAllTweens();
-        
+
         if (disappearDelay > 0f)
         {
             currentFadeTween = DOVirtual.DelayedCall(disappearDelay, () => PlayFadeAnimation(1f, 0f, fadeOutDuration));
@@ -105,7 +119,7 @@ public class MenuButtonEffects : MonoBehaviour, IPointerEnterHandler, IPointerEx
     public void ShowButtonImmediate()
     {
         if (!isInitialized) Initialize();
-        
+
         StopAllTweens();
         canvasGroup.alpha = 1f;
         canvasGroup.interactable = true;
@@ -115,13 +129,13 @@ public class MenuButtonEffects : MonoBehaviour, IPointerEnterHandler, IPointerEx
     public void HideButtonImmediate()
     {
         if (!isInitialized) Initialize();
-        
+
         StopAllTweens();
         canvasGroup.alpha = 0f;
         canvasGroup.interactable = false;
         canvasGroup.blocksRaycasts = false;
     }
-    
+
     private void PlayFadeAnimation(float from, float to, float duration)
     {
         canvasGroup.interactable = false;
@@ -130,9 +144,9 @@ public class MenuButtonEffects : MonoBehaviour, IPointerEnterHandler, IPointerEx
         currentFadeTween = canvasGroup.DOFade(to, duration)
             .SetEase(fadeEase)
             .SetUpdate(true)
-            .OnComplete(() => 
+            .OnComplete(() =>
             {
-                if (to == 1f) 
+                if (to == 1f)
                 {
                     canvasGroup.interactable = true;
                     canvasGroup.blocksRaycasts = true;
@@ -143,18 +157,23 @@ public class MenuButtonEffects : MonoBehaviour, IPointerEnterHandler, IPointerEx
     private void PlayScaleAnimation(Vector3 targetScale, float duration)
     {
         if (!useScaleEffect) return;
-        
+
         currentScaleTween?.Kill();
         currentScaleTween = transform.DOScale(targetScale, duration)
             .SetEase(scaleEase)
             .SetUpdate(true);
     }
-    
+
     public void OnPointerEnter(PointerEventData eventData)
     {
         if (button != null && button.interactable)
         {
             PlayScaleAnimation(originalScale * hoverScaleMultiplier, scaleDuration);
+        }
+
+        if (audioSource != null && HoverSound != null)
+        {
+            audioSource.PlayOneShot(HoverSound);
         }
     }
 
@@ -172,6 +191,11 @@ public class MenuButtonEffects : MonoBehaviour, IPointerEnterHandler, IPointerEx
         {
             PlayScaleAnimation(originalScale * clickScaleMultiplier, scaleDuration * 0.5f);
         }
+
+        if (audioSource != null && HoverSound != null)
+        {
+            audioSource.PlayOneShot(ClickSound);
+        }
     }
 
     public void OnPointerUp(PointerEventData eventData)
@@ -188,7 +212,7 @@ public class MenuButtonEffects : MonoBehaviour, IPointerEnterHandler, IPointerEx
             }
         }
     }
-    
+
     public void OnSelect(BaseEventData eventData)
     {
         if (button != null && button.interactable)
@@ -204,7 +228,7 @@ public class MenuButtonEffects : MonoBehaviour, IPointerEnterHandler, IPointerEx
             PlayScaleAnimation(originalScale, scaleDuration);
         }
     }
-    
+
     public void OnScreenShown()
     {
         ShowButton();
@@ -224,7 +248,7 @@ public class MenuButtonEffects : MonoBehaviour, IPointerEnterHandler, IPointerEx
     {
         HideButtonImmediate();
     }
-    
+
     private void StopAllTweens()
     {
         currentFadeTween?.Kill();

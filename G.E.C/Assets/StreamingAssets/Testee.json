@@ -126,5 +126,18 @@
             "horizontalFrequency": 0.0
         }
     ],
-    "events": []
+    "events": [
+        {
+            "time": 9.0,
+            "type": "SpawnParabola",
+            "height": 5.0,
+            "duration": 1.0
+        },
+        {
+            "time": 12.0,
+            "type": "SpawnParabola",
+            "height": 5.0,
+            "duration": 1.0
+        }
+    ]
 }
