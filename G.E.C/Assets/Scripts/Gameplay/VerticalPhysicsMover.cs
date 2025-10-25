@@ -27,6 +27,11 @@ public class VerticalPhysicsMover : MonoBehaviour
     public float maxRandomRotationSpeed = 180f;
     private float currentRotationSpeed;
 
+    [Header("VFX & Audio References")]
+    public GameObject cutParticlePrefab;
+    [SerializeField] private AudioClip CutSound; 
+
+
     public void Initialize(Vector2 start, float maxHeight, float airTime, IngredientData data)
     {
         startPosition = start;
@@ -105,6 +110,9 @@ public class VerticalPhysicsMover : MonoBehaviour
     {
         if (transform.position.y < startPosition.y - 0.5f)
         {
+            if (!hasSpawned && ScoreManager.Instance != null)
+            {
+            }
             Destroy(gameObject);
         }
     }
@@ -135,6 +143,8 @@ public class VerticalPhysicsMover : MonoBehaviour
 
         RegisterCut();
         SpawnFragments();
+        SpawnCutParticles(); 
+        
         Destroy(gameObject); 
     }
 
@@ -143,7 +153,12 @@ public class VerticalPhysicsMover : MonoBehaviour
         if (ScoreManager.Instance != null && ingredientData != null)
         {
             ScoreManager.Instance.AddScore((int)ingredientData.scoreValue);
-            ScoreManager.Instance.AddCombo();
+            ScoreManager.Instance.AddHit();
+        }
+
+        if (CutSound != null)
+        {
+            Play2DSound(CutSound, 1.0f); 
         }
     }
 
@@ -167,5 +182,43 @@ public class VerticalPhysicsMover : MonoBehaviour
         {
             rightImpulse.Initialize(ingredientData.rightHalfSprite, 1f);
         }
+    }
+    
+    private void SpawnCutParticles()
+    {
+        if (cutParticlePrefab == null || ingredientData == null)
+        {
+            return;
+        }
+
+        GameObject particleObj = Instantiate(cutParticlePrefab, transform.position, Quaternion.identity);
+        
+        ParticleSystem ps = particleObj.GetComponent<ParticleSystem>();
+
+        if (ps != null)
+        {
+            var main = ps.main;
+            
+            main.startColor = ingredientData.particleColor;
+            
+            ps.Play();
+        }
+    }
+
+    public static void Play2DSound(AudioClip clip, float volume = 1.0f)
+    {
+        if (clip == null) return;
+
+        GameObject tempGO = new GameObject("OneShotAudio");
+        
+        AudioSource audioSource = tempGO.AddComponent<AudioSource>();
+        audioSource.clip = clip;
+        audioSource.volume = volume;
+
+        audioSource.spatialBlend = 0f; 
+        
+        audioSource.Play();
+        
+        Destroy(tempGO, clip.length);
     }
 }

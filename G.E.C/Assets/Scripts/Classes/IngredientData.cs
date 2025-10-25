@@ -8,9 +8,12 @@ public class IngredientData : ScriptableObject
     public Sprite leftHalfSprite;
     public Sprite rightHalfSprite;
 
-    [Header("Fragments Prefab (optional)")]
+    [Header("Fragments Prefab")]
     public GameObject fragmentPrefab;
 
     [Header("Physics Settings")]
     public float scoreValue = 100f;
+
+    [Header("VFX Settings")]
+    public Color particleColor = Color.white;
 }

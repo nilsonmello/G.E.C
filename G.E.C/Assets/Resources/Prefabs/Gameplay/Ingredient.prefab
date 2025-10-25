@@ -102,9 +102,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9fc50596e7ace348bad5421c046b138, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParabolaMover
-  baseRotationTorque: 600
-  randomRotationVariation: 70
   minMouseDelta: 5
+  rotationSpeed: 90
+  randomizeRotationDirection: 1
+  maxRandomRotationSpeed: 180
+  cutParticlePrefab: {fileID: 1155629744388983805, guid: e341e21a409f30b498035a1c7ad3af06, type: 3}
+  CutSound: {fileID: 8300000, guid: aee927611cd675e4d93bec0d2d663854, type: 3}
 --- !u!50 &5425638326415583710
 Rigidbody2D:
   serializedVersion: 5

@@ -17,3 +17,4 @@ MonoBehaviour:
   rightHalfSprite: {fileID: 430237941680613854, guid: 97b9f81fa077f1c43bd1b8c8043237f2, type: 3}
   fragmentPrefab: {fileID: 7559763273649800605, guid: 73610cff0195dca4d99f16a134c910ae, type: 3}
   scoreValue: 100
+  particleColor: {r: 0.8431373, g: 0.5254902, b: 0.3137255, a: 1}

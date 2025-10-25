@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(TrailRenderer))]
 public class MouseTrailRenderer : MonoBehaviour
@@ -19,12 +20,23 @@ public class MouseTrailRenderer : MonoBehaviour
 
         if (mainCamera == null)
         {
-            enabled = false;
+
         }
     }
 
     void Update()
     {
+        if (mainCamera == null)
+        {
+            mainCamera = Camera.main; 
+            
+            if (mainCamera == null)
+            {
+                trail.emitting = false; 
+                return;
+            }
+        }
+
         Vector3 mouseScreenPosition = Input.mousePosition;
         mouseScreenPosition.z = 10f; 
         
