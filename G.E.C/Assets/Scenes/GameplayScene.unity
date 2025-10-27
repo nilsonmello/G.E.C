@@ -1651,7 +1651,7 @@ MonoBehaviour:
   - {fileID: 351172332012681064, guid: 1d9f71745748551468add267479a0b72, type: 3}
   - {fileID: -5823903755717731191, guid: 018e36207cdc3ee4fbcfac6acb69f4c5, type: 3}
   - {fileID: -3362770567648288624, guid: 79cc03219aa4a924daf9c5c9d90f0415, type: 3}
-  mapFileName: TestMap.json
+  mapFileName: jokenMap.json
   preloadAudio: 1
   preloadBufferTime: 3
   maxTargetClearTime: 10

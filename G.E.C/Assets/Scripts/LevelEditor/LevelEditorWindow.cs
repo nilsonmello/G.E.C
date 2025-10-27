@@ -17,7 +17,6 @@ public class LevelEditorWindow : EditorWindow
     
     private float laneWidth = 80f;
     private float timelineHeight = 600f;
-    private float timePerPixel = 2f;
     
     private NoteData selectedNote;
     private EventData selectedEvent;
@@ -66,7 +65,10 @@ public class LevelEditorWindow : EditorWindow
             {
                 StopPlayback();
             }
-            Repaint();
+            if (isPlaying || Event.current.type == EventType.Used)
+            {
+                Repaint();
+            }
         }
     }
 
@@ -77,7 +79,7 @@ public class LevelEditorWindow : EditorWindow
         
         if (currentMap?.notes != null && currentMap.notes.Count > 0)
         {
-            lastNoteTime = currentMap.notes.Max(n => n.time);
+            lastNoteTime = currentMap.notes.Max(n => n.time + (n.type == "hold" ? n.requiredHoldTime : 0f));
         }
         
         return Mathf.Max(musicTime, lastNoteTime) + 2f;
@@ -87,7 +89,7 @@ public class LevelEditorWindow : EditorWindow
     {
         GUILayout.BeginHorizontal(EditorStyles.toolbar);
         
-        if (GUILayout.Button(isPlaying ? "paused" : "playing", EditorStyles.toolbarButton, GUILayout.Width(30)))
+        if (GUILayout.Button(isPlaying ? "❚❚" : "▶", EditorStyles.toolbarButton, GUILayout.Width(30)))
         {
             TogglePlayback();
         }
@@ -189,9 +191,11 @@ public class LevelEditorWindow : EditorWindow
     {
         currentTime = time;
         
-        if (previewAudioSource != null && currentSong != null && previewAudioSource.clip == currentSong)
+        if (previewAudioSource != null && currentSong != null)
         {
+            previewAudioSource.clip = currentSong;
             float audioTime = Mathf.Max(0f, currentTime - currentMap.musicOffset);
+            
             if (audioTime < currentSong.length)
             {
                 previewAudioSource.time = audioTime;
@@ -209,239 +213,279 @@ public class LevelEditorWindow : EditorWindow
                 previewAudioSource.Stop();
             }
         }
+        Repaint();
     }
 
     private void DrawTimeline()
     {
-        GUILayout.BeginHorizontal();
-        GUILayout.Label("Time", GUILayout.Width(100));
-        GUILayout.Label("Q", GUILayout.Width(laneWidth));
-        GUILayout.Label("W", GUILayout.Width(laneWidth));
-        GUILayout.Label("E", GUILayout.Width(laneWidth));
-        GUILayout.Label("R", GUILayout.Width(laneWidth));
-        GUILayout.Label("Events", GUILayout.Width(100));
-        GUILayout.EndHorizontal();
+        if (currentMap == null) return;
+
+        float totalTime = GetTotalMapTime();
+
+        float beatDuration = 60f / Mathf.Max(currentMap.bpm, 1f);
+        int subdivisions = Mathf.Clamp(Mathf.RoundToInt(timelineZoom * 4), 1, 16);
+        float timeStep = beatDuration / subdivisions;
+
+        float lineHeight = 30f;
+        int totalSteps = Mathf.CeilToInt(totalTime / timeStep);
+        float totalHeight = totalSteps * lineHeight + 50f;
+
+        float eventLaneWidth = 100f;
 
         scrollPosition = EditorGUILayout.BeginScrollView(scrollPosition, GUILayout.Height(timelineHeight));
-        
-        float totalTime = GetTotalMapTime();
-        float timeStep = Mathf.Max(0.5f, 1f / timelineZoom);
-        
-        for (float t = 0; t < totalTime; t += timeStep)
+
+        Rect scrollRect = GUILayoutUtility.GetRect(position.width - 20, totalHeight);
+
+        float startYOffset = 25f;
+        float timelineAreaY = scrollRect.y;
+
+        if (Event.current.type == EventType.Repaint)
         {
-            DrawTimeSection(t);
+            Rect headerRect = new Rect(scrollRect.x, scrollRect.y, scrollRect.width, 25);
+            EditorGUI.DrawRect(headerRect, new Color(0.15f, 0.15f, 0.15f));
+
+            GUI.Label(new Rect(scrollRect.x + 5, scrollRect.y + 5, 100, 20), "Time", EditorStyles.boldLabel);
+            GUI.Label(new Rect(scrollRect.x + 105, scrollRect.y + 5, laneWidth * 4, 20), "Notes (Q,W,E,R)", EditorStyles.boldLabel);
+            GUI.Label(new Rect(scrollRect.x + 105 + laneWidth * 4, scrollRect.y + 5, eventLaneWidth, 20), "Events", EditorStyles.boldLabel);
+
+            EditorGUI.DrawRect(new Rect(scrollRect.x + 100, scrollRect.y, 1, 25), Color.black);
+            EditorGUI.DrawRect(new Rect(scrollRect.x + 100 + laneWidth * 4, scrollRect.y, 1, 25), Color.black);
         }
-        
-        if (currentMap != null && currentMap.notes != null)
+
+        float visibleStartTime = (scrollPosition.y / lineHeight) * timeStep;
+        float visibleEndTime = ((scrollPosition.y + timelineHeight) / lineHeight) * timeStep;
+
+        int startLine = Mathf.Max(0, Mathf.FloorToInt(visibleStartTime / timeStep));
+        int endLine = Mathf.Min(totalSteps, Mathf.CeilToInt(visibleEndTime / timeStep) + 1);
+
+        for (int i = startLine; i < endLine; i++)
+        {
+            float time = i * timeStep;
+            float y = timelineAreaY + i * lineHeight;
+
+            DrawTimeSection(time, y, beatDuration, lineHeight, eventLaneWidth);
+        }
+
+        if (currentMap?.notes != null)
         {
             foreach (NoteData note in currentMap.notes)
             {
-                DrawNoteOnTimeline(note);
+                if (note.time >= visibleStartTime && note.time <= visibleEndTime)
+                {
+                    DrawNoteOnTimeline(note, timelineAreaY, lineHeight, timeStep);
+                }
             }
         }
-        
-        if (currentMap != null && currentMap.events != null)
+
+        if (currentMap?.events != null)
         {
             foreach (EventData evt in currentMap.events)
             {
-                DrawEventOnTimeline(evt);
+                if (evt.time >= visibleStartTime && evt.time <= visibleEndTime)
+                {
+                    DrawEventOnTimeline(evt, timelineAreaY, lineHeight, timeStep);
+                }
             }
         }
-        
-        DrawCurrentTimeLine();
-        
-        DrawMusicOffsetLine();
-        
-        DrawMapStartLine();
-        
+
+        DrawCurrentTimeLine(timelineAreaY, lineHeight, timeStep);
+        DrawMusicOffsetLine(timelineAreaY, lineHeight, timeStep);
+        DrawMapStartLine(timelineAreaY, lineHeight, timeStep);
+
         EditorGUILayout.EndScrollView();
     }
 
-    private void DrawTimeSection(float time)
+    private void DrawTimeSection(float time, float y, float beatDuration, float lineHeight, float eventLaneWidth)
     {
-        GUILayout.BeginHorizontal(GUILayout.Height(30));
-        
-        GUIStyle timeStyle = new GUIStyle(GUI.skin.label);
-        if (Mathf.Abs(time - (currentMap.offset + currentMap.musicOffset)) < 0.01f)
-        {
-            timeStyle.normal.textColor = Color.yellow;
-            timeStyle.fontStyle = FontStyle.Bold;
-        }
-        else if (Mathf.Abs(time - currentMap.offset) < 0.01f)
-        {
-            timeStyle.normal.textColor = Color.green;
-            timeStyle.fontStyle = FontStyle.Bold;
-        }
-        GUILayout.Label($"{time:F1}s", timeStyle, GUILayout.Width(100));
-        
+        bool isFullBeat = Mathf.Abs((time % beatDuration)) < 0.001f;
+        Color lineColor = isFullBeat ? new Color(1f, 1f, 1f, 0.3f) : new Color(1f, 1f, 1f, 0.08f);
+        EditorGUI.DrawRect(new Rect(0, y, position.width, 1f), lineColor);
+
+        Rect timeRect = new Rect(5, y + 5, 90, 20);
+        GUIStyle timeStyle = new GUIStyle(EditorStyles.label);
+        timeStyle.normal.textColor = isFullBeat ? Color.white : new Color(0.7f, 0.7f, 0.7f);
+        GUI.Label(timeRect, $"{time:F2}s", timeStyle);
+
         for (int lane = 0; lane < 4; lane++)
         {
-            DrawLaneDropZone(time, lane);
-        }
-        
-        DrawEventDropZone(time);
-        
-        GUILayout.EndHorizontal();
-    }
+            float x = 100 + lane * laneWidth;
+            Rect laneRect = new Rect(x + 2, y + 2, laneWidth - 4, lineHeight - 4);
 
-    private void DrawLaneDropZone(float time, int lane)
-    {
-        Rect dropZone = GUILayoutUtility.GetRect(laneWidth, 30, GUILayout.Width(laneWidth));
-        
-        NoteData existingNote = currentMap?.notes?.Find(n => 
-            Mathf.Abs(n.time - time) < 0.1f && n.lane == lane);
-        
-        if (existingNote != null)
-        {
-            Color noteColor = GetNoteColor(existingNote.type);
-            EditorGUI.DrawRect(dropZone, noteColor);
-            
-            GUIStyle labelStyle = new GUIStyle(GUI.skin.label);
-            labelStyle.alignment = TextAnchor.MiddleCenter;
-            labelStyle.normal.textColor = Color.white;
-            
-            GUI.Label(dropZone, existingNote.type == "Hold" ? "=" : "○", labelStyle);
-            
-            if (selectedNote == existingNote)
+            EditorGUI.DrawRect(laneRect, new Color(0.25f, 0.25f, 0.25f, 0.3f));
+
+            if (Event.current.type == EventType.MouseDown && laneRect.Contains(Event.current.mousePosition))
             {
-                EditorGUI.DrawRect(new Rect(dropZone.x, dropZone.y, dropZone.width, 3f), Color.yellow);
+                NoteData clickedNote = null;
+                if (currentMap?.notes != null)
+                {
+                    foreach (var n in currentMap.notes)
+                    {
+                        if (n.lane != lane) continue;
+
+                        float noteYRelative = (n.time / (60f / Mathf.Max(currentMap.bpm, 1f) / Mathf.Clamp(Mathf.RoundToInt(timelineZoom * 4), 1, 16))) * lineHeight;
+                        float noteYScreen = y + noteYRelative - y; 
+                        float noteHeight = lineHeight;
+                        if (n.type == "hold")
+                            noteHeight = (n.requiredHoldTime / (60f / Mathf.Max(currentMap.bpm, 1f) / Mathf.Clamp(Mathf.RoundToInt(timelineZoom * 4), 1, 16))) * lineHeight;
+
+                        Rect noteRect = new Rect(x + 2, noteYScreen + 2, laneWidth - 4, noteHeight);
+                        if (noteRect.Contains(Event.current.mousePosition))
+                        {
+                            clickedNote = n;
+                            break;
+                        }
+                    }
+                }
+
+                selectedNote = clickedNote;
+                selectedEvent = null;
+
+                if (Event.current.button == 0)
+                {
+                    if (clickedNote == null) ShowNoteContextMenu(time, lane, null);
+                }
+                else if (Event.current.button == 1)
+                {
+                    ShowNoteContextMenu(time, lane, clickedNote);
+                }
+
+                Event.current.Use();
+            }
+        }
+
+        float eventLaneX = 100 + laneWidth * 4;
+        Rect eventRect = new Rect(eventLaneX + 2, y + 2, eventLaneWidth - 4, lineHeight - 4);
+
+        EventData evtData = currentMap?.events?.Find(e => Mathf.Abs(e.time - time) < 0.001f);
+
+        Color eventRectColor = (evtData != null) ? eventColor * new Color(1, 1, 1, 0.5f) : new Color(0.2f, 0.3f, 0.2f, 0.3f);
+        EditorGUI.DrawRect(eventRect, eventRectColor);
+
+        if (Event.current.type == EventType.MouseDown && eventRect.Contains(Event.current.mousePosition))
+        {
+            if (Event.current.button == 0)
+            {
+                selectedEvent = evtData;
+                selectedNote = null;
+                if (evtData == null) ShowEventContextMenu(time, null);
+            }
+            else if (Event.current.button == 1)
+            {
+                ShowEventContextMenu(time, evtData);
+            }
+            Event.current.Use();
+        }
+    }
+    
+    private void DrawNoteOnTimeline(NoteData note, float timelineAreaY, float lineHeight, float timeStep)
+    {
+        float noteYRelative = (note.time / timeStep) * lineHeight;
+        float noteYScreen = timelineAreaY + noteYRelative;
+
+        float x = 100 + note.lane * laneWidth;
+        float w = laneWidth - 4;
+        float h = lineHeight - 4;
+
+        Rect noteRect = new Rect(x + 2, noteYScreen + 2, w, h);
+
+        if (note.type == "hold")
+        {
+            float holdLength = (note.requiredHoldTime / timeStep) * lineHeight;
+            Rect holdRect = new Rect(x + 2, noteYScreen + 2, w, holdLength);
+            
+            Color holdBodyColor = holdColor * new Color(1, 1, 1, 0.8f);
+            EditorGUI.DrawRect(holdRect, holdBodyColor);
+            
+            EditorGUI.DrawRect(noteRect, holdColor);
+            
+            if (selectedNote == note)
+            {
+                EditorGUI.DrawRect(new Rect(holdRect.x, holdRect.y, holdRect.width, holdRect.height), new Color(1f, 1f, 0f, 0.2f));
+                EditorGUI.DrawRect(new Rect(holdRect.x, holdRect.y, holdRect.width, 2f), Color.yellow);
+                EditorGUI.DrawRect(new Rect(holdRect.x, holdRect.yMax - 2f, holdRect.width, 2f), Color.yellow);
             }
         }
         else
         {
-            EditorGUI.DrawRect(dropZone, new Color(0.3f, 0.3f, 0.3f, 0.3f));
-        }
-        
-        Event evt = Event.current;
-        if (dropZone.Contains(evt.mousePosition))
-        {
-            if (evt.type == EventType.MouseDown && evt.button == 0)
+            EditorGUI.DrawRect(noteRect, tapColor);
+
+            if (selectedNote == note)
             {
-                if (existingNote != null)
-                {
-                    selectedNote = existingNote;
-                    selectedEvent = null;
-                }
-                else
-                {
-                    ShowNoteContextMenu(time, lane, existingNote);
-                }
-                evt.Use();
-            }
-            else if (evt.type == EventType.MouseDown && evt.button == 1)
-            {
-                ShowNoteContextMenu(time, lane, existingNote);
-                evt.Use();
+                EditorGUI.DrawRect(new Rect(noteRect.x, noteRect.y, noteRect.width, 3f), Color.yellow);
             }
         }
         
-        EditorGUI.DrawRect(new Rect(dropZone.x, dropZone.y, dropZone.width, 1f), Color.gray);
-        EditorGUI.DrawRect(new Rect(dropZone.x, dropZone.yMax - 1f, dropZone.width, 1f), Color.gray);
+        GUIStyle labelStyle = new GUIStyle(EditorStyles.whiteLabel);
+        labelStyle.alignment = TextAnchor.MiddleCenter;
+        GUI.Label(noteRect, note.type == "hold" ? "=" : "○", labelStyle);
     }
-
-    private void DrawEventDropZone(float time)
+    
+    private void DrawEventOnTimeline(EventData evt, float timelineAreaY, float lineHeight, float timeStep)
     {
-        Rect dropZone = GUILayoutUtility.GetRect(100, 30, GUILayout.Width(100));
-        
-        EventData existingEvent = currentMap?.events?.Find(e => Mathf.Abs(e.time - time) < 0.1f);
-        
-        if (existingEvent != null)
-        {
-            EditorGUI.DrawRect(dropZone, eventColor);
-            
-            GUIStyle labelStyle = new GUIStyle(GUI.skin.label);
-            labelStyle.alignment = TextAnchor.MiddleCenter;
-            labelStyle.normal.textColor = Color.white;
-            
-            GUI.Label(dropZone, "Event", labelStyle);
-            
-            if (selectedEvent == existingEvent)
-            {
-                EditorGUI.DrawRect(new Rect(dropZone.x, dropZone.y, dropZone.width, 3f), Color.yellow);
-            }
-        }
-        else
-        {
-            EditorGUI.DrawRect(dropZone, new Color(0.3f, 0.3f, 0.3f, 0.3f));
-        }
-        
-        Event evt = Event.current;
-        if (dropZone.Contains(evt.mousePosition))
-        {
-            if (evt.type == EventType.MouseDown && evt.button == 0)
-            {
-                if (existingEvent != null)
-                {
-                    selectedEvent = existingEvent;
-                    selectedNote = null;
-                }
-                else
-                {
-                    ShowEventContextMenu(time, existingEvent);
-                }
-                evt.Use();
-            }
-            else if (evt.type == EventType.MouseDown && evt.button == 1)
-            {
-                ShowEventContextMenu(time, existingEvent);
-                evt.Use();
-            }
-        }
-        
-        EditorGUI.DrawRect(new Rect(dropZone.x, dropZone.y, dropZone.width, 1f), Color.gray);
-        EditorGUI.DrawRect(new Rect(dropZone.x, dropZone.yMax - 1f, dropZone.width, 1f), Color.gray);
-    }
+        float eventYRelative = (evt.time / timeStep) * lineHeight;
+        float eventYScreen = timelineAreaY + eventYRelative;
 
-    private void DrawNoteOnTimeline(NoteData note)
-    {
-    }
+        float eventLaneX = 100 + laneWidth * 4;
+        float eventLaneWidth = 100f;
+        float w = eventLaneWidth - 4;
+        float h = lineHeight - 4;
 
-    private void DrawEventOnTimeline(EventData evt)
-    {
-    }
-
-    private void DrawCurrentTimeLine()
-    {
-        Rect timelineRect = GUILayoutUtility.GetLastRect();
-        float yPos = ((currentTime * timePerPixel * timelineZoom) % timelineHeight) + 60f;
+        Rect eventRect = new Rect(eventLaneX + 2, eventYScreen + 2, w, h);
         
-        if (yPos < timelineHeight + 60f)
+        EditorGUI.DrawRect(eventRect, eventColor);
+        
+        GUIStyle labelStyle = new GUIStyle(EditorStyles.whiteLabel);
+        labelStyle.alignment = TextAnchor.MiddleCenter;
+        GUI.Label(eventRect, evt.type.Replace("Spawn", ""), labelStyle);
+        
+        if (selectedEvent == evt)
         {
-            EditorGUI.DrawRect(new Rect(0, yPos, position.width, 2f), Color.red);
+            EditorGUI.DrawRect(new Rect(eventRect.x, eventRect.y, eventRect.width, 3f), Color.yellow);
         }
     }
 
-    private void DrawMusicOffsetLine()
+    private void DrawCurrentTimeLine(float timelineAreaY, float lineHeight, float timeStep)
     {
-        Rect timelineRect = GUILayoutUtility.GetLastRect();
+        float yPosRelative = (currentTime / timeStep) * lineHeight;
+        float yPosScreen = timelineAreaY + yPosRelative;
+        
+        EditorGUI.DrawRect(new Rect(0, yPosScreen, position.width, 2f), Color.red);
+        GUIStyle labelStyle = new GUIStyle(GUI.skin.label);
+        labelStyle.normal.textColor = Color.red;
+        labelStyle.fontStyle = FontStyle.Bold;
+        GUI.Label(new Rect(5, yPosScreen + 2f, 200, 20), $"current time: {currentTime:F2}s", labelStyle);
+    }
+
+    private void DrawMusicOffsetLine(float timelineAreaY, float lineHeight, float timeStep)
+    {
         float musicStartTime = currentMap.offset + currentMap.musicOffset;
-        float yPos = ((musicStartTime * timePerPixel * timelineZoom) % timelineHeight) + 60f;
+        if (musicStartTime < 0) return;
+
+        float yPosRelative = (musicStartTime / timeStep) * lineHeight;
+        float yPosScreen = timelineAreaY + yPosRelative;
         
-        if (yPos < timelineHeight + 60f)
-        {
-            EditorGUI.DrawRect(new Rect(0, yPos, position.width, 2f), Color.yellow);
-            
-            GUIStyle labelStyle = new GUIStyle(GUI.skin.label);
-            labelStyle.normal.textColor = Color.yellow;
-            labelStyle.fontStyle = FontStyle.Bold;
-            GUI.Label(new Rect(5, yPos - 15f, 200, 20), $"music start: {musicStartTime:F2}s", labelStyle);
-        }
+        EditorGUI.DrawRect(new Rect(0, yPosScreen, position.width, 2f), Color.yellow);
+        
+        GUIStyle labelStyle = new GUIStyle(GUI.skin.label);
+        labelStyle.normal.textColor = Color.yellow;
+        labelStyle.fontStyle = FontStyle.Bold;
+        GUI.Label(new Rect(5, yPosScreen - 15f, 200, 20), $"music start: {musicStartTime:F2}s", labelStyle);
     }
 
-    private void DrawMapStartLine()
+    private void DrawMapStartLine(float timelineAreaY, float lineHeight, float timeStep)
     {
-        Rect timelineRect = GUILayoutUtility.GetLastRect();
-        float yPos = ((currentMap.offset * timePerPixel * timelineZoom) % timelineHeight) + 60f;
+        float mapStartTime = currentMap.offset;
+        if (mapStartTime < 0) return;
+
+        float yPosRelative = (mapStartTime / timeStep) * lineHeight;
+        float yPosScreen = timelineAreaY + yPosRelative;
         
-        if (yPos < timelineHeight + 60f)
-        {
-            EditorGUI.DrawRect(new Rect(0, yPos, position.width, 2f), Color.green);
-            
-            GUIStyle labelStyle = new GUIStyle(GUI.skin.label);
-            labelStyle.normal.textColor = Color.green;
-            labelStyle.fontStyle = FontStyle.Bold;
-            GUI.Label(new Rect(5, yPos + 5f, 200, 20), $"map start: {currentMap.offset:F2}s", labelStyle);
-        }
+        EditorGUI.DrawRect(new Rect(0, yPosScreen, position.width, 2f), Color.green);
+        
+        GUIStyle labelStyle = new GUIStyle(GUI.skin.label);
+        labelStyle.normal.textColor = Color.green;
+        labelStyle.fontStyle = FontStyle.Bold;
+        GUI.Label(new Rect(5, yPosScreen + 5f, 200, 20), $"map start: {mapStartTime:F2}s", labelStyle);
     }
 
     private Color GetNoteColor(string type)
@@ -498,6 +542,11 @@ public class LevelEditorWindow : EditorWindow
     {
         if (currentMap.notes == null) currentMap.notes = new List<NoteData>();
         
+        float beatDuration = 60f / Mathf.Max(currentMap.bpm, 1f);
+        int subdivisions = Mathf.Clamp(Mathf.RoundToInt(timelineZoom * 4), 1, 16);
+        float timeStep = beatDuration / subdivisions;
+        time = Mathf.Round(time / timeStep) * timeStep;
+
         NoteData newNote = new NoteData
         {
             time = time,
@@ -522,6 +571,11 @@ public class LevelEditorWindow : EditorWindow
     private void CreateEvent(float time, string type)
     {
         if (currentMap.events == null) currentMap.events = new List<EventData>();
+
+        float beatDuration = 60f / Mathf.Max(currentMap.bpm, 1f);
+        int subdivisions = Mathf.Clamp(Mathf.RoundToInt(timelineZoom * 4), 1, 16);
+        float timeStep = beatDuration / subdivisions;
+        time = Mathf.Round(time / timeStep) * timeStep;
         
         EventData newEvent = new EventData
         {
@@ -540,7 +594,7 @@ public class LevelEditorWindow : EditorWindow
 
     private void DrawInspector()
     {
-        GUILayout.BeginVertical(GUILayout.Width(300));
+        GUILayout.BeginVertical(EditorStyles.helpBox, GUILayout.Width(300));
         
         if (selectedNote != null)
         {
@@ -562,7 +616,13 @@ public class LevelEditorWindow : EditorWindow
     {
         EditorGUILayout.LabelField("note properties", EditorStyles.boldLabel);
         
+        EditorGUI.BeginChangeCheck();
         selectedNote.time = EditorGUILayout.FloatField("time", selectedNote.time);
+        if (EditorGUI.EndChangeCheck())
+        {
+            currentMap.notes = currentMap.notes.OrderBy(n => n.time).ToList();
+        }
+
         selectedNote.lane = EditorGUILayout.IntSlider("lane", selectedNote.lane, 0, 3);
         
         string[] types = { "tap", "hold" };
@@ -579,7 +639,8 @@ public class LevelEditorWindow : EditorWindow
             selectedNote.requiredHoldTime = EditorGUILayout.FloatField("hold time", selectedNote.requiredHoldTime);
         }
         
-        EditorGUILayout.LabelField("judgment zones", EditorStyles.boldLabel);
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("judgment zones (ms)", EditorStyles.boldLabel);
         selectedNote.judgmentPerfect = EditorGUILayout.FloatField("Perfect", selectedNote.judgmentPerfect);
         selectedNote.judgmentGood = EditorGUILayout.FloatField("good", selectedNote.judgmentGood);
         selectedNote.judgmentMiss = EditorGUILayout.FloatField("miss", selectedNote.judgmentMiss);
@@ -595,7 +656,13 @@ public class LevelEditorWindow : EditorWindow
     {
         EditorGUILayout.LabelField("Event Properties", EditorStyles.boldLabel);
         
+        EditorGUI.BeginChangeCheck();
         selectedEvent.time = EditorGUILayout.FloatField("Time", selectedEvent.time);
+        if (EditorGUI.EndChangeCheck())
+        {
+            currentMap.events = currentMap.events.OrderBy(e => e.time).ToList();
+        }
+
         selectedEvent.type = EditorGUILayout.TextField("Type", selectedEvent.type);
         
         if (selectedEvent.type == "SpawnParabola")
@@ -633,13 +700,13 @@ public class LevelEditorWindow : EditorWindow
         }
         
         currentMap.bpm = EditorGUILayout.FloatField("BPM", currentMap.bpm);
-        currentMap.offset = EditorGUILayout.FloatField("map offset", currentMap.offset);
-        currentMap.musicOffset = EditorGUILayout.FloatField("music offset", currentMap.musicOffset);
+        currentMap.offset = EditorGUILayout.FloatField("map offset (s)", currentMap.offset);
+        currentMap.musicOffset = EditorGUILayout.FloatField("music offset (s)", currentMap.musicOffset);
         
         EditorGUILayout.HelpBox(
-            "Map Offset: general delau)\n" +
-            "Music Offset: music delay\n\n" +
-            "target starts in offset:\n", 
+            "Map Offset: Atraso geral para o início das notas.\n" +
+            "Music Offset: Atraso da música em relação ao map offset.\n\n" +
+            "A música começa em: " + (currentMap.offset + currentMap.musicOffset).ToString("F2") + "s", 
             MessageType.Info
         );
         
@@ -728,7 +795,16 @@ public class LevelEditorWindow : EditorWindow
         if (!string.IsNullOrEmpty(path))
         {
             string json = File.ReadAllText(path);
-            currentMap = JsonUtility.FromJson<MapData>(json);
+            
+            try 
+            {
+                currentMap = JsonUtility.FromJson<MapData>(json);
+            }
+            catch (System.Exception e)
+            {
+                EditorUtility.DisplayDialog("Load Error", "Failed to load map data. Check the file format. Error: " + e.Message, "OK");
+                return;
+            }
             
             if (currentMap.musicOffset == 0 && currentMap.notes != null && currentMap.notes.Count > 0)
             {
@@ -803,14 +879,21 @@ public class LevelEditorWindow : EditorWindow
 
     private void StartPlayback()
     {
-        if (currentSong != null && previewAudioSource != null)
+        if (currentSong != null && currentMap != null)
         {
             previewAudioSource.clip = currentSong;
             float audioTime = Mathf.Max(0f, currentTime - currentMap.musicOffset);
+            
+            if (audioTime >= currentSong.length)
+            {
+                audioTime = 0f;
+                currentTime = currentMap.musicOffset;
+            }
+            
             previewAudioSource.time = audioTime;
             previewAudioSource.Play();
+            isPlaying = true;
         }
-        isPlaying = true;
     }
 
     private void StopPlayback()
@@ -822,3 +905,4 @@ public class LevelEditorWindow : EditorWindow
         isPlaying = false;
     }
 }
+
