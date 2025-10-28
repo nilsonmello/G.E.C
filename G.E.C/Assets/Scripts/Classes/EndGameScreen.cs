@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.UI; 
+using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
 
@@ -10,15 +10,16 @@ public class EndGameScreen : MenuScreen
     public TextMeshProUGUI finalComboText;
     public Image finalRankImage; 
     
+    [Header("Input")]
     public TMP_InputField nameInputField;
     public Button saveButton;
-
-    private RankSpriteMapper rankMapper;
+    public TextMeshProUGUI feedbackText;
 
     [Header("High Score UI")]
     public Transform contentParent;
     public GameObject scoreEntryPrefab;
 
+    private RankSpriteMapper rankMapper;
     private bool hasSaved = false; 
 
     protected new void Awake() 
@@ -27,7 +28,7 @@ public class EndGameScreen : MenuScreen
         rankMapper = GetComponent<RankSpriteMapper>();
         if (rankMapper == null)
         {
-            Debug.LogError("rankspritemapper component not found");
+            Debug.LogError("RankSpriteMapper component not found");
         }
     }
 
@@ -44,6 +45,9 @@ public class EndGameScreen : MenuScreen
         nameInputField.text = "";
         hasSaved = false;
         saveButton.interactable = true;
+
+        if (feedbackText != null)
+            feedbackText.text = "";
         
         DisplayHighScores();
     }
@@ -75,13 +79,25 @@ public class EndGameScreen : MenuScreen
     {
         if (hasSaved) return;
 
-        string playerName = string.IsNullOrEmpty(nameInputField.text) ? "Anon" : nameInputField.text;
+        string playerName = nameInputField.text.Trim();
+
+        if (string.IsNullOrEmpty(playerName))
+        {
+            ShowFeedback("Digite um nome antes de salvar.", Color.black);
+            return;
+        }
 
         MenuManager manager = MenuManager.Instance;
-        SaveManager.AddNewScore(playerName, manager.finalScore, manager.finalMaxCombo, manager.finalRank);
+        SaveResult result = SaveManager.AddNewScore(playerName, manager.finalScore, manager.finalMaxCombo, manager.finalRank);
+
+        if (!result.success)
+        {
+            ShowFeedback(result.message, Color.black);
+            return;
+        }
 
         DisplayHighScores();
-
+        ShowFeedback(result.message, Color.black);
         saveButton.interactable = false;
         hasSaved = true;
     }
@@ -106,7 +122,6 @@ public class EndGameScreen : MenuScreen
             GameObject entryObj = Instantiate(scoreEntryPrefab, contentParent);
             
             TextMeshProUGUI[] texts = entryObj.GetComponentsInChildren<TextMeshProUGUI>(true);
-            
             Image rankImage = entryObj.GetComponentInChildren<Image>(true); 
             TextMeshProUGUI rankTextComponent = (texts.Length >= 5) ? texts[4] : null;
 
@@ -131,5 +146,17 @@ public class EndGameScreen : MenuScreen
             
             rank++;
         }
+    }
+
+    private void ShowFeedback(string message, Color color)
+    {
+        if (feedbackText == null)
+        {
+            Debug.LogWarning("FeedbackText doesnt exists");
+            return;
+        }
+
+        feedbackText.text = message;
+        feedbackText.color = color;
     }
 }

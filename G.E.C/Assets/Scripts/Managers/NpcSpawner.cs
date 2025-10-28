@@ -27,7 +27,7 @@ public class NpcSpawner : MonoBehaviour
     {
         if (currentAmount >= maxAmount) return;
         npc = Instantiate(npcPrefab, npcSpawnPoint.position, Quaternion.identity);
-        npc.GetComponent<ClientController>().requiredPoints = 100 + (currentAmount * 700);
+        npc.GetComponent<ClientController>().requiredPoints = 100 + (currentAmount * 1000);
         currentAmount++;
     }
 }

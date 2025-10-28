@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEditor;
 using System.IO;
 
-public class MusicOrganizer : EditorWindow
+public class MusicOrganizer : LevelEditorWindow
 {
     [MenuItem("Tools/Music Organizer")]
     public static void ShowWindow()

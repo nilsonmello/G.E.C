@@ -7,9 +7,16 @@ public static class SaveManager
 {
     private const string HighScoresKey = "RhythmGameHighScores";
     private const int MaxEntries = 10;
+    private const int MaxNameLength = 12;
 
-    public static void AddNewScore(string name, int score, int maxCombo, string rank)
+    public static SaveResult AddNewScore(string name, int score, int maxCombo, string rank)
     {
+        if (string.IsNullOrWhiteSpace(name))
+            return new SaveResult(false, "O nome não pode estar vazio.");
+
+        if (name.Length > MaxNameLength)
+            return new SaveResult(false, $"O nome ultrapassa o limite de {MaxNameLength} caracteres.");
+
         List<ScoreEntry> scores = LoadScores() ?? new List<ScoreEntry>();
         scores.RemoveAll(s => s == null || string.IsNullOrEmpty(s.playerName));
 
@@ -22,6 +29,8 @@ public static class SaveManager
                        .ToList();
 
         SaveScores(scores);
+
+        return new SaveResult(true, "Pontuação salva com sucesso!");
     }
 
     public static List<ScoreEntry> LoadScores()
@@ -32,29 +41,22 @@ public static class SaveManager
             {
                 string json = PlayerPrefs.GetString(HighScoresKey);
                 if (string.IsNullOrEmpty(json))
-                {
                     return new List<ScoreEntry>();
-                }
 
                 HighScoresWrapper wrapper = JsonUtility.FromJson<HighScoresWrapper>(json);
-
                 if (wrapper == null || wrapper.scores == null)
-                {
                     return new List<ScoreEntry>();
-                }
 
-                var ordered = wrapper.scores
+                return wrapper.scores
                     .Where(s => s != null)
                     .OrderByDescending(s => s.score)
                     .ThenByDescending(s => s.maxCombo)
                     .Take(MaxEntries)
                     .ToList();
-
-                return ordered;
             }
             catch (Exception e)
             {
-                Debug.LogError($"failed to load: {e.Message}");
+                Debug.LogError($"fail to load save: {e.Message}");
                 return new List<ScoreEntry>();
             }
         }
@@ -71,11 +73,10 @@ public static class SaveManager
 
             PlayerPrefs.SetString(HighScoresKey, json);
             PlayerPrefs.Save();
-
         }
         catch (Exception e)
         {
-            Debug.LogError($"can save highscores: {e.Message}");
+            Debug.LogError($"fail to save points: {e.Message}");
         }
     }
 
@@ -93,4 +94,16 @@ public static class SaveManager
 public class HighScoresWrapper
 {
     public List<ScoreEntry> scores = new List<ScoreEntry>();
+}
+
+public struct SaveResult
+{
+    public bool success;
+    public string message;
+
+    public SaveResult(bool success, string message)
+    {
+        this.success = success;
+        this.message = message;
+    }
 }
