@@ -130,7 +130,6 @@ GameObject:
   - component: {fileID: 110805763}
   - component: {fileID: 110805764}
   - component: {fileID: 110805765}
-  - component: {fileID: 110805766}
   m_Layer: 0
   m_Name: MenuManager
   m_TagString: Untagged
@@ -193,8 +192,6 @@ MonoBehaviour:
   finalScore: 0
   finalMaxCombo: 0
   finalRank: F
-  musicFadeDuration: 5
-  musicVolume: 1
 --- !u!114 &110805765
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -211,18 +208,6 @@ MonoBehaviour:
   startPosition: {x: 0, y: 1080}
   targetPosition: {x: 0, y: 0}
   slideDuration: 0.5
---- !u!114 &110805766
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 110805762}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3e3c2a425a93f58419b398c0bdba1274, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &696930792
 GameObject:
   m_ObjectHideFlags: 0
