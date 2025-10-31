@@ -67,8 +67,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 49c282519bb522841be62d1bbfe9b6da, type: 2}
+  m_sharedMaterial: {fileID: -7796661203842850847, guid: 49c282519bb522841be62d1bbfe9b6da, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -451,8 +451,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 49c282519bb522841be62d1bbfe9b6da, type: 2}
+  m_sharedMaterial: {fileID: -7796661203842850847, guid: 49c282519bb522841be62d1bbfe9b6da, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -924,7 +924,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &7354204380270538241
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1038,6 +1038,7 @@ MonoBehaviour:
   screenId: 7
   fadeDuration: 0.3
   canvasGroup: {fileID: 0}
+  screenMusic: {fileID: 0}
   titleText: {fileID: 1330433686017340632}
   messageText: {fileID: 2864961656678900395}
   confirmButton: {fileID: 8428626360143063872}
