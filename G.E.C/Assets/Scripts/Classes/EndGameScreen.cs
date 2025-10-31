@@ -19,8 +19,9 @@ public class EndGameScreen : MenuScreen
     public Transform contentParent;
     public GameObject scoreEntryPrefab;
 
-    private bool hasSaved = false; 
-
+    private bool hasSaved = false;
+    private int nameLength = 12;
+    public TextMeshProUGUI warningText;
     protected new void Awake() 
     {
         base.Awake(); 
@@ -75,7 +76,19 @@ public class EndGameScreen : MenuScreen
     {
         if (hasSaved) return;
 
+
         string playerName = string.IsNullOrEmpty(nameInputField.text) ? "Anon" : nameInputField.text;
+        warningText.enabled = true;
+
+        if (playerName.Length > nameLength)
+        {
+            warningText.text = "Player name too long.";
+            return;
+        }
+        else
+        {
+            warningText.text = "Sucessfully saved score";
+        }
 
         MenuManager manager = MenuManager.Instance;
         SaveManager.AddNewScore(playerName, manager.finalScore, manager.finalMaxCombo, manager.finalRank);
