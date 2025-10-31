@@ -15,6 +15,6 @@ public class ScoreEntry
         this.score = score;
         this.maxCombo = combo;
         this.rank = rank;
-        this.date = DateTime.Now;
+        this.date = DateTime.Now; 
     }
 }

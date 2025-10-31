@@ -911,7 +911,7 @@ MonoBehaviour:
   screenId: 1
   fadeDuration: 0.3
   canvasGroup: {fileID: 0}
-  screenMusic: {fileID: 8300000, guid: 165dfff8ab033c645baeb1d93b1f1a5d, type: 3}
+  screenMusic: {fileID: 8300000, guid: 812b72cd301575148ac56539866fd0f3, type: 3}
 --- !u!114 &8539204170825472469
 MonoBehaviour:
   m_ObjectHideFlags: 0
