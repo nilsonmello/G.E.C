@@ -8,11 +8,9 @@ public class ScoreManager : MonoBehaviour
     public TextMeshProUGUI scoreText;
     public TextMeshProUGUI comboText;
     public float comboScaleFactor = 10f;
-    
     public int score = 0;
     private int combo = 0;
     private int maxCombo = 0; 
-
     private int totalTargets = 0;
     private int totalHits = 0;
 

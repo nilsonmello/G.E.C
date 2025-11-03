@@ -9,10 +9,8 @@ public class EndGameScreen : MenuScreen
     public TextMeshProUGUI finalScoreText;
     public TextMeshProUGUI finalComboText;
     public Image finalRankImage; 
-    
     public TMP_InputField nameInputField;
     public Button saveButton;
-
     private RankSpriteMapper rankMapper;
 
     [Header("High Score UI")]
@@ -22,13 +20,21 @@ public class EndGameScreen : MenuScreen
     private bool hasSaved = false;
     private int nameLength = 12;
     public TextMeshProUGUI warningText;
-    protected new void Awake() 
+    protected new void Awake()
     {
-        base.Awake(); 
+        base.Awake();
         rankMapper = GetComponent<RankSpriteMapper>();
         if (rankMapper == null)
         {
             Debug.LogError("rankspritemapper component not found");
+        }
+    }
+
+    private void Update()
+    {
+        if(Input.GetKeyDown(KeyCode.L))
+        {
+            SaveManager.ClearScores();
         }
     }
 
@@ -97,6 +103,7 @@ public class EndGameScreen : MenuScreen
 
         saveButton.interactable = false;
         hasSaved = true;
+        warningText.enabled = false;
     }
 
     private void DisplayHighScores()

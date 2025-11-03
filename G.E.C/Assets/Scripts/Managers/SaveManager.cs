@@ -8,18 +8,18 @@ public static class SaveManager
     private const string HighScoresKey = "RhythmGameHighScores";
     private const int MaxEntries = 10;
 
-    public static void AddNewScore(string name, int score, int maxCombo, string rank) 
+    public static void AddNewScore(string name, int score, int maxCombo, string rank)
     {
         List<ScoreEntry> scores = LoadScores();
-        
-        ScoreEntry newEntry = new ScoreEntry(name, score, maxCombo, rank); 
-        
+
+        ScoreEntry newEntry = new ScoreEntry(name, score, maxCombo, rank);
+
         scores.Add(newEntry);
-        
+
         scores = scores.OrderByDescending(s => s.score)
                        .ThenByDescending(s => s.maxCombo)
                        .ToList();
-        
+
         if (scores.Count > MaxEntries)
         {
             scores.RemoveRange(MaxEntries, scores.Count - MaxEntries);
@@ -41,7 +41,7 @@ public static class SaveManager
             catch (Exception e)
             {
                 Debug.LogError($"error loading high scores: {e.Message}");
-                return new List<ScoreEntry>(); 
+                return new List<ScoreEntry>();
             }
         }
         return new List<ScoreEntry>();
@@ -53,6 +53,20 @@ public static class SaveManager
         string json = JsonUtility.ToJson(wrapper);
         PlayerPrefs.SetString(HighScoresKey, json);
         PlayerPrefs.Save();
+    }
+
+    public static void ClearScores()
+    {
+        if (PlayerPrefs.HasKey(HighScoresKey))
+        {
+            PlayerPrefs.DeleteKey(HighScoresKey);
+            PlayerPrefs.Save();
+            Debug.Log("Todos os scores foram limpos com sucesso.");
+        }
+        else
+        {
+            Debug.Log("Nenhum score encontrado para limpar.");
+        }
     }
 }
 
