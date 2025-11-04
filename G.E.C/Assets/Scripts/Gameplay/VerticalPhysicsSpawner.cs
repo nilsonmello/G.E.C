@@ -18,10 +18,10 @@ public class VerticalPhysicsSpawner : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Y))
-        {
-            SpawnObject();
-        }
+        // if (Input.GetKeyDown(KeyCode.Y))
+        // {
+        //     SpawnObject();
+        // }
     }
 
     public void SpawnObject()

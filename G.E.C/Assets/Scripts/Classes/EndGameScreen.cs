@@ -32,10 +32,10 @@ public class EndGameScreen : MenuScreen
 
     private void Update()
     {
-        if(Input.GetKeyDown(KeyCode.L))
-        {
-            SaveManager.ClearScores();
-        }
+        // if(Input.GetKeyDown(KeyCode.L))
+        // {
+        //     SaveManager.ClearScores();
+        // }
     }
 
     public override void OnShow()

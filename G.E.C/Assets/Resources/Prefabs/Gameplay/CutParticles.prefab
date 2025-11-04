@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 1711544282295096865}
   - component: {fileID: 4548826831210768476}
   - component: {fileID: 7585385906295298717}
-  - component: {fileID: 6199650709077377132}
   m_Layer: 0
   m_Name: CutParticles
   m_TagString: Untagged
@@ -4893,15 +4892,3 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
---- !u!114 &6199650709077377132
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1155629744388983805}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 304b5ac7cb56a7e4f827ef4bd99abe30, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

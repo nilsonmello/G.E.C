@@ -8,12 +8,11 @@ public static class SaveManager
     private const string HighScoresKey = "RhythmGameHighScores";
     private const int MaxEntries = 10;
 
-    public static void AddNewScore(string name, int score, int maxCombo, string rank)
+    public static void AddNewScore(string name, int score, int maxCombo, string _)
     {
         List<ScoreEntry> scores = LoadScores();
 
-        ScoreEntry newEntry = new ScoreEntry(name, score, maxCombo, rank);
-
+        ScoreEntry newEntry = new ScoreEntry(name, score, maxCombo, "");
         scores.Add(newEntry);
 
         scores = scores.OrderByDescending(s => s.score)
@@ -21,11 +20,25 @@ public static class SaveManager
                        .ToList();
 
         if (scores.Count > MaxEntries)
-        {
             scores.RemoveRange(MaxEntries, scores.Count - MaxEntries);
+
+        for (int i = 0; i < scores.Count; i++)
+        {
+            scores[i].rank = GetRankFromPosition(i, scores.Count);
         }
 
         SaveScores(scores);
+    }
+
+    private static string GetRankFromPosition(int index, int total)
+    {
+        float percentile = 1f - ((float)index / (float)Mathf.Max(1, total - 1)); 
+
+        if (percentile >= 0.9f) return "S";
+        if (percentile >= 0.75f) return "A";
+        if (percentile >= 0.5f) return "B";
+        if (percentile >= 0.25f) return "C";
+        return "D";
     }
 
     public static List<ScoreEntry> LoadScores()

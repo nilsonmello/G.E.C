@@ -7,14 +7,14 @@ public class ScoreEntry
     public int score;
     public int maxCombo;
     public string rank;
-    public DateTime date;
+    public string date;
 
     public ScoreEntry(string name, int score, int combo, string rank)
     {
         this.playerName = name;
         this.score = score;
         this.maxCombo = combo;
-        this.rank = rank;
-        this.date = DateTime.Now; 
+        this.rank = string.IsNullOrEmpty(rank) ? "D" : rank.Trim().ToUpper();
+        this.date = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
     }
 }
